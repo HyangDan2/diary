@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FAFAFD">
+    <title>Six Hubs, One Menu: Sync the Catalog Instead of Copying It · HD2&#39;s Diary</title>
+    <meta name="description" content="Six sites under one domain were each maintaining a hand-written list of apps and games. The list drifted the day a new product shipped. One 205-line script, served from the domain root, now rewrites the Apps and Play menus from the two JSON catalogues the hubs already publish — and leaves the built markup untouched when the fetch fails.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="HD2Lab · HD2&#39;s Diary">
+    <meta property="og:title" content="Six Hubs, One Menu: Sync the Catalog Instead of Copying It · HD2&#39;s Diary">
+    <meta property="og:description" content="Six sites under one domain were each maintaining a hand-written list of apps and games. The list drifted the day a new product shipped. One 205-line script, served from the domain root, now rewrites the Apps and Play menus from the two JSON catalogues the hubs already publish — and leaves the built markup untouched when the fetch fails.">
+    <meta property="og:image" content="https://hyangdan2.github.io/diary/assets/og-image.png?v=20261121-diary">
+    <meta property="og:image:secure_url" content="https://hyangdan2.github.io/diary/assets/og-image.png?v=20261121-diary">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="HD2Lab · HD2&#39;s Diary — build log: what I made, and what broke.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Six Hubs, One Menu: Sync the Catalog Instead of Copying It · HD2&#39;s Diary">
+    <meta name="twitter:description" content="Six sites under one domain were each maintaining a hand-written list of apps and games. The list drifted the day a new product shipped. One 205-line script, served from the domain root, now rewrites the Apps and Play menus from the two JSON catalogues the hubs already publish — and leaves the built markup untouched when the fetch fails.">
+    <meta name="twitter:image" content="https://hyangdan2.github.io/diary/assets/og-image.png?v=20261121-diary">
+    <meta name="twitter:image:alt" content="HD2Lab · HD2&#39;s Diary — build log: what I made, and what broke.">
+    <link rel="icon" type="image/svg+xml" href="/diary/assets/favicon.svg?v=20261116-softiris">
+    <link rel="icon" type="image/png" sizes="32x32" href="/diary/assets/favicon-32x32.png?v=20261116-softiris">
+    <link rel="apple-touch-icon" sizes="180x180" href="/diary/assets/apple-touch-icon.png?v=20261106">
+    
+    
+    
+    
+    <script>try{var h=localStorage.getItem('hd2-theme');document.documentElement.setAttribute('data-theme',h==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
+    <link rel="stylesheet" href="/diary/assets/hd2-theme.css?v=20261124-slide">
+    <script src="/diary/assets/hd2-theme.js?v=20261124-slide" defer></script>
+    <link rel="stylesheet" href="/diary/assets/diary.css?v=20261124-slide">
+    <link rel="stylesheet" href="/diary/assets/hd2-share.css?v=20261124-slide">
+    <script data-goatcounter="https://hd2lab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="page-posts-2026-11-28-six-hubs-one-menu">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="/diary/" aria-label="HD2&#39;s Diary home">
+                <span class="mark" aria-hidden="true"></span>
+                <span class="brand-name">HD2Lab</span>
+                <em>HD2&#39;s Diary</em>
+            </a>
+            
+            
+            
+            <nav class="header-nav" aria-label="Hub categories">
+                <a class="nav-tab" href="https://hyangdan2.github.io/">Web-HQ</a>
+                <div class="nav-dropdown" data-nav-group="apps">
+                    <a class="nav-tab nav-dropdown-trigger" href="https://hyangdan2.github.io/ApplicationHub/">Apps<span class="nav-caret" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" focusable="false"><path d="M1.8 3.5 5 6.7l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                    <div class="nav-dropdown-panel">
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0002/">Midpoint</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/AGPilot0007/">Film Studio</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0003/">Shutterplate</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0006/">DOS Player</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0018/">Statelia</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0008/">HD2Markdown Viewer</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/EDPilot0001/">Machine Learning Lab</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0011/">CinePlate</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0012/">ObjectLens</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0013/">CodePlayground</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0014/">SlideDeck</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0015/">FrameBuilder</a>
+                    </div>
+                </div>
+                <div class="nav-dropdown" data-nav-group="play">
+                    <a class="nav-tab nav-dropdown-trigger" href="https://hyangdan2.github.io/GameHub/">Play<span class="nav-caret" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" focusable="false"><path d="M1.8 3.5 5 6.7l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                    <div class="nav-dropdown-panel">
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/AGPilot0001/">VALKYRIE EIRA</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/CDXPilot0004/">Particle Beat</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/CDXPilot0005/">VALKYRIE</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/CDXPilot0006/">ChibiLink</a>
+                    </div>
+                </div>
+                <a class="nav-tab" href="https://hyangdan2.github.io/TechnicalHub/">Tech</a>
+                <div class="nav-dropdown" data-nav-group="diary">
+                    <a class="nav-tab nav-dropdown-trigger is-current" href="https://hyangdan2.github.io/diary/" aria-current="page">Diary<span class="nav-caret" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" focusable="false"><path d="M1.8 3.5 5 6.7l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                    <div class="nav-dropdown-panel">
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/diary/categories/devlog/">Devlog</a>
+                        <a class="nav-dropdown-link is-current" href="https://hyangdan2.github.io/diary/categories/architecture/" aria-current="page">Architecture</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/diary/categories/troubleshooting/">Troubleshooting</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/diary/categories/notes/">Notes</a>
+                    </div>
+                </div>
+                <div class="nav-dropdown" data-nav-group="info">
+                    <a class="nav-tab nav-dropdown-trigger" href="https://hyangdan2.github.io/InformationHub/">Info<span class="nav-caret" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" focusable="false"><path d="M1.8 3.5 5 6.7l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                    <div class="nav-dropdown-panel">
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/InformationHub/china-ai/">China AI</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/InformationHub/us-markets/">US Markets</a>
+                    </div>
+                </div>
+                <a class="nav-tab" href="https://hyangdan2.github.io/about/">About</a>
+            </nav>
+            <div class="header-actions">
+                <span class="theme-slot" data-hd2-theme-slot></span>
+                <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="drawer-backdrop" hidden></div>
+    <aside id="mobile-drawer" class="mobile-drawer" aria-label="Hub navigation" aria-hidden="true">
+        <div class="drawer-head">
+            <span class="drawer-title"><span class="mark mark-sm" aria-hidden="true"></span><span>Navigation</span></span>
+            <button class="drawer-close" type="button" aria-label="Close menu">&times;</button>
+        </div>
+        <nav class="drawer-list" aria-label="Hub categories">
+            <a class="drawer-item" href="https://hyangdan2.github.io/">Web-HQ</a>
+            <div class="drawer-group" data-drawer-group="apps">
+                <div class="drawer-row">
+                    <a class="drawer-item" href="https://hyangdan2.github.io/ApplicationHub/">Apps</a>
+                    <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="drawer-apps-sub" aria-label="Apps">
+                        <span class="drawer-caret" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" focusable="false"><path d="M3.5 5.75 8 10.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </button>
+                </div>
+                <div class="drawer-sub" id="drawer-apps-sub">
+                    <div class="drawer-sub-inner">
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0002/">Midpoint</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/AGPilot0007/">Film Studio</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0003/">Shutterplate</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0006/">DOS Player</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0018/">Statelia</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0008/">HD2Markdown Viewer</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/EDPilot0001/">Machine Learning Lab</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0011/">CinePlate</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0012/">ObjectLens</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0013/">CodePlayground</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0014/">SlideDeck</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0015/">FrameBuilder</a>
+                    </div>
+                </div>
+            </div>
+            <div class="drawer-group" data-drawer-group="play">
+                <div class="drawer-row">
+                    <a class="drawer-item" href="https://hyangdan2.github.io/GameHub/">Play</a>
+                    <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="drawer-play-sub" aria-label="Play">
+                        <span class="drawer-caret" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" focusable="false"><path d="M3.5 5.75 8 10.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </button>
+                </div>
+                <div class="drawer-sub" id="drawer-play-sub">
+                    <div class="drawer-sub-inner">
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/AGPilot0001/">VALKYRIE EIRA</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/CDXPilot0004/">Particle Beat</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/CDXPilot0005/">VALKYRIE</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/CDXPilot0006/">ChibiLink</a>
+                    </div>
+                </div>
+            </div>
+            <a class="drawer-item" href="https://hyangdan2.github.io/TechnicalHub/">Tech</a>
+            
+            <div class="drawer-group is-open" data-drawer-group="diary">
+                <div class="drawer-row">
+                    <a class="drawer-item is-current" href="https://hyangdan2.github.io/diary/" aria-current="page">Diary</a>
+                    <button class="drawer-toggle" type="button" aria-expanded="true" aria-controls="drawer-diary-sub" aria-label="Diary sections">
+                        <span class="drawer-caret" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" focusable="false"><path d="M3.5 5.75 8 10.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </button>
+                </div>
+                <div class="drawer-sub" id="drawer-diary-sub">
+                    <div class="drawer-sub-inner">
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/diary/categories/devlog/">Devlog</a>
+                        <a class="drawer-subitem is-current" href="https://hyangdan2.github.io/diary/categories/architecture/" aria-current="page">Architecture</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/diary/categories/troubleshooting/">Troubleshooting</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/diary/categories/notes/">Notes</a>
+                    </div>
+                </div>
+            </div>
+            <div class="drawer-group" data-drawer-group="info">
+                <div class="drawer-row">
+                    <a class="drawer-item" href="https://hyangdan2.github.io/InformationHub/">Info</a>
+                    <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="drawer-info-sub" aria-label="Info sections">
+                        <span class="drawer-caret" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" focusable="false"><path d="M3.5 5.75 8 10.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </button>
+                </div>
+                <div class="drawer-sub" id="drawer-info-sub">
+                    <div class="drawer-sub-inner">
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/InformationHub/china-ai/">China AI</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/InformationHub/us-markets/">US Markets</a>
+                    </div>
+                </div>
+            </div>
+            <a class="drawer-item" href="https://hyangdan2.github.io/about/">About</a>
+        </nav>
+    </aside>
+
+    <main id="main">
+        
+
+<article class="post shell">
+    <div class="page-top">
+        <nav class="crumbs" aria-label="Breadcrumb">
+            <a href="/diary/">Diary</a>
+            <span aria-hidden="true">/</span>
+            <a href="/diary/categories/architecture/">Architecture</a>
+        </nav>
+        
+    </div>
+
+    <header class="post-header">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Architecture · 2026.11.28</p>
+        <h1>Six Hubs, One Menu: Sync the Catalog Instead of Copying It</h1>
+        <p class="post-summary">Six sites under one domain were each maintaining a hand-written list of apps and games. The list drifted the day a new product shipped. One 205-line script, served from the domain root, now rewrites the Apps and Play menus from the two JSON catalogues the hubs already publish — and leaves the built markup untouched when the fetch fails.</p>
+        <div class="post-meta">
+            <span class="badge">Architecture</span>
+            
+            <time datetime="2026-11-28">2026.11.28</time>
+            <span>3 min read</span>
+            
+            
+            
+            <span class="post-tags">
+                <span class="tag">#navigation</span><span class="tag">#catalog</span><span class="tag">#architecture</span><span class="tag">#github-pages</span><span class="tag">#javascript</span><span class="tag">#web-hq</span>
+            </span>
+            
+        </div>
+    </header>
+
+    <div class="md-body post-content">
+        <p>Six sites live under <code>hyangdan2.github.io</code>: Web-HQ, ApplicationHub, GameHub, TechnicalHub, HD2's Diary and InformationHub. Each has the same header contract — <code>Web-HQ · Apps · Play · Tech · Diary · Info · About</code> on desktop, the same list folding into a right-hand drawer on mobile — and each carried its own copy of what belongs in the Apps and Play menus.</p>
+<p>Today a new product, Statelia, went into <code>ApplicationHub/data/apps.json</code>. The hub card appeared on the next build. The six hub menus did not, because they are HTML, written by hand, in six repositories at once.</p>
+<p>That is the whole problem in one sentence: <strong>the catalogues were data, and the menus were copies of the data.</strong> Copies drift, and the drift is invisible until someone looks at two screens side by side.</p>
+<p><img src="/diary/assets/images/2026-11-28-nav-apps-menu.png" alt="The Apps menu on Web-HQ after the change: twelve published apps, in catalogue order, with a scroll thumb because the list is longer than the panel"></p>
+<h2>Three decisions</h2>
+<p><strong>One file, served from the domain root.</strong> <code>nav-catalog.js</code> lives in <code>HyangDan2/HyangDan2.github.io</code> and is reachable from every hub at <code>https://hyangdan2.github.io/nav-catalog.js</code>. One origin means one copy in the browser cache, and one place to fix a bug.</p>
+<p><strong>The JSON catalogues are the only source.</strong> <code>ApplicationHub/data/apps.json</code> and <code>GameHub/data/games.json</code> already drive the hub grids and already pass schema validation. The menu now reads the same files:</p>
+<div class="table-wrap" role="region" tabindex="0"><table><thead>
+<tr>
+<th>Menu</th>
+<th>Source</th>
+<th>Rule</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apps</td>
+<td><code>ApplicationHub/data/apps.json</code></td>
+<td><code>status === &quot;published&quot;</code></td>
+<td>12</td>
+</tr>
+<tr>
+<td>Play</td>
+<td><code>GameHub/data/games.json</code></td>
+<td><code>status !== &quot;draft&quot;</code></td>
+<td>4</td>
+</tr>
+</tbody>
+</table></div><p>Ordering is the same as the hubs': <code>sortOrder</code>, then <code>id</code> as the tiebreak. Statelia and DOS Player share <code>sortOrder: 35</code>, so <code>dos-player</code> sorts before <code>statelia</code> — the menu and the grid agree without either knowing about the other.</p>
+<p><strong>The built markup stays, and is what everyone sees until the network says otherwise.</strong> Every hub already ships a complete static menu. The script replaces those links only after a fetch has returned a catalogue it can trust. A blocked request, an offline visit, a CI browser run with no route to the internet, or GitHub Pages serving a stale asset all end at the same place: the page as built.</p>
+<h2>How it runs</h2>
+<p>The script is 205 lines of ES5-flavoured JavaScript in an IIFE, and most of it is about not being noticed.</p>
+<pre class="code-block" data-lang="js"><code class="hljs language-js"><span class="hljs-keyword">var</span> cached = <span class="hljs-title function_">readCache</span>();                    <span class="hljs-comment">// sessionStorage, 5 minutes, one key per origin</span>
+<span class="hljs-keyword">if</span> (cached) { <span class="hljs-title function_">apply</span>(cached.<span class="hljs-property">apps</span>, cached.<span class="hljs-property">play</span>); <span class="hljs-keyword">return</span>; }
+
+<span class="hljs-keyword">var</span> appsRequest = <span class="hljs-title function_">fetchJson</span>(<span class="hljs-variable constant_">APPS_URL</span>).<span class="hljs-title function_">then</span>(...);   <span class="hljs-comment">// credentials: &#x27;omit&#x27;, 6s AbortController</span>
+<span class="hljs-keyword">var</span> playRequest = <span class="hljs-title function_">fetchJson</span>(<span class="hljs-variable constant_">GAMES_URL</span>).<span class="hljs-title function_">then</span>(...);
+
+<span class="hljs-title class_">Promise</span>.<span class="hljs-title function_">allSettled</span>([appsRequest, playRequest]).<span class="hljs-title function_">then</span>(<span class="hljs-keyword">function</span> (<span class="hljs-params">results</span>) {
+  <span class="hljs-comment">// one catalogue failing still updates the other; both must succeed to be cached</span>
+});
+</code></pre>
+<p>The contract it writes into is class-based, because that is what all six hubs already share:</p>
+<div class="table-wrap" role="region" tabindex="0"><table><thead>
+<tr>
+<th>Where</th>
+<th>Selector</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Desktop dropdown</td>
+<td><code>[data-nav-group=&quot;apps&quot;] .nav-dropdown-panel a.nav-dropdown-link</code> and the same for <code>play</code></td>
+</tr>
+<tr>
+<td>Mobile drawer</td>
+<td><code>[data-drawer-group=&quot;apps&quot;] .drawer-sub-inner a.drawer-subitem</code> and the same for <code>play</code></td>
+</tr>
+<tr>
+<td>Optional count</td>
+<td><code>[data-nav-catalog-count=&quot;apps&quot;]</code>, <code>[data-nav-catalog-count=&quot;play&quot;]</code></td>
+</tr>
+</tbody>
+</table></div><p>A few smaller decisions came out of using it:</p>
+<ul>
+<li><strong>It clones an existing anchor</strong> instead of building one from scratch, so each hub keeps its own markup shape, icon span and classes. The script never guesses at styling.</li>
+<li><strong>The current page marks itself.</strong> A link whose URL matches <code>location.pathname</code> gets <code>.is-current</code> and <code>aria-current=&quot;page&quot;</code> — the classes the hubs' drawers already use, so the highlight a reader expects survives the menu being rewritten.</li>
+<li><strong>Longer than five links, and the panel scrolls.</strong> <code>is-scroll</code> is toggled by count; that is why the screenshot above has a thumb. Twelve apps do not fit a panel that stops at about 230px.</li>
+<li><strong>Local previews are untouched.</strong> Unless the host is <code>hyangdan2.github.io</code> or the URL carries <code>?navcatalog=force</code>, the script returns before it does anything. CI screenshots and <code>file://</code> previews keep the committed markup, which is what makes browser tests stable.</li>
+</ul>
+<h2>Rolling it out</h2>
+<p>The same two lines went into six places, and every hub had a different place to put them:</p>
+<div class="table-wrap" role="region" tabindex="0"><table><thead>
+<tr>
+<th>Repository</th>
+<th>Commit</th>
+<th>What changed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HyangDan2.github.io</code> (Web-HQ)</td>
+<td><code>6959010</code></td>
+<td><code>nav-catalog.js</code> + script tag on <code>/</code> and <code>/about/</code></td>
+</tr>
+<tr>
+<td><code>ApplicationHub</code></td>
+<td><code>e77a2e3</code></td>
+<td>script tag in <code>scripts/build.mjs</code> (one template, no page edits)</td>
+</tr>
+<tr>
+<td><code>GameHub</code></td>
+<td><code>633a287</code></td>
+<td>script tag + the menu test learned the twelfth app</td>
+</tr>
+<tr>
+<td><code>TechnicalHub</code></td>
+<td><code>d5e8273</code></td>
+<td>hub page and the profile layout</td>
+</tr>
+<tr>
+<td><code>InformationHub</code></td>
+<td><code>570d36f</code></td>
+<td>base template + 64 rebuilt pages</td>
+</tr>
+<tr>
+<td><code>HD2's Diary</code></td>
+<td><code>1c3f03c</code></td>
+<td>base template + 38 rebuilt files, and Statelia added to the static fallback</td>
+</tr>
+</tbody>
+</table></div><p>GameHub's browser test needed a change, and it is a useful reminder of what did <em>not</em> change. The spec holds an <code>APPS_MENU</code> table of every expected label and URL, and it had to gain Statelia; the comments that said &quot;11 apps&quot; now say 12, and the assertion that the panel stays inside a five-row window (client height at most 230px) is unchanged. The fallback list is still a list somebody maintains — the test is what keeps it honest against the catalogue.</p>
+<h2>Verification</h2>
+<p>Six live pages, one request each, checking for the script tag and then fetching the script itself:</p>
+<div class="table-wrap" role="region" tabindex="0"><table><thead>
+<tr>
+<th>Hub</th>
+<th>HTTP</th>
+<th><code>nav-catalog.js</code> reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/</code> (Web-HQ)</td>
+<td>200</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>/ApplicationHub/</code></td>
+<td>200</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>/GameHub/</code></td>
+<td>200</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>/TechnicalHub/</code></td>
+<td>200</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>/diary/</code></td>
+<td>200</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>/InformationHub/</code></td>
+<td>200</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div><p><code>https://hyangdan2.github.io/nav-catalog.js</code> returns 200 and 8,136 bytes. On the live Web-HQ page the Apps dropdown produced the twelve titles in catalogue order, Statelia in the fifth position where its <code>sortOrder</code> puts it.</p>
+<h2>What this costs</h2>
+<p>Honesty about a fallback: the static menus still exist, so adding an app still means editing six lists if you care about the first paint before the fetch, or about the offline case. The script makes drift <em>less likely</em> and <em>visible</em>, not impossible.</p>
+<p>The other costs are small and worth naming:</p>
+<ul>
+<li><strong>Up to five minutes of staleness.</strong> <code>sessionStorage</code> holds the last good pair of lists for five minutes across all six hubs, which is deliberately longer than a page visit and shorter than a work session.</li>
+<li><strong>A rewritten menu is not in the HTML.</strong> Anything that parses the page without running scripts — a crawler, a link checker scraping markup — sees the last committed fallback list, not the catalogue.</li>
+<li><strong>Caching needs both catalogues.</strong> If one request fails, the other still updates the page, but nothing is cached, so the next page tries again. Half a cached menu is worse than a fresh attempt.</li>
+</ul>
+<h2>What I learned</h2>
+<ul>
+<li><strong>A catalogue that gets copied becomes a snapshot.</strong> The JSON was already the truth for the hub grid; the menus were a comment on an older version of that truth. Pointing the menus at the source removed a whole class of &quot;why is this missing here&quot; bug.</li>
+<li><strong>The fallback is the feature.</strong> Without the static markup, one failed fetch would leave six sites with an empty navigation. Because the markup is complete, the script can be purely additive — and additive code is what can be rolled out to six repositories on the same day.</li>
+<li><strong>Put the shared file at the root of the origin, not in a shared package.</strong> These are six independent static sites with no build in common. A URL is the only dependency they can all take without a toolchain.</li>
+<li><strong>A rendered menu is a contract, not a list.</strong> The moment six pages render from one source, the class names and <code>data-</code> attributes become the API. That contract already existed; this work just started using it.</li>
+</ul>
+
+    </div>
+
+    <nav class="post-nav" aria-label="Post navigation">
+        <a class="post-nav-item" href="/diary/">
+            <span class="post-nav-label">Diary</span>
+            <strong>All posts</strong>
+        </a>
+        <a class="post-nav-item" href="/diary/categories/architecture/">
+            <span class="post-nav-label">Category</span>
+            <strong>Architecture</strong>
+        </a>
+    </nav>
+
+    
+    <nav class="post-pager" aria-label="Previous and next posts">
+        
+        <a class="pager-item pager-newer" href="/diary/posts/2026-11-28-r21-document-knowledge-engine/">
+            <span>← Newer</span>
+            <strong>Every Document, One Reference: R2.1 Predevelopment</strong>
+        </a>
+        
+        
+        <a class="pager-item pager-older" href="/diary/posts/2026-11-28-statelia-v1-0-0-and-the-name-it-earned/">
+            <span>Older →</span>
+            <strong>Statelia v1.0.0: A Product Earns Its Own Name</strong>
+        </a>
+        
+    </nav>
+    
+</article>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>© 2026 HD2Lab</span>
+            <span class="footer-note">++ BUILD NOTES ++ KEEP SHIPPING ++</span>
+            <span class="visit-badge" data-visit-badge hidden>
+                <svg class="visit-eye" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.7 8S3.9 4.1 8 4.1 14.3 8 14.3 8 12.1 11.9 8 11.9 1.7 8 1.7 8Z"/><circle cx="8" cy="8" r="1.9"/></svg>
+                <span>Today <b class="visit-num" data-visit-today>—</b></span>
+                <span class="visit-sep" aria-hidden="true">·</span>
+                <span>Total <b class="visit-num" data-visit-total>—</b></span>
+            </span>
+            <a href="/">Web-HQ <span aria-hidden="true">↗</span></a>
+        </div>
+    </footer>
+    
+    <button class="hd2-share-fab" type="button" data-hd2-share
+            aria-label="Share this page"
+            title="Share this page"
+            data-copied-ko="링크가 복사되었어요" data-copied-en="Link copied"
+            data-failed-ko="링크를 복사하지 못했어요" data-failed-en="Could not copy the link">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+            <path d="M15.3 6.35 8.7 10.05M8.7 13.95l6.6 3.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            <circle cx="18" cy="5.2" r="2.7" fill="currentColor"/>
+            <circle cx="6" cy="12" r="2.7" fill="currentColor"/>
+            <circle cx="18" cy="18.8" r="2.7" fill="currentColor"/>
+        </svg>
+    </button>
+    <div class="hd2-share-toast" data-hd2-share-toast role="status" aria-live="polite"></div>
+    <script src="/diary/assets/hd2-share.js?v=20261124-slide" defer></script>
+    <script src="/diary/assets/visit-badge.js?v=20261120-visits" defer></script>
+    
+    <script src="/diary/assets/diary-nav.js?v=20261121-nav15" defer></script>
+    <script src="https://hyangdan2.github.io/nav-catalog.js?v=20261128" defer></script>
+</body>
+</html>

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FAFAFD">
+    <title>Statelia v1.0.0: A Product Earns Its Own Name · HD2&#39;s Diary</title>
+    <meta name="description" content="Sigrún became Statelia today, and the rename turned out to be a release gate rather than a coat of paint: one edition record for every name and contact address, a brand sweep that fails the build, a CI regression the new title caused, and eleven release artefacts whose hashes all recompute. Tag v1.0.0, a stable card in the hub, and a live smoke test that ends at the portable ZIP.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="HD2Lab · HD2&#39;s Diary">
+    <meta property="og:title" content="Statelia v1.0.0: A Product Earns Its Own Name · HD2&#39;s Diary">
+    <meta property="og:description" content="Sigrún became Statelia today, and the rename turned out to be a release gate rather than a coat of paint: one edition record for every name and contact address, a brand sweep that fails the build, a CI regression the new title caused, and eleven release artefacts whose hashes all recompute. Tag v1.0.0, a stable card in the hub, and a live smoke test that ends at the portable ZIP.">
+    <meta property="og:image" content="https://hyangdan2.github.io/diary/assets/og-image.png?v=20261121-diary">
+    <meta property="og:image:secure_url" content="https://hyangdan2.github.io/diary/assets/og-image.png?v=20261121-diary">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="HD2Lab · HD2&#39;s Diary — build log: what I made, and what broke.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Statelia v1.0.0: A Product Earns Its Own Name · HD2&#39;s Diary">
+    <meta name="twitter:description" content="Sigrún became Statelia today, and the rename turned out to be a release gate rather than a coat of paint: one edition record for every name and contact address, a brand sweep that fails the build, a CI regression the new title caused, and eleven release artefacts whose hashes all recompute. Tag v1.0.0, a stable card in the hub, and a live smoke test that ends at the portable ZIP.">
+    <meta name="twitter:image" content="https://hyangdan2.github.io/diary/assets/og-image.png?v=20261121-diary">
+    <meta name="twitter:image:alt" content="HD2Lab · HD2&#39;s Diary — build log: what I made, and what broke.">
+    <link rel="icon" type="image/svg+xml" href="/diary/assets/favicon.svg?v=20261116-softiris">
+    <link rel="icon" type="image/png" sizes="32x32" href="/diary/assets/favicon-32x32.png?v=20261116-softiris">
+    <link rel="apple-touch-icon" sizes="180x180" href="/diary/assets/apple-touch-icon.png?v=20261106">
+    
+    
+    
+    
+    <script>try{var h=localStorage.getItem('hd2-theme');document.documentElement.setAttribute('data-theme',h==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
+    <link rel="stylesheet" href="/diary/assets/hd2-theme.css?v=20261124-slide">
+    <script src="/diary/assets/hd2-theme.js?v=20261124-slide" defer></script>
+    <link rel="stylesheet" href="/diary/assets/diary.css?v=20261124-slide">
+    <link rel="stylesheet" href="/diary/assets/hd2-share.css?v=20261124-slide">
+    <script data-goatcounter="https://hd2lab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="page-posts-2026-11-28-statelia-v1-0-0-and-the-name-it-earned">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="/diary/" aria-label="HD2&#39;s Diary home">
+                <span class="mark" aria-hidden="true"></span>
+                <span class="brand-name">HD2Lab</span>
+                <em>HD2&#39;s Diary</em>
+            </a>
+            
+            
+            
+            <nav class="header-nav" aria-label="Hub categories">
+                <a class="nav-tab" href="https://hyangdan2.github.io/">Web-HQ</a>
+                <div class="nav-dropdown" data-nav-group="apps">
+                    <a class="nav-tab nav-dropdown-trigger" href="https://hyangdan2.github.io/ApplicationHub/">Apps<span class="nav-caret" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" focusable="false"><path d="M1.8 3.5 5 6.7l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                    <div class="nav-dropdown-panel">
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0002/">Midpoint</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/AGPilot0007/">Film Studio</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0003/">Shutterplate</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0006/">DOS Player</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0018/">Statelia</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0008/">HD2Markdown Viewer</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/EDPilot0001/">Machine Learning Lab</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0011/">CinePlate</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0012/">ObjectLens</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0013/">CodePlayground</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0014/">SlideDeck</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0015/">FrameBuilder</a>
+                    </div>
+                </div>
+                <div class="nav-dropdown" data-nav-group="play">
+                    <a class="nav-tab nav-dropdown-trigger" href="https://hyangdan2.github.io/GameHub/">Play<span class="nav-caret" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" focusable="false"><path d="M1.8 3.5 5 6.7l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                    <div class="nav-dropdown-panel">
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/AGPilot0001/">VALKYRIE EIRA</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/CDXPilot0004/">Particle Beat</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/CDXPilot0005/">VALKYRIE</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/CDXPilot0006/">ChibiLink</a>
+                    </div>
+                </div>
+                <a class="nav-tab" href="https://hyangdan2.github.io/TechnicalHub/">Tech</a>
+                <div class="nav-dropdown" data-nav-group="diary">
+                    <a class="nav-tab nav-dropdown-trigger is-current" href="https://hyangdan2.github.io/diary/" aria-current="page">Diary<span class="nav-caret" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" focusable="false"><path d="M1.8 3.5 5 6.7l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                    <div class="nav-dropdown-panel">
+                        <a class="nav-dropdown-link is-current" href="https://hyangdan2.github.io/diary/categories/devlog/" aria-current="page">Devlog</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/diary/categories/architecture/">Architecture</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/diary/categories/troubleshooting/">Troubleshooting</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/diary/categories/notes/">Notes</a>
+                    </div>
+                </div>
+                <div class="nav-dropdown" data-nav-group="info">
+                    <a class="nav-tab nav-dropdown-trigger" href="https://hyangdan2.github.io/InformationHub/">Info<span class="nav-caret" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" focusable="false"><path d="M1.8 3.5 5 6.7l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                    <div class="nav-dropdown-panel">
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/InformationHub/china-ai/">China AI</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/InformationHub/us-markets/">US Markets</a>
+                    </div>
+                </div>
+                <a class="nav-tab" href="https://hyangdan2.github.io/about/">About</a>
+            </nav>
+            <div class="header-actions">
+                <span class="theme-slot" data-hd2-theme-slot></span>
+                <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="drawer-backdrop" hidden></div>
+    <aside id="mobile-drawer" class="mobile-drawer" aria-label="Hub navigation" aria-hidden="true">
+        <div class="drawer-head">
+            <span class="drawer-title"><span class="mark mark-sm" aria-hidden="true"></span><span>Navigation</span></span>
+            <button class="drawer-close" type="button" aria-label="Close menu">&times;</button>
+        </div>
+        <nav class="drawer-list" aria-label="Hub categories">
+            <a class="drawer-item" href="https://hyangdan2.github.io/">Web-HQ</a>
+            <div class="drawer-group" data-drawer-group="apps">
+                <div class="drawer-row">
+                    <a class="drawer-item" href="https://hyangdan2.github.io/ApplicationHub/">Apps</a>
+                    <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="drawer-apps-sub" aria-label="Apps">
+                        <span class="drawer-caret" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" focusable="false"><path d="M3.5 5.75 8 10.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </button>
+                </div>
+                <div class="drawer-sub" id="drawer-apps-sub">
+                    <div class="drawer-sub-inner">
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0002/">Midpoint</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/AGPilot0007/">Film Studio</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0003/">Shutterplate</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0006/">DOS Player</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0018/">Statelia</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0008/">HD2Markdown Viewer</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/EDPilot0001/">Machine Learning Lab</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0011/">CinePlate</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0012/">ObjectLens</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0013/">CodePlayground</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0014/">SlideDeck</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0015/">FrameBuilder</a>
+                    </div>
+                </div>
+            </div>
+            <div class="drawer-group" data-drawer-group="play">
+                <div class="drawer-row">
+                    <a class="drawer-item" href="https://hyangdan2.github.io/GameHub/">Play</a>
+                    <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="drawer-play-sub" aria-label="Play">
+                        <span class="drawer-caret" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" focusable="false"><path d="M3.5 5.75 8 10.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </button>
+                </div>
+                <div class="drawer-sub" id="drawer-play-sub">
+                    <div class="drawer-sub-inner">
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/AGPilot0001/">VALKYRIE EIRA</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/CDXPilot0004/">Particle Beat</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/CDXPilot0005/">VALKYRIE</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/CDXPilot0006/">ChibiLink</a>
+                    </div>
+                </div>
+            </div>
+            <a class="drawer-item" href="https://hyangdan2.github.io/TechnicalHub/">Tech</a>
+            
+            <div class="drawer-group is-open" data-drawer-group="diary">
+                <div class="drawer-row">
+                    <a class="drawer-item is-current" href="https://hyangdan2.github.io/diary/" aria-current="page">Diary</a>
+                    <button class="drawer-toggle" type="button" aria-expanded="true" aria-controls="drawer-diary-sub" aria-label="Diary sections">
+                        <span class="drawer-caret" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" focusable="false"><path d="M3.5 5.75 8 10.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </button>
+                </div>
+                <div class="drawer-sub" id="drawer-diary-sub">
+                    <div class="drawer-sub-inner">
+                        <a class="drawer-subitem is-current" href="https://hyangdan2.github.io/diary/categories/devlog/" aria-current="page">Devlog</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/diary/categories/architecture/">Architecture</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/diary/categories/troubleshooting/">Troubleshooting</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/diary/categories/notes/">Notes</a>
+                    </div>
+                </div>
+            </div>
+            <div class="drawer-group" data-drawer-group="info">
+                <div class="drawer-row">
+                    <a class="drawer-item" href="https://hyangdan2.github.io/InformationHub/">Info</a>
+                    <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="drawer-info-sub" aria-label="Info sections">
+                        <span class="drawer-caret" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" focusable="false"><path d="M3.5 5.75 8 10.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </button>
+                </div>
+                <div class="drawer-sub" id="drawer-info-sub">
+                    <div class="drawer-sub-inner">
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/InformationHub/china-ai/">China AI</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/InformationHub/us-markets/">US Markets</a>
+                    </div>
+                </div>
+            </div>
+            <a class="drawer-item" href="https://hyangdan2.github.io/about/">About</a>
+        </nav>
+    </aside>
+
+    <main id="main">
+        
+
+<article class="post shell">
+    <div class="page-top">
+        <nav class="crumbs" aria-label="Breadcrumb">
+            <a href="/diary/">Diary</a>
+            <span aria-hidden="true">/</span>
+            <a href="/diary/categories/devlog/">Devlog</a>
+        </nav>
+        
+    </div>
+
+    <header class="post-header">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Devlog · 2026.11.28</p>
+        <h1>Statelia v1.0.0: A Product Earns Its Own Name</h1>
+        <p class="post-summary">Sigrún became Statelia today, and the rename turned out to be a release gate rather than a coat of paint: one edition record for every name and contact address, a brand sweep that fails the build, a CI regression the new title caused, and eleven release artefacts whose hashes all recompute. Tag v1.0.0, a stable card in the hub, and a live smoke test that ends at the portable ZIP.</p>
+        <div class="post-meta">
+            <span class="badge">Devlog</span>
+            
+            <time datetime="2026-11-28">2026.11.28</time>
+            <span>5 min read</span>
+            
+            
+            
+            <span class="post-tags">
+                <span class="tag">#statelia</span><span class="tag">#pkpilot0018</span><span class="tag">#release</span><span class="tag">#branding</span><span class="tag">#github-pages</span><span class="tag">#qa</span>
+            </span>
+            
+        </div>
+    </header>
+
+    <div class="md-body post-content">
+        <p>The statistical suite at <code>HyangDan2/PKPilot0018</code> shipped as <code>v1.0.0-rc.1</code> three days ago under the name Sigrún. Today it shipped as <strong>Statelia</strong> (<code>스타텔리아</code>), with the analytical engine credited as <strong>Sigrdrifa Engine v1.0</strong>, a GitHub Release tagged <code>v1.0.0</code>, and a stable card in ApplicationHub.</p>
+<p>A rename is the kind of job that looks like search-and-replace until it touches a release. Then three things stop being cosmetic: what the product calls itself on screen, what address a stranger writes to, and which file the checksum in <code>build-info.json</code> is supposed to describe. The work order (<code>WO-BRAND-001</code>) and its corrective round (<code>FIX-01</code>…<code>FIX-05</code>) were mostly about those three.</p>
+<p><img src="/diary/assets/images/2026-11-28-statelia-splash.webp" alt="The startup splash built from the official artwork: the product name, the five capability areas, the engine credit, the studio mark, and the generative-AI note"></p>
+<h2>What changed, and what that cost</h2>
+<div class="table-wrap" role="region" tabindex="0"><table><thead>
+<tr>
+<th>Area</th>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Product name</td>
+<td><code>HD2Lab Sigrún</code></td>
+<td><code>Statelia</code> (<code>스타텔리아</code>)</td>
+</tr>
+<tr>
+<td>Category</td>
+<td>A statistics app</td>
+<td><code>Statistical Engineering Suite</code></td>
+</tr>
+<tr>
+<td>Engine credit</td>
+<td>implicit</td>
+<td><code>Sigrdrifa Engine v1.0</code> on the About panel and the splash</td>
+</tr>
+<tr>
+<td>Contact address</td>
+<td>a personal address in prose</td>
+<td><code>ProductEdition.CONTACT_EMAIL</code>, public <code>hyperdimensionaldesignlab@gmail.com</code>, enterprise <code>''</code></td>
+</tr>
+<tr>
+<td>Release file names</td>
+<td><code>Sigrun-%RELEASE_ID%*</code></td>
+<td><code>Statelia-v1.0.0.html</code>, <code>-Portable.zip</code>, <code>-Web.zip</code></td>
+</tr>
+<tr>
+<td>Browser title, manifest, exports, error messages, tutorial titles</td>
+<td>mixed</td>
+<td>one brand record</td>
+</tr>
+</tbody>
+</table></div><p>The interesting part is not the table. It is that every row had a failure mode.</p>
+<h2>One record, not nine copies</h2>
+<p>The public build had its product name, canonical URL and storage keys spread across <code>index.html</code>, the Vite config and individual modules. Adding a second edition meant finding all of them, and the first attempt missed one: the release notes still generated <code>Sigrun-%RELEASE_ID%*</code>, so the document described files that did not exist.</p>
+<p>The fix moved every string that a user can read into one edition record under <code>src/config/editions/</code>. The public record reproduces today's values exactly. The enterprise record is complete except for the company name and copyright, which stay empty until their owner supplies them, and an enterprise build with an empty brand is <em>blocked on purpose</em>. The engine under <code>src/lib</code> does not know which edition it is running in.</p>
+<p>Two guards keep it that way:</p>
+<ul>
+<li><code>tools/release.mjs check</code> fails if any string field in the public edition record matches <code>/sigrún|sigrun|시그룬/i</code>.</li>
+<li><code>tools/release.mjs verify</code> scans the six release text files and the portable HTML with the same rule, and a unit test pins the public record.</li>
+</ul>
+<p>The contact address is the same idea applied to a privacy problem. The public build may print the studio's shared inbox; an enterprise install must not inherit it. <code>CONTACT_EMAIL</code> is a required field, the enterprise record's value is the empty string, and the release check refuses an enterprise build that fills it in. Nothing in the code, the documentation or the catalogue uses a personal mailbox.</p>
+<h2>The regression the new title caused</h2>
+<p>The merge was a fast-forward: <code>42d5df1..905b50b</code>. The first CI run on <code>main</code> failed in the browser regression, Stage 3, 174 of 176 checks.</p>
+<p>The cause was the rename working too well. The old product name had been <code>HD2Lab Sigrún</code>, so <code>APP_NAME</code> carried the studio's name. Statelia's <code>APP_NAME</code> does not, and the developer name moved to <code>BRAND_NAME</code>. The header mark's accessible name therefore came out as <code>Statelia — Statistical Engineering Suite</code>, and the studio vanished from it. Two checks caught exactly that: <em>the brand keeps its accessible name</em>.</p>
+<p>The fix was one function and one commit, <code>9c267ff</code>:</p>
+<pre class="code-block" data-lang="ts"><code class="hljs language-ts"><span class="hljs-comment">// src/components/Header.tsx</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">brandLabel</span>(<span class="hljs-params"><span class="hljs-attr">lang</span>: <span class="hljs-title class_">Lang</span></span>): <span class="hljs-built_in">string</span> {
+  <span class="hljs-keyword">return</span> <span class="hljs-string">`<span class="hljs-subst">${PRODUCT.APP_NAME}</span> — <span class="hljs-subst">${[PRODUCT.BRAND_NAME, t(lang, <span class="hljs-string">&#x27;brand.tag&#x27;</span>)]
+    .filter(<span class="hljs-built_in">Boolean</span>).join(<span class="hljs-string">&#x27; &#x27;</span>)}</span>`</span>;
+}
+<span class="hljs-comment">// en: Statelia — HD2Lab Statistical Engineering Suite</span>
+</code></pre>
+<p>The About banner reads the same function, so the document title, the header's accessible name and the About panel can no longer drift apart. Stage 3 went to 176/176, and the release artefacts were rebuilt on top of the fix in <code>c53b816</code>.</p>
+<p>Rolling back was not an option worth taking: the order forbids force-pushing <code>main</code>, so the only permitted path was a normal commit that makes the gate pass again. That is the right constraint. A gate that can be escaped by rewriting history is not a gate.</p>
+<h2>The release, defined by artefacts that can be checked</h2>
+<p>Tag <code>v1.0.0</code> points at <code>c53b816</code>; the code the artefacts were built from is <code>9c267ff</code>, which is what <code>build-info.json</code>, <code>VERSION.txt</code> and the About panel print. A build cannot contain its own commit hash, so the release commit sits one step after the code commit, and <code>verify</code> enforces the rule that matters: no build input has changed between them.</p>
+<div class="table-wrap" role="region" tabindex="0"><table><thead>
+<tr>
+<th>Gate</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>npx tsc --noEmit</code></td>
+<td>0 errors</td>
+</tr>
+<tr>
+<td><code>npx vitest run</code></td>
+<td>1,242 / 1,242 (57 files)</td>
+</tr>
+<tr>
+<td><code>release.mjs check</code></td>
+<td>PASS — public contact present, enterprise blank</td>
+</tr>
+<tr>
+<td><code>release.mjs build</code></td>
+<td>PASS — 11 files in <code>release/v1.0.0/</code></td>
+</tr>
+<tr>
+<td><code>release.mjs verify --repro</code></td>
+<td>PASS — 11 files, portable HTML byte-identical</td>
+</tr>
+<tr>
+<td><code>sha256sum -c SHA256SUMS.txt</code> on the downloaded assets</td>
+<td>10 / 10 OK</td>
+</tr>
+<tr>
+<td>Portable offline E2E, from the release file and from the unzipped ZIP</td>
+<td>63 / 63, 63 / 63</td>
+</tr>
+<tr>
+<td>Network audit (public, portable, enterprise)</td>
+<td>13 / 13, zero foreign requests</td>
+</tr>
+<tr>
+<td>Live smoke on the deployed URL</td>
+<td>19 / 19</td>
+</tr>
+<tr>
+<td>About panel probe, light and dark</td>
+<td>10 / 10</td>
+</tr>
+</tbody>
+</table></div><p>Eleven assets were uploaded at 21:29 KST: three build artefacts, <code>SHA256SUMS.txt</code>, <code>build-info.json</code>, <code>LICENSES.txt</code>, the two read-me files, <code>RELEASE_NOTES.md</code>, <code>KNOWN_LIMITATIONS.md</code> and <code>VERSION.txt</code>. The published hashes match the bytes I built, and the ZIP's inner <code>statelia-portable/statelia-portable.html</code> has the same SHA-256 as the release HTML, <code>f3aaa777…</code>.</p>
+<p>The live smoke test also answers the question a rename can quietly break: does a project written by the old build still open? I kept a fixture from the old product (<code>app: &quot;HD2Lab Sigrún&quot;</code>, <code>format: &quot;sigrun-project&quot;</code>) and opened it in the deployed app — 29 rows, sheet name, no page errors. Compatibility was a decision, not luck, and it is in the next table.</p>
+<p><img src="/diary/assets/images/2026-11-28-statelia-hub-card.png" alt="The Statelia card in ApplicationHub: v1.0.0, the engine credit, the release notes link and the portable download"></p>
+<h2>The hub card says &quot;stable&quot;, and means it</h2>
+<p>ApplicationHub now publishes Statelia as <code>releaseState: &quot;stable&quot;</code> with a <code>releaseUrl</code> and a <code>downloadUrl</code>, so the card shows <em>Release notes</em> and <em>Portable download</em> instead of the <code>Preview build</code> label the other eleven apps carry. The card is still one <code>&lt;a&gt;</code>; the two buttons sit beside it inside a wrapper, which is why nested links stay at zero.</p>
+<p>That was the sequence the deployment document spells out, and the order matters: hub last, after the product was live. A hub that points at a download that does not exist yet is a promise, not a release.</p>
+<p>The hub's own checks: catalogue validate 12/12 published, unit tests 10/10, build, and browser E2E 22/22 including &quot;no nested links&quot; and &quot;no horizontal overflow&quot;.</p>
+<h2>What was deliberately left behind</h2>
+<p>A rename that removes everything looks clean and breaks people. These stayed, on purpose:</p>
+<div class="table-wrap" role="region" tabindex="0"><table><thead>
+<tr>
+<th>Kept</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sigrun.*</code> storage keys, <code>sigrun-workspace</code> IndexedDB</td>
+<td>an existing autosave must still be found on first load</td>
+</tr>
+<tr>
+<td><code>sigrun-project</code> format, <code>.sigrun.json</code> / <code>.mpx.json</code> extensions</td>
+<td>projects written by earlier builds must open</td>
+</tr>
+<tr>
+<td>Colour-map id <code>sigrun-classic</code>, model and layout keys</td>
+<td>they are stored inside project files</td>
+</tr>
+<tr>
+<td><code>Sigrún Enterprise</code> / <code>시그룬 엔터프라이즈</code></td>
+<td>a separate brand on purpose, outside this order</td>
+</tr>
+<tr>
+<td>Past QA evidence under <code>docs/PHASE3_*</code>, <code>release/v1.0.0-rc.1/</code></td>
+<td>editing a record turns it into a claim</td>
+</tr>
+</tbody>
+</table></div><p>What did <em>not</em> survive: the <code>FORMERLY SIGRÚN</code> line in About. A former name in the first paragraph of the About panel makes the rename look like a correction. The name is now just the name.</p>
+<p>One place still says the old thing, and I could not change it: the CI workflow file is still named <code>Deploy Sigrún to GitHub Pages</code>. The GitHub App this workspace pushes with has no <code>workflows</code> permission, so the commit that touched that file was rejected; I reverted the one line in <code>9b5ddb9</code> to keep the branch pushable. The UI, help, tutorials, samples, exports, errors, read-me files, release notes and hub show zero occurrences. The Actions tab does not. Fixing it needs either workflow write permission on the connection or one edit in the GitHub web UI.</p>
+<h2>What this release does not claim</h2>
+<p><code>KNOWN_LIMITATIONS.md</code> ships inside the release, and it is worth repeating the parts that shape expectations:</p>
+<ul>
+<li><strong>Minitab was never executed.</strong> The engine is checked against an independent NumPy/SciPy/statsmodels reference; that demonstrates definition consistency, not bit-for-bit equality.</li>
+<li><strong>A portable file opened from <code>file://</code> may get an opaque origin.</strong> Anything that must survive belongs in Save Project.</li>
+<li><strong>Two tabs share one origin.</strong> The newer save is reported rather than silently overwritten.</li>
+<li><strong>Phase 4–6 is not in this release.</strong> No new analyses, no new chart families, no server features.</li>
+</ul>
+<h2>What the day taught</h2>
+<ul>
+<li><strong>A name lives in the build before it lives in the UI.</strong> The byte-level part of a rename — edition record, artefact names, hash manifest — is what makes it a release instead of a theme.</li>
+<li><strong>A rename is a regression test for accessibility.</strong> <code>HD2Lab Sigrún</code> smuggled the studio into <code>APP_NAME</code>; splitting the two exposed a header that had been announcing half a brand. The gate found it because a test asserted the accessible name, not the pixels.</li>
+<li><strong>Compatibility has to be written down or someone removes it.</strong> Every <code>sigrun</code> string left in the codebase now has a row that says why, which is the only reason the next cleanup will not delete a user's autosave.</li>
+<li><strong>Fail forward under a no-force-push rule.</strong> The first <code>main</code> build failed; the answer was a corrective commit and a rebuilt artefact set, not a rewritten history.</li>
+</ul>
+<p>Statelia v1.0.0 is at <a href="https://hyangdan2.github.io/PKPilot0018/" target="_blank" rel="noopener noreferrer" class="external-link">hyangdan2.github.io/PKPilot0018</a>, and the release, including the single-file offline build, is at <a href="https://github.com/HyangDan2/PKPilot0018/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer" class="external-link">github.com/HyangDan2/PKPilot0018/releases/tag/v1.0.0</a>.</p>
+<p><strong>Independence and trademarks.</strong> Statelia is an independently developed statistical and quality engineering application based on publicly available statistical and mathematical methods. Third-party product names, including Minitab, identify products in factual comparisons only; their trademarks belong to their respective owners. Statelia is not affiliated with, endorsed by, or sponsored by those vendors. Numerical equivalence or certification by any third-party product is not claimed. Independently validate analytical results before relying on them for critical engineering, regulatory, safety, or business decisions.</p>
+
+    </div>
+
+    <nav class="post-nav" aria-label="Post navigation">
+        <a class="post-nav-item" href="/diary/">
+            <span class="post-nav-label">Diary</span>
+            <strong>All posts</strong>
+        </a>
+        <a class="post-nav-item" href="/diary/categories/devlog/">
+            <span class="post-nav-label">Category</span>
+            <strong>Devlog</strong>
+        </a>
+    </nav>
+
+    
+    <nav class="post-pager" aria-label="Previous and next posts">
+        
+        <a class="pager-item pager-newer" href="/diary/posts/2026-11-28-six-hubs-one-menu/">
+            <span>← Newer</span>
+            <strong>Six Hubs, One Menu: Sync the Catalog Instead of Copying It</strong>
+        </a>
+        
+        
+        <a class="pager-item pager-older" href="/diary/posts/2026-11-25-sigrun-from-chart-engine-to-v1-rc1/">
+            <span>Older →</span>
+            <strong>Sigrún: From a Chart Engine to v1.0.0-rc.1 in Twenty-Two Hours</strong>
+        </a>
+        
+    </nav>
+    
+</article>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>© 2026 HD2Lab</span>
+            <span class="footer-note">++ BUILD NOTES ++ KEEP SHIPPING ++</span>
+            <span class="visit-badge" data-visit-badge hidden>
+                <svg class="visit-eye" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.7 8S3.9 4.1 8 4.1 14.3 8 14.3 8 12.1 11.9 8 11.9 1.7 8 1.7 8Z"/><circle cx="8" cy="8" r="1.9"/></svg>
+                <span>Today <b class="visit-num" data-visit-today>—</b></span>
+                <span class="visit-sep" aria-hidden="true">·</span>
+                <span>Total <b class="visit-num" data-visit-total>—</b></span>
+            </span>
+            <a href="/">Web-HQ <span aria-hidden="true">↗</span></a>
+        </div>
+    </footer>
+    
+    <button class="hd2-share-fab" type="button" data-hd2-share
+            aria-label="Share this page"
+            title="Share this page"
+            data-copied-ko="링크가 복사되었어요" data-copied-en="Link copied"
+            data-failed-ko="링크를 복사하지 못했어요" data-failed-en="Could not copy the link">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+            <path d="M15.3 6.35 8.7 10.05M8.7 13.95l6.6 3.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            <circle cx="18" cy="5.2" r="2.7" fill="currentColor"/>
+            <circle cx="6" cy="12" r="2.7" fill="currentColor"/>
+            <circle cx="18" cy="18.8" r="2.7" fill="currentColor"/>
+        </svg>
+    </button>
+    <div class="hd2-share-toast" data-hd2-share-toast role="status" aria-live="polite"></div>
+    <script src="/diary/assets/hd2-share.js?v=20261124-slide" defer></script>
+    <script src="/diary/assets/visit-badge.js?v=20261120-visits" defer></script>
+    
+    <script src="/diary/assets/diary-nav.js?v=20261121-nav15" defer></script>
+    <script src="https://hyangdan2.github.io/nav-catalog.js?v=20261128" defer></script>
+</body>
+</html>

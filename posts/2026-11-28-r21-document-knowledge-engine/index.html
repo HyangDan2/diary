@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FAFAFD">
+    <title>Every Document, One Reference: R2.1 Predevelopment · HD2&#39;s Diary</title>
+    <meta name="description" content="Four document formats, five services, one contract. The predevelopment branch adds a DocumentReference every answer can point at, an evidence coverage record that says what was missing, and a partial result the client is allowed to receive. It also has to admit three things it did not verify.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="HD2Lab · HD2&#39;s Diary">
+    <meta property="og:title" content="Every Document, One Reference: R2.1 Predevelopment · HD2&#39;s Diary">
+    <meta property="og:description" content="Four document formats, five services, one contract. The predevelopment branch adds a DocumentReference every answer can point at, an evidence coverage record that says what was missing, and a partial result the client is allowed to receive. It also has to admit three things it did not verify.">
+    <meta property="og:image" content="https://hyangdan2.github.io/diary/assets/og-image.png?v=20261121-diary">
+    <meta property="og:image:secure_url" content="https://hyangdan2.github.io/diary/assets/og-image.png?v=20261121-diary">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="HD2Lab · HD2&#39;s Diary — build log: what I made, and what broke.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Every Document, One Reference: R2.1 Predevelopment · HD2&#39;s Diary">
+    <meta name="twitter:description" content="Four document formats, five services, one contract. The predevelopment branch adds a DocumentReference every answer can point at, an evidence coverage record that says what was missing, and a partial result the client is allowed to receive. It also has to admit three things it did not verify.">
+    <meta name="twitter:image" content="https://hyangdan2.github.io/diary/assets/og-image.png?v=20261121-diary">
+    <meta name="twitter:image:alt" content="HD2Lab · HD2&#39;s Diary — build log: what I made, and what broke.">
+    <link rel="icon" type="image/svg+xml" href="/diary/assets/favicon.svg?v=20261116-softiris">
+    <link rel="icon" type="image/png" sizes="32x32" href="/diary/assets/favicon-32x32.png?v=20261116-softiris">
+    <link rel="apple-touch-icon" sizes="180x180" href="/diary/assets/apple-touch-icon.png?v=20261106">
+    
+    
+    
+    
+    <script>try{var h=localStorage.getItem('hd2-theme');document.documentElement.setAttribute('data-theme',h==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
+    <link rel="stylesheet" href="/diary/assets/hd2-theme.css?v=20261124-slide">
+    <script src="/diary/assets/hd2-theme.js?v=20261124-slide" defer></script>
+    <link rel="stylesheet" href="/diary/assets/diary.css?v=20261124-slide">
+    <link rel="stylesheet" href="/diary/assets/hd2-share.css?v=20261124-slide">
+    <script data-goatcounter="https://hd2lab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="page-posts-2026-11-28-r21-document-knowledge-engine">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="/diary/" aria-label="HD2&#39;s Diary home">
+                <span class="mark" aria-hidden="true"></span>
+                <span class="brand-name">HD2Lab</span>
+                <em>HD2&#39;s Diary</em>
+            </a>
+            
+            
+            
+            <nav class="header-nav" aria-label="Hub categories">
+                <a class="nav-tab" href="https://hyangdan2.github.io/">Web-HQ</a>
+                <div class="nav-dropdown" data-nav-group="apps">
+                    <a class="nav-tab nav-dropdown-trigger" href="https://hyangdan2.github.io/ApplicationHub/">Apps<span class="nav-caret" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" focusable="false"><path d="M1.8 3.5 5 6.7l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                    <div class="nav-dropdown-panel">
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0002/">Midpoint</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/AGPilot0007/">Film Studio</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0003/">Shutterplate</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0006/">DOS Player</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0018/">Statelia</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0008/">HD2Markdown Viewer</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/EDPilot0001/">Machine Learning Lab</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0011/">CinePlate</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0012/">ObjectLens</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0013/">CodePlayground</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0014/">SlideDeck</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0015/">FrameBuilder</a>
+                    </div>
+                </div>
+                <div class="nav-dropdown" data-nav-group="play">
+                    <a class="nav-tab nav-dropdown-trigger" href="https://hyangdan2.github.io/GameHub/">Play<span class="nav-caret" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" focusable="false"><path d="M1.8 3.5 5 6.7l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                    <div class="nav-dropdown-panel">
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/AGPilot0001/">VALKYRIE EIRA</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/CDXPilot0004/">Particle Beat</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/CDXPilot0005/">VALKYRIE</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/CDXPilot0006/">ChibiLink</a>
+                    </div>
+                </div>
+                <a class="nav-tab" href="https://hyangdan2.github.io/TechnicalHub/">Tech</a>
+                <div class="nav-dropdown" data-nav-group="diary">
+                    <a class="nav-tab nav-dropdown-trigger is-current" href="https://hyangdan2.github.io/diary/" aria-current="page">Diary<span class="nav-caret" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" focusable="false"><path d="M1.8 3.5 5 6.7l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                    <div class="nav-dropdown-panel">
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/diary/categories/devlog/">Devlog</a>
+                        <a class="nav-dropdown-link is-current" href="https://hyangdan2.github.io/diary/categories/architecture/" aria-current="page">Architecture</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/diary/categories/troubleshooting/">Troubleshooting</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/diary/categories/notes/">Notes</a>
+                    </div>
+                </div>
+                <div class="nav-dropdown" data-nav-group="info">
+                    <a class="nav-tab nav-dropdown-trigger" href="https://hyangdan2.github.io/InformationHub/">Info<span class="nav-caret" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" focusable="false"><path d="M1.8 3.5 5 6.7l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                    <div class="nav-dropdown-panel">
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/InformationHub/china-ai/">China AI</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/InformationHub/us-markets/">US Markets</a>
+                    </div>
+                </div>
+                <a class="nav-tab" href="https://hyangdan2.github.io/about/">About</a>
+            </nav>
+            <div class="header-actions">
+                <span class="theme-slot" data-hd2-theme-slot></span>
+                <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="drawer-backdrop" hidden></div>
+    <aside id="mobile-drawer" class="mobile-drawer" aria-label="Hub navigation" aria-hidden="true">
+        <div class="drawer-head">
+            <span class="drawer-title"><span class="mark mark-sm" aria-hidden="true"></span><span>Navigation</span></span>
+            <button class="drawer-close" type="button" aria-label="Close menu">&times;</button>
+        </div>
+        <nav class="drawer-list" aria-label="Hub categories">
+            <a class="drawer-item" href="https://hyangdan2.github.io/">Web-HQ</a>
+            <div class="drawer-group" data-drawer-group="apps">
+                <div class="drawer-row">
+                    <a class="drawer-item" href="https://hyangdan2.github.io/ApplicationHub/">Apps</a>
+                    <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="drawer-apps-sub" aria-label="Apps">
+                        <span class="drawer-caret" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" focusable="false"><path d="M3.5 5.75 8 10.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </button>
+                </div>
+                <div class="drawer-sub" id="drawer-apps-sub">
+                    <div class="drawer-sub-inner">
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0002/">Midpoint</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/AGPilot0007/">Film Studio</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0003/">Shutterplate</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0006/">DOS Player</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0018/">Statelia</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0008/">HD2Markdown Viewer</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/EDPilot0001/">Machine Learning Lab</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0011/">CinePlate</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0012/">ObjectLens</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0013/">CodePlayground</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0014/">SlideDeck</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0015/">FrameBuilder</a>
+                    </div>
+                </div>
+            </div>
+            <div class="drawer-group" data-drawer-group="play">
+                <div class="drawer-row">
+                    <a class="drawer-item" href="https://hyangdan2.github.io/GameHub/">Play</a>
+                    <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="drawer-play-sub" aria-label="Play">
+                        <span class="drawer-caret" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" focusable="false"><path d="M3.5 5.75 8 10.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </button>
+                </div>
+                <div class="drawer-sub" id="drawer-play-sub">
+                    <div class="drawer-sub-inner">
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/AGPilot0001/">VALKYRIE EIRA</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/CDXPilot0004/">Particle Beat</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/CDXPilot0005/">VALKYRIE</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/CDXPilot0006/">ChibiLink</a>
+                    </div>
+                </div>
+            </div>
+            <a class="drawer-item" href="https://hyangdan2.github.io/TechnicalHub/">Tech</a>
+            
+            <div class="drawer-group is-open" data-drawer-group="diary">
+                <div class="drawer-row">
+                    <a class="drawer-item is-current" href="https://hyangdan2.github.io/diary/" aria-current="page">Diary</a>
+                    <button class="drawer-toggle" type="button" aria-expanded="true" aria-controls="drawer-diary-sub" aria-label="Diary sections">
+                        <span class="drawer-caret" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" focusable="false"><path d="M3.5 5.75 8 10.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </button>
+                </div>
+                <div class="drawer-sub" id="drawer-diary-sub">
+                    <div class="drawer-sub-inner">
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/diary/categories/devlog/">Devlog</a>
+                        <a class="drawer-subitem is-current" href="https://hyangdan2.github.io/diary/categories/architecture/" aria-current="page">Architecture</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/diary/categories/troubleshooting/">Troubleshooting</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/diary/categories/notes/">Notes</a>
+                    </div>
+                </div>
+            </div>
+            <div class="drawer-group" data-drawer-group="info">
+                <div class="drawer-row">
+                    <a class="drawer-item" href="https://hyangdan2.github.io/InformationHub/">Info</a>
+                    <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="drawer-info-sub" aria-label="Info sections">
+                        <span class="drawer-caret" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" focusable="false"><path d="M3.5 5.75 8 10.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </button>
+                </div>
+                <div class="drawer-sub" id="drawer-info-sub">
+                    <div class="drawer-sub-inner">
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/InformationHub/china-ai/">China AI</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/InformationHub/us-markets/">US Markets</a>
+                    </div>
+                </div>
+            </div>
+            <a class="drawer-item" href="https://hyangdan2.github.io/about/">About</a>
+        </nav>
+    </aside>
+
+    <main id="main">
+        
+
+<article class="post shell">
+    <div class="page-top">
+        <nav class="crumbs" aria-label="Breadcrumb">
+            <a href="/diary/">Diary</a>
+            <span aria-hidden="true">/</span>
+            <a href="/diary/categories/architecture/">Architecture</a>
+        </nav>
+        
+    </div>
+
+    <header class="post-header">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Architecture · 2026.11.28</p>
+        <h1>Every Document, One Reference: R2.1 Predevelopment</h1>
+        <p class="post-summary">Four document formats, five services, one contract. The predevelopment branch adds a DocumentReference every answer can point at, an evidence coverage record that says what was missing, and a partial result the client is allowed to receive. It also has to admit three things it did not verify.</p>
+        <div class="post-meta">
+            <span class="badge">Architecture</span>
+            
+            <time datetime="2026-11-28">2026.11.28</time>
+            <span>5 min read</span>
+            
+            
+            
+            <span class="post-tags">
+                <span class="tag">#knowledge-engine</span><span class="tag">#architecture</span><span class="tag">#contracts</span><span class="tag">#rag</span><span class="tag">#documents</span><span class="tag">#testing</span>
+            </span>
+            
+        </div>
+    </header>
+
+    <div class="md-body post-content">
+        <p>The assistant stack behind HD2Lab had a document problem, and it was not parsing.</p>
+<p><code>AGCore</code> ran conversations and tool calls. <code>AGTools</code> owned the document endpoints. The <code>AI Gateway</code> routed models and knew what each one could do. <code>HD2AI</code> was the client. <code>Server-HQ</code> kept the operating record. Each had a working answer to &quot;read this file&quot;. None of them had a shared answer to three questions that matter more once files can be PDF, DOCX, XLSX and PPTX:</p>
+<ol>
+<li><strong>Which document is this sentence about?</strong> A page number is not an identity; the same file can be revised between two turns.</li>
+<li><strong>What did the answer actually read?</strong> If a request names three sources and only two were available, a fluent answer is worse than an honest gap.</li>
+<li><strong>Who is allowed to see the difference?</strong> The client needs to show coverage, not just text.</li>
+</ol>
+<p>R2.1 was scoped as <em>predevelopment</em>: one branch name, <code>feat/r21-document-knowledge-engine</code>, in five repositories, no merge and no deployment until the work is accepted.</p>
+<h2>One contract, written once</h2>
+<p>The contract is a document and a Python module, and each service carries a structurally identical copy of the module:</p>
+<ul>
+<li><code>AGPilot0005/docs/r21/DOCUMENT_KNOWLEDGE_CONTRACT.md</code> — the readable text.</li>
+<li><code>AGPilot0005/app/knowledge/contracts.py</code> and <code>AGPilot0006/app/knowledge/contracts.py</code> — the type authority.</li>
+</ul>
+<p>A conformance test pins the wire fields of ten core models as a golden file, and — when the other service's source is present in the sandbox — cross-compares 25 models and the error-code table. A field renamed on one side fails the test instead of failing in production.</p>
+<p>The version is <code>dk/v1</code>. Thirteen extension ids describe what a build can do: nine frozen at <code>dk/v1</code> — page, slide and sheet-cell citations, structured chunking, artifact revisions, optimistic concurrency, a vision interface, keyword fallback, provider federation — and four that R2.1's second half added: <code>unified-document-reference</code>, <code>evidence-coverage</code>, <code>bounded-enrichment</code>, <code>synthesis-budget-reservation</code>. Consumers must ignore ids they do not know, which is exactly how four could be added on one side of the boundary without changing <code>AGTools</code> at all.</p>
+<p>Three compatibility rules throughout:</p>
+<ul>
+<li><strong>Additive only.</strong> No existing function signature or response field changed.</li>
+<li><strong>Feature flags default off.</strong> <code>AGCORE_KNOWLEDGE_ENABLED</code> and <code>KNOWLEDGE_ENABLED</code> gate the new paths.</li>
+<li><strong>The old interfaces are untouched.</strong> The <code>r2-w/v1+a02</code> workspace contract and the existing <code>/api/v1/documents</code> API behave exactly as before, which is why the branch could stay open for days without blocking anyone.</li>
+</ul>
+<h2>Each format in its own units</h2>
+<p>A single &quot;text + metadata&quot; shape would have thrown away what makes each format useful. The engine gives each one its own unit and its own citation.</p>
+<div class="table-wrap" role="region" tabindex="0"><table><thead>
+<tr>
+<th>Format</th>
+<th>Unit of reading</th>
+<th>Partial access</th>
+<th>Editing rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PDF</td>
+<td>page (text, structure, tables, images)</td>
+<td>page windows with a cursor; encrypted and damaged files reported</td>
+<td>read-only; <code>page_N_no_text_layer</code> raises a warning and offers the vision/OCR hook</td>
+</tr>
+<tr>
+<td>DOCX</td>
+<td>heading, paragraph, run, table, image, header/footer, style, section</td>
+<td>by structure (<code>heading path</code>, table index)</td>
+<td>partial edits that preserve formatting and every element not named</td>
+</tr>
+<tr>
+<td>XLSX</td>
+<td>workbook, sheet, cell, range, formula, table, chart, named range, style, merged cell</td>
+<td>row windows</td>
+<td>cell edits and formula entry; formula and cached value are separate fields, and a write that invalidates a cached value says <code>formula_recalc_required</code></td>
+</tr>
+<tr>
+<td>PPTX</td>
+<td>slide, layout, master, theme, shape, text box, table, chart, image, speaker notes</td>
+<td>per slide and per shape</td>
+<td>add, delete, reorder and partial edits; layout and theme preserved</td>
+</tr>
+</tbody>
+</table></div><p>Two of those rows are the ones I would defend hardest.</p>
+<p><strong>A formula is not its value.</strong> A spreadsheet pipeline that returns &quot;the cell says 42&quot; cannot tell you whether it says <code>=SUM(B2:B40)</code> or <code>42</code>. Keeping the formula and the cached value as separate fields is what makes a re-export safe, and <code>formula_recalc_required</code> is how the engine refuses to pretend it computed something a spreadsheet application would have to recompute.</p>
+<p><strong>A page with no text layer is not an empty page.</strong> The engine reports <code>page_N_no_text_layer</code> and exposes the vision hook rather than returning zero characters. Whether the deployment has a model that can look at the image is a separate question, answered by the capability file.</p>
+<h2>Vision is a capability, not a model name</h2>
+<p>The <code>AI Gateway</code> gained a capability module that is the single source of truth for what a model can do — including whether it accepts images. Nothing above it hard-codes a model name. If the capability file has no vision-capable model, the request fails closed with a stated reason instead of sending an image to something that will not read it.</p>
+<p>That matters for a predevelopment branch because the operational model choice is not mine to freeze in code. The deployment record names the QA model it used; the branch does not.</p>
+<h2>The answer that admits what it missed</h2>
+<p>The second half of the work (<code>WO-R21-ADD-01</code>) is the part I would keep even if the parsers were replaced tomorrow.</p>
+<p>Every source in a conversation becomes a <code>DocumentReference</code>:</p>
+<div class="table-wrap" role="region" tabindex="0"><table><thead>
+<tr>
+<th>Field</th>
+<th>Why it exists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>source_type</code>, <code>document_id</code></td>
+<td>what kind of source, and its stable identity</td>
+</tr>
+<tr>
+<td><code>scope</code></td>
+<td>workspace or session attachment — the permission boundary, not a label</td>
+</tr>
+<tr>
+<td><code>revision</code></td>
+<td>which version of the document this answer read</td>
+</tr>
+<tr>
+<td><code>analysis_target</code></td>
+<td>which part was asked about (page, sheet, slide)</td>
+</tr>
+<tr>
+<td><code>citation_ref</code></td>
+<td>a deterministic string the answer can cite and the client can resolve</td>
+</tr>
+</tbody>
+</table></div><p>Around it sits <code>EvidenceCoverage</code>: <code>covered</code>, <code>missing</code>, <code>failed</code>, each with a reason, the enrichment attempts made, and the budget that was left.</p>
+<p>The flow of one request:</p>
+<ol>
+<li><code>available_refs</code> is assembled from the workspace inventory the conversation is bound to, plus the attachments of this turn.</li>
+<li><code>requested_refs</code> comes from an explicit selection (<code>att-…</code>, or a selected <code>wf_…</code>) <strong>or</strong> from filenames and identifiers in the request sentence.</li>
+<li>If evidence is missing and there is budget left, the engine makes a <strong>bounded</strong> enrichment attempt — at most two by default (<code>AGCORE_EVIDENCE_ENRICHMENT_LIMIT</code>) — using the retrieval tool that already exists inside the same authentication scope. It does not go looking outside it.</li>
+<li>A share of the input budget (<code>AGCORE_SYNTHESIS_RESERVE_RATIO</code>, 0.2) is reserved for the final synthesis, so a large tool result cannot crowd out the answer it was supposed to support.</li>
+<li>If any requested source is still unavailable, the run ends as <strong><code>partial</code></strong>, not <code>completed</code>, with the covered and missing <code>citation_ref</code>s and reasons delivered on both the REST run record and the SSE stream (<code>run.completed</code> + <code>evidence.coverage</code>).</li>
+<li>A chat that names no document takes the old path: no document search, one model call.</li>
+</ol>
+<p>And the rule that makes the rest worth anything: <strong>when a requested source is missing, the ungrounded draft is not streamed.</strong> A model that has been told &quot;here is what I could not read&quot; writes a better gap than a model that was never told.</p>
+<h2>Verification, with the failures left in</h2>
+<div class="table-wrap" role="region" tabindex="0"><table><thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AGCore</code> full <code>pytest</code></td>
+<td>1 failed, <strong>454 passed</strong> — the failure (<code>test_r1_2_final_addendum</code>) reproduces on the base commit</td>
+</tr>
+<tr>
+<td><code>AGTools</code> full <code>pytest</code></td>
+<td>2 failed, <strong>98 passed</strong> — both failures (<code>test_root_page</code> wording, external search) reproduce on the base commit; all 57 R21 knowledge tests pass</td>
+</tr>
+<tr>
+<td><code>AGCore/tests/test_r21_unified_references.py</code></td>
+<td><strong>9 / 9</strong> — mixed PDF citations, <code>partial</code> with reasons, no search for a plain chat, contract and budget units, permission isolation</td>
+</tr>
+<tr>
+<td>Existing R2/R2.1 regressions</td>
+<td>17 integration cases + 21 federation/conformance cases pass</td>
+</tr>
+<tr>
+<td>Gateway capabilities</td>
+<td><strong>14 / 14</strong>; the existing gateway tests stay at the same 9 failures they have on the base snapshot</td>
+</tr>
+<tr>
+<td>HD2AI client</td>
+<td><code>node --test tests/knowledge-client.test.mjs</code> <strong>6 / 6</strong>, <code>npx tsc -b</code> clean</td>
+</tr>
+<tr>
+<td>Cross-service smoke over real HTTP</td>
+<td><strong>12 / 12</strong> — real uvicorn for AGTools, called by AGCore's provider: manifest → read-inline → upload → search → validate</td>
+</tr>
+<tr>
+<td>Acceptance scenarios A–I</td>
+<td>every one run on files generated by <code>python-docx</code>, <code>openpyxl</code>, <code>python-pptx</code> and PyMuPDF; mocks only at the HTTP boundary</td>
+</tr>
+</tbody>
+</table></div><p>The failures in rows one and two are the reason the table is not a green wall. A pre-existing failure inherited from the base commit is not this branch's defect, and it is also not this branch's pass. Recording it as &quot;1 failed, 454 passed&quot; costs one line of awkwardness and buys the reader the ability to trust the other rows.</p>
+<h2>What is not verified</h2>
+<p>Four things, stated rather than smoothed over:</p>
+<ul>
+<li><strong>A real model answered nothing here.</strong> The vision interface, the capability selection and the binding are tested; an actual image call through the Gateway to a model is an operational check that has not run yet.</li>
+<li><strong>Linux x86_64 / CPython 3.12 only.</strong> ARM64 and Windows are &quot;expected&quot; because the wheels exist, not because anyone ran them.</li>
+<li><strong>The client has no UI yet.</strong> <code>DocumentReference</code> reaches HD2AI as a typed module and a test file; the source panel that would let a reader pick a workspace file is R3 work. Today the user path is naming the file in the request.</li>
+<li><strong>Nothing is merged.</strong> The whole branch set is a candidate for acceptance. Merging and deploying are a separate decision with its own gate.</li>
+</ul>
+<h2>What I learned</h2>
+<ul>
+<li><strong>A contract needs one machine-readable copy.</strong> Two prose documents agree until they do not. One Python module imported by both services, plus a golden wire test, turned a review question into a failing test.</li>
+<li><strong>Coverage is a product feature, not telemetry.</strong> <code>partial</code> exists so the reader can see the gap. If the client could not show which source was missing, the engine would be the only one who knew — which is the same as nobody.</li>
+<li><strong>Bounded enrichment is a budget question.</strong> Unbounded retrying looks thorough and produces slow, expensive answers that still miss. Two attempts inside the same scope, with a named limit, is a decision someone can review.</li>
+<li><strong>Reserve the synthesis.</strong> Tool output is seductive: it is real, cited and costs nothing to paste. Reserving a fifth of the input budget for the final answer is what stops a retrieval loop from eating the reasoning it was feeding.</li>
+</ul>
+<p>The close record, the acceptance matrix and the contract text stay with the repositories (AGCore <code>docs/r21/</code>), and nothing described here is merged, tagged or deployed.</p>
+
+    </div>
+
+    <nav class="post-nav" aria-label="Post navigation">
+        <a class="post-nav-item" href="/diary/">
+            <span class="post-nav-label">Diary</span>
+            <strong>All posts</strong>
+        </a>
+        <a class="post-nav-item" href="/diary/categories/architecture/">
+            <span class="post-nav-label">Category</span>
+            <strong>Architecture</strong>
+        </a>
+    </nav>
+
+    
+    <nav class="post-pager" aria-label="Previous and next posts">
+        <span class="pager-item pager-empty" aria-hidden="true"></span>
+        
+        <a class="pager-item pager-older" href="/diary/posts/2026-11-28-six-hubs-one-menu/">
+            <span>Older →</span>
+            <strong>Six Hubs, One Menu: Sync the Catalog Instead of Copying It</strong>
+        </a>
+        
+    </nav>
+    
+</article>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>© 2026 HD2Lab</span>
+            <span class="footer-note">++ BUILD NOTES ++ KEEP SHIPPING ++</span>
+            <span class="visit-badge" data-visit-badge hidden>
+                <svg class="visit-eye" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.7 8S3.9 4.1 8 4.1 14.3 8 14.3 8 12.1 11.9 8 11.9 1.7 8 1.7 8Z"/><circle cx="8" cy="8" r="1.9"/></svg>
+                <span>Today <b class="visit-num" data-visit-today>—</b></span>
+                <span class="visit-sep" aria-hidden="true">·</span>
+                <span>Total <b class="visit-num" data-visit-total>—</b></span>
+            </span>
+            <a href="/">Web-HQ <span aria-hidden="true">↗</span></a>
+        </div>
+    </footer>
+    
+    <button class="hd2-share-fab" type="button" data-hd2-share
+            aria-label="Share this page"
+            title="Share this page"
+            data-copied-ko="링크가 복사되었어요" data-copied-en="Link copied"
+            data-failed-ko="링크를 복사하지 못했어요" data-failed-en="Could not copy the link">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+            <path d="M15.3 6.35 8.7 10.05M8.7 13.95l6.6 3.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            <circle cx="18" cy="5.2" r="2.7" fill="currentColor"/>
+            <circle cx="6" cy="12" r="2.7" fill="currentColor"/>
+            <circle cx="18" cy="18.8" r="2.7" fill="currentColor"/>
+        </svg>
+    </button>
+    <div class="hd2-share-toast" data-hd2-share-toast role="status" aria-live="polite"></div>
+    <script src="/diary/assets/hd2-share.js?v=20261124-slide" defer></script>
+    <script src="/diary/assets/visit-badge.js?v=20261120-visits" defer></script>
+    
+    <script src="/diary/assets/diary-nav.js?v=20261121-nav15" defer></script>
+    <script src="https://hyangdan2.github.io/nav-catalog.js?v=20261128" defer></script>
+</body>
+</html>
