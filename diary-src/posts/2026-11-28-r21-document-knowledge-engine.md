@@ -2,7 +2,7 @@
 title: "Every Document, One Reference: R2.1 Predevelopment"
 date: 2026-11-28T22:30:00+09:00
 category: Architecture
-summary: "Four document formats, five services, one contract. The predevelopment branch adds a DocumentReference every answer can point at, an evidence coverage record that says what was missing, and a partial result the client is allowed to receive. It also has to admit three things it did not verify."
+summary: "Four document formats, five services, one contract. The predevelopment branch adds a DocumentReference every answer can point at, an evidence coverage record that says what was missing, and a partial result the client is allowed to receive. It also has to admit four things it did not verify."
 tags: [knowledge-engine, architecture, contracts, rag, documents, testing]
 lang: en
 layout: post
