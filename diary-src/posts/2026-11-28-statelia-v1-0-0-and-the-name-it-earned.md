@@ -8,7 +8,7 @@ lang: en
 layout: post
 ---
 
-The statistical suite at `HyangDan2/PKPilot0018` shipped as `v1.0.0-rc.1` three days ago under the name Sigrún. Today it shipped as **Statelia** (`스타텔리아`), with the analytical engine credited as **Sigrdrifa Engine v1.0**, a GitHub Release tagged `v1.0.0`, and a stable card in ApplicationHub.
+The statistical suite at `HyangDan2/PKPilot0018` shipped as `v1.0.0-rc.1` three days ago under the name Sigrún. Today it shipped as **Statelia** (스타텔리아), with the analytical engine credited as **Sigrdrifa Engine v1.0**, a GitHub Release tagged `v1.0.0`, and a stable card in ApplicationHub.
 
 A rename is the kind of job that looks like search-and-replace until it touches a release. Then three things stop being cosmetic: what the product calls itself on screen, what address a stranger writes to, and which file the checksum in `build-info.json` is supposed to describe. The work order (`WO-BRAND-001`) and its corrective round (`FIX-01`…`FIX-05`) were mostly about those three.
 
@@ -18,7 +18,7 @@ A rename is the kind of job that looks like search-and-replace until it touches 
 
 | Area | Before | After |
 | --- | --- | --- |
-| Product name | `HD2Lab Sigrún` | `Statelia` (`스타텔리아`) |
+| Product name | `HD2Lab Sigrún` | `Statelia` (스타텔리아) |
 | Category | A statistics app | `Statistical Engineering Suite` |
 | Engine credit | implicit | `Sigrdrifa Engine v1.0` on the About panel and the splash |
 | Contact address | a personal address in prose | `ProductEdition.CONTACT_EMAIL`, public `hyperdimensionaldesignlab@gmail.com`, enterprise `''` |
@@ -101,7 +101,7 @@ A rename that removes everything looks clean and breaks people. These stayed, on
 | `sigrun.*` storage keys, `sigrun-workspace` IndexedDB | an existing autosave must still be found on first load |
 | `sigrun-project` format, `.sigrun.json` / `.mpx.json` extensions | projects written by earlier builds must open |
 | Colour-map id `sigrun-classic`, model and layout keys | they are stored inside project files |
-| `Sigrún Enterprise` / `시그룬 엔터프라이즈` | a separate brand on purpose, outside this order |
+| `Sigrún Enterprise` / 시그룬 엔터프라이즈 | a separate brand on purpose, outside this order |
 | Past QA evidence under `docs/PHASE3_*`, `release/v1.0.0-rc.1/` | editing a record turns it into a claim |
 
 What did *not* survive: the `FORMERLY SIGRÚN` line in About. A former name in the first paragraph of the About panel makes the rename look like a correction. The name is now just the name.
