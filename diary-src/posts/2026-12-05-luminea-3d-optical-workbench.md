@@ -1,6 +1,6 @@
 ---
 title: "LUMINÉA: A Ray Tracer in a Browser Tab, and an Energy Ledger That Had to Close"
-date: 2026-12-05T21:35:00+09:00
+date: 2026-12-05T22:15:00+09:00
 category: Devlog
 summary: "LUMINÉA's first commit is dated 15:20 on December 2; R1.0.0-rc.2 was live on GitHub Pages at 09:33 the next morning, with 128 unit tests and an energy balance closed to −4.7e-12. By December 4 the same repository carried a CAD-kernel PoC that took the guard simulation from 19.259 s to 107.6 ms and an extraction-optics branch whose −1.1e-5 energy error turned out to be an accounting omission, not physics."
 tags: [luminea, pkpilot0022, devlog, optics, ray-tracing, cad, webassembly]
