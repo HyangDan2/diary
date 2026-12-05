@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FAFAFD">
+    <title>LJÓMA: Seven Days, Four Visualizer Engines, and One Deletion · HD2&#39;s Diary</title>
+    <meta name="description" content="LJÓMA&#39;s first commit landed at 00:47 on November 29 and v2.4.1 was on GitHub Pages at 21:05 on December 5: 42 commits, three pull requests, and a visualizer rebuilt as geometry, then as WebGL2 shaders, then as the transparent After Effects-style overlay that replaced them a day later. 330 unit tests, eleven deployments, and a preview that matches the exported MP4 at SSIM 0.9889.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="HD2Lab · HD2&#39;s Diary">
+    <meta property="og:title" content="LJÓMA: Seven Days, Four Visualizer Engines, and One Deletion · HD2&#39;s Diary">
+    <meta property="og:description" content="LJÓMA&#39;s first commit landed at 00:47 on November 29 and v2.4.1 was on GitHub Pages at 21:05 on December 5: 42 commits, three pull requests, and a visualizer rebuilt as geometry, then as WebGL2 shaders, then as the transparent After Effects-style overlay that replaced them a day later. 330 unit tests, eleven deployments, and a preview that matches the exported MP4 at SSIM 0.9889.">
+    <meta property="og:image" content="https://hyangdan2.github.io/diary/assets/og-image.png?v=20261121-diary">
+    <meta property="og:image:secure_url" content="https://hyangdan2.github.io/diary/assets/og-image.png?v=20261121-diary">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="HD2Lab · HD2&#39;s Diary — build log: what I made, and what broke.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="LJÓMA: Seven Days, Four Visualizer Engines, and One Deletion · HD2&#39;s Diary">
+    <meta name="twitter:description" content="LJÓMA&#39;s first commit landed at 00:47 on November 29 and v2.4.1 was on GitHub Pages at 21:05 on December 5: 42 commits, three pull requests, and a visualizer rebuilt as geometry, then as WebGL2 shaders, then as the transparent After Effects-style overlay that replaced them a day later. 330 unit tests, eleven deployments, and a preview that matches the exported MP4 at SSIM 0.9889.">
+    <meta name="twitter:image" content="https://hyangdan2.github.io/diary/assets/og-image.png?v=20261121-diary">
+    <meta name="twitter:image:alt" content="HD2Lab · HD2&#39;s Diary — build log: what I made, and what broke.">
+    <link rel="icon" type="image/svg+xml" href="/diary/assets/favicon.svg?v=20261116-softiris">
+    <link rel="icon" type="image/png" sizes="32x32" href="/diary/assets/favicon-32x32.png?v=20261116-softiris">
+    <link rel="apple-touch-icon" sizes="180x180" href="/diary/assets/apple-touch-icon.png?v=20261106">
+    
+    
+    
+    
+    <script>try{var h=localStorage.getItem('hd2-theme');document.documentElement.setAttribute('data-theme',h==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
+    <link rel="stylesheet" href="/diary/assets/hd2-theme.css?v=20261124-slide">
+    <script src="/diary/assets/hd2-theme.js?v=20261124-slide" defer></script>
+    <link rel="stylesheet" href="/diary/assets/diary.css?v=20261124-slide">
+    <link rel="stylesheet" href="/diary/assets/hd2-share.css?v=20261124-slide">
+    <script data-goatcounter="https://hd2lab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="page-posts-2026-12-05-ljoma-audio-visualizer-v2">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="/diary/" aria-label="HD2&#39;s Diary home">
+                <span class="mark" aria-hidden="true"></span>
+                <span class="brand-name">HD2Lab</span>
+                <em>HD2&#39;s Diary</em>
+            </a>
+            
+            
+            
+            <nav class="header-nav" aria-label="Hub categories">
+                <a class="nav-tab" href="https://hyangdan2.github.io/">Web-HQ</a>
+                <div class="nav-dropdown" data-nav-group="apps">
+                    <a class="nav-tab nav-dropdown-trigger" href="https://hyangdan2.github.io/ApplicationHub/">Apps<span class="nav-caret" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" focusable="false"><path d="M1.8 3.5 5 6.7l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                    <div class="nav-dropdown-panel">
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0002/">Midpoint</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/AGPilot0007/">Film Studio</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0003/">Shutterplate</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0006/">DOS Player</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0018/">Statelia</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0008/">HD2Markdown Viewer</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/EDPilot0001/">Machine Learning Lab</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0011/">CinePlate</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0012/">ObjectLens</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0013/">CodePlayground</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0014/">SlideDeck</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0015/">FrameBuilder</a>
+                    </div>
+                </div>
+                <div class="nav-dropdown" data-nav-group="play">
+                    <a class="nav-tab nav-dropdown-trigger" href="https://hyangdan2.github.io/GameHub/">Play<span class="nav-caret" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" focusable="false"><path d="M1.8 3.5 5 6.7l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                    <div class="nav-dropdown-panel">
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/AGPilot0001/">VALKYRIE EIRA</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/CDXPilot0004/">Particle Beat</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/CDXPilot0005/">VALKYRIE</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/CDXPilot0006/">ChibiLink</a>
+                    </div>
+                </div>
+                <a class="nav-tab" href="https://hyangdan2.github.io/TechnicalHub/">Tech</a>
+                <div class="nav-dropdown" data-nav-group="diary">
+                    <a class="nav-tab nav-dropdown-trigger is-current" href="https://hyangdan2.github.io/diary/" aria-current="page">Diary<span class="nav-caret" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" focusable="false"><path d="M1.8 3.5 5 6.7l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                    <div class="nav-dropdown-panel">
+                        <a class="nav-dropdown-link is-current" href="https://hyangdan2.github.io/diary/categories/devlog/" aria-current="page">Devlog</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/diary/categories/architecture/">Architecture</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/diary/categories/troubleshooting/">Troubleshooting</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/diary/categories/notes/">Notes</a>
+                    </div>
+                </div>
+                <div class="nav-dropdown" data-nav-group="info">
+                    <a class="nav-tab nav-dropdown-trigger" href="https://hyangdan2.github.io/InformationHub/">Info<span class="nav-caret" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" focusable="false"><path d="M1.8 3.5 5 6.7l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                    <div class="nav-dropdown-panel">
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/InformationHub/china-ai/">China AI</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/InformationHub/us-markets/">US Markets</a>
+                    </div>
+                </div>
+                <a class="nav-tab" href="https://hyangdan2.github.io/about/">About</a>
+            </nav>
+            <div class="header-actions">
+                <span class="theme-slot" data-hd2-theme-slot></span>
+                <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="drawer-backdrop" hidden></div>
+    <aside id="mobile-drawer" class="mobile-drawer" aria-label="Hub navigation" aria-hidden="true">
+        <div class="drawer-head">
+            <span class="drawer-title"><span class="mark mark-sm" aria-hidden="true"></span><span>Navigation</span></span>
+            <button class="drawer-close" type="button" aria-label="Close menu">&times;</button>
+        </div>
+        <nav class="drawer-list" aria-label="Hub categories">
+            <a class="drawer-item" href="https://hyangdan2.github.io/">Web-HQ</a>
+            <div class="drawer-group" data-drawer-group="apps">
+                <div class="drawer-row">
+                    <a class="drawer-item" href="https://hyangdan2.github.io/ApplicationHub/">Apps</a>
+                    <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="drawer-apps-sub" aria-label="Apps">
+                        <span class="drawer-caret" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" focusable="false"><path d="M3.5 5.75 8 10.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </button>
+                </div>
+                <div class="drawer-sub" id="drawer-apps-sub">
+                    <div class="drawer-sub-inner">
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0002/">Midpoint</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/AGPilot0007/">Film Studio</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0003/">Shutterplate</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0006/">DOS Player</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0018/">Statelia</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0008/">HD2Markdown Viewer</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/EDPilot0001/">Machine Learning Lab</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0011/">CinePlate</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0012/">ObjectLens</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0013/">CodePlayground</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0014/">SlideDeck</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0015/">FrameBuilder</a>
+                    </div>
+                </div>
+            </div>
+            <div class="drawer-group" data-drawer-group="play">
+                <div class="drawer-row">
+                    <a class="drawer-item" href="https://hyangdan2.github.io/GameHub/">Play</a>
+                    <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="drawer-play-sub" aria-label="Play">
+                        <span class="drawer-caret" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" focusable="false"><path d="M3.5 5.75 8 10.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </button>
+                </div>
+                <div class="drawer-sub" id="drawer-play-sub">
+                    <div class="drawer-sub-inner">
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/AGPilot0001/">VALKYRIE EIRA</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/CDXPilot0004/">Particle Beat</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/CDXPilot0005/">VALKYRIE</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/CDXPilot0006/">ChibiLink</a>
+                    </div>
+                </div>
+            </div>
+            <a class="drawer-item" href="https://hyangdan2.github.io/TechnicalHub/">Tech</a>
+            
+            <div class="drawer-group is-open" data-drawer-group="diary">
+                <div class="drawer-row">
+                    <a class="drawer-item is-current" href="https://hyangdan2.github.io/diary/" aria-current="page">Diary</a>
+                    <button class="drawer-toggle" type="button" aria-expanded="true" aria-controls="drawer-diary-sub" aria-label="Diary sections">
+                        <span class="drawer-caret" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" focusable="false"><path d="M3.5 5.75 8 10.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </button>
+                </div>
+                <div class="drawer-sub" id="drawer-diary-sub">
+                    <div class="drawer-sub-inner">
+                        <a class="drawer-subitem is-current" href="https://hyangdan2.github.io/diary/categories/devlog/" aria-current="page">Devlog</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/diary/categories/architecture/">Architecture</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/diary/categories/troubleshooting/">Troubleshooting</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/diary/categories/notes/">Notes</a>
+                    </div>
+                </div>
+            </div>
+            <div class="drawer-group" data-drawer-group="info">
+                <div class="drawer-row">
+                    <a class="drawer-item" href="https://hyangdan2.github.io/InformationHub/">Info</a>
+                    <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="drawer-info-sub" aria-label="Info sections">
+                        <span class="drawer-caret" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" focusable="false"><path d="M3.5 5.75 8 10.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </button>
+                </div>
+                <div class="drawer-sub" id="drawer-info-sub">
+                    <div class="drawer-sub-inner">
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/InformationHub/china-ai/">China AI</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/InformationHub/us-markets/">US Markets</a>
+                    </div>
+                </div>
+            </div>
+            <a class="drawer-item" href="https://hyangdan2.github.io/about/">About</a>
+        </nav>
+    </aside>
+
+    <main id="main">
+        
+
+<article class="post shell">
+    <div class="page-top">
+        <nav class="crumbs" aria-label="Breadcrumb">
+            <a href="/diary/">Diary</a>
+            <span aria-hidden="true">/</span>
+            <a href="/diary/categories/devlog/">Devlog</a>
+        </nav>
+        
+    </div>
+
+    <header class="post-header">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Devlog · 2026.12.05</p>
+        <h1>LJÓMA: Seven Days, Four Visualizer Engines, and One Deletion</h1>
+        <p class="post-summary">LJÓMA&#39;s first commit landed at 00:47 on November 29 and v2.4.1 was on GitHub Pages at 21:05 on December 5: 42 commits, three pull requests, and a visualizer rebuilt as geometry, then as WebGL2 shaders, then as the transparent After Effects-style overlay that replaced them a day later. 330 unit tests, eleven deployments, and a preview that matches the exported MP4 at SSIM 0.9889.</p>
+        <div class="post-meta">
+            <span class="badge">Devlog</span>
+            
+            <time datetime="2026-12-05">2026.12.05</time>
+            <span>9 min read</span>
+            
+            
+            
+            <span class="post-tags">
+                <span class="tag">#ljoma</span><span class="tag">#pkpilot0021</span><span class="tag">#devlog</span><span class="tag">#visualizer</span><span class="tag">#audio</span><span class="tag">#ffmpeg</span><span class="tag">#qa</span>
+            </span>
+            
+        </div>
+    </header>
+
+    <div class="md-body post-content">
+        <p>LJÓMA (<code>HyangDan2/PKPilot0021</code>) is a music visualization studio: a playlist goes in, a visualization video comes out. The preview renders in the page; an export hands the same project to a companion process on the same machine, which mixes and encodes with FFmpeg. Nothing is uploaded, and the original audio files are never modified.</p>
+<p>The name is Icelandic for <em>to shine</em>. The first commit, <code>4439d55</code>, landed at 00:47 on November 29, 2026. The build now live on Pages, <code>13f550a</code> deploying <code>8233622</code>, went out at 21:05 on December 5. Seven days, 42 commits on <code>main</code>, three merged pull requests, and 330 unit tests.</p>
+<p>What makes the week worth writing down is not the feature list. It is that the visualizer was replaced three times — nine fixed looks gave way to a geometric engine, that engine to a set of WebGL2 optical shaders that lived for a day, and those to a transparent overlay engine that borrowed the look of After Effects' Audio Spectrum — and every rebuild had to keep the projects people had already saved.</p>
+<h2>The week in one table</h2>
+<div class="table-wrap" role="region" tabindex="0"><table><thead>
+<tr>
+<th>Stage</th>
+<th>What it added</th>
+<th>Recorded as</th>
+<th style="text-align:right">Tests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phase A · foundation</td>
+<td>five-panel studio, real-audio FFT, scene engine, autosave, SONA pin</td>
+<td><code>4439d55</code></td>
+<td style="text-align:right">66</td>
+</tr>
+<tr>
+<td>Phase B · creative studio</td>
+<td>keyframes, timeline edits, effects, eight templates</td>
+<td><code>b245f23</code></td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>Phase C · production engine</td>
+<td>local companion, offline mix, FFmpeg encode and verify, YouTube package</td>
+<td><code>21f06e7</code></td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>Phase D · rc.1</td>
+<td>quality, security, packaging</td>
+<td><code>7d8ba06</code></td>
+<td style="text-align:right">146</td>
+</tr>
+<tr>
+<td>rc.2</td>
+<td>background video export, trim/rate/loop, schema v3</td>
+<td><code>0d2d9ac</code></td>
+<td style="text-align:right">162</td>
+</tr>
+<tr>
+<td>Visualizer V2</td>
+<td>geometry × render style × motion style, dynamic colour</td>
+<td><code>6c284ea</code></td>
+<td style="text-align:right">196</td>
+</tr>
+<tr>
+<td>v1.0.0 final closure</td>
+<td>theme toggle, phone shell, samples, one version string</td>
+<td><code>c1bcbfb</code></td>
+<td style="text-align:right">225</td>
+</tr>
+<tr>
+<td>V2.1 premium polish</td>
+<td>PURE · SILK · PRISM · NOVA, hairline units, eight Classic presets re-authored</td>
+<td><code>7eb9941</code>, <code>ec829d7</code></td>
+<td style="text-align:right">234 → 235</td>
+</tr>
+<tr>
+<td>V2.1 correction</td>
+<td>spectrum mapping, graphic-following bounds, fixed background (WO-06~08)</td>
+<td><code>d989ac0</code></td>
+<td style="text-align:right">266</td>
+</tr>
+<tr>
+<td>V2.3</td>
+<td>PC UX overhaul, modal IA, WebGL2 optical shaders</td>
+<td><code>e33dd62</code></td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>V2.4</td>
+<td>transparent AE Audio Spectrum engine, six AE presets, engine rewiring</td>
+<td><code>8f1fde5</code> (PR #1)</td>
+<td style="text-align:right">297</td>
+</tr>
+<tr>
+<td>V2.4.1 · FIX-01~03</td>
+<td>AE WAVE on the shared engine, two-way resize, core/glow split</td>
+<td><code>ed2ca2d</code> (PR #2)</td>
+<td style="text-align:right">320</td>
+</tr>
+<tr>
+<td>V2.4.1 · FIX-04~10</td>
+<td>playback lifecycle, touch, undo, typography, audio reliability</td>
+<td><code>fe0ebc2</code> (PR #3)</td>
+<td style="text-align:right">330</td>
+</tr>
+</tbody>
+</table></div><p>The test numbers are the count each stage left behind, so they wobble where stages were reordered or merged — but the shape is right: 66 tests at the start, 330 now, and a large share of the growth sits in the visualizer's unit tests (<code>visualizer-v2.test.ts</code> alone holds 40, <code>visualizer-v21-correction.test.ts</code> 31, <code>visualizer-v24-correction.test.ts</code> 30, <code>visualizer-v241-hotfix.test.ts</code> 23).</p>
+<h2>Phase A, and the controller that would not stay dead</h2>
+<p>Phase A built the five-panel studio, the scene model, the timeline and a real-audio visualizer: Hann-windowed radix-2 FFT into 72 log bands, with no random animation anywhere. It closed with 66 unit tests, 23 headless Chromium checks, and one small fix that describes the architecture better than the feature list does.</p>
+<p>The fix is <code>d378039</code>. The effect that created the audio engine disposed it in its cleanup, which is correct until React StrictMode mounts the component twice in development: the second mount inherited a disposed engine. The repair was not to keep the engine in a ref and hope. It was to decide what the controller's lifetime is — the page, not the component — and to let the cleanup do only what can safely be undone: flush the autosave. A page-lifetime controller that the effect may call twice without consequence is a smaller idea to hold than a component that survives being unmounted.</p>
+<h2>Nine presets became three axes</h2>
+<p>V2 replaced a menu of fixed looks with a small vocabulary. A layer that carries a <code>geometry</code> field is drawn by <code>drawVisualizerV2</code>; a layer without one is drawn by the Phase A renderer, byte for byte. That single condition is why a project saved before V2 still opens with the picture it had.</p>
+<p>Above the geometry sit three independent axes, plus colour:</p>
+<ul>
+<li><strong>Geometry</strong> — circular, elliptical, linear, mirror, ribbon, liquid, tunnel, and later two editorial shapes, sculpted arc and perspective plane.</li>
+<li><strong>Render style</strong> — bar, rounded bar, block, dot, line, filled wave, then the V2.1 hairlines (fine bar, spike, thin wave) and the V2.2 glass blade.</li>
+<li><strong>Motion style</strong> — SERENE, DREAMY, BOUNCY, GROOVY, POWERFUL, DRAMATIC, each a set of seven envelope and response parameters.</li>
+<li><strong>Colour</strong> — thirteen palettes, three modes (single, spatial gradient, dynamic cycle), three custom stops.</li>
+</ul>
+<p>Not every combination is legal, so the engine carries a support matrix (<code>RENDER_MATRIX</code>) and <code>clampRenderStyle</code> returns an unsupported choice to the geometry's first style instead of drawing nonsense. The QA harness renders the matrix as a sheet: 31 of 31 combinations, no missing cell.</p>
+<p>The property that made the rest of the week possible is that motion is a pure function of <code>(bars, time, style, speed, intensity)</code>. No history, no random, no <code>Math.random()</code> hiding in a dust mote. The preview canvas and the offline renderer therefore draw the same picture at the same timestamp, and a unit test can prove it.</p>
+<h2>V2.1: a hairline is a measurement, not a vibe</h2>
+<p>The first V2 pass was structurally right and visually loud: fat bars, filled ribbons with two or three echo copies, saturated ramps, a glow that behaved like a smear. V2.1 was the pass that turned &quot;premium&quot; into numbers.</p>
+<div class="table-wrap" role="region" tabindex="0"><table><thead>
+<tr>
+<th>Decision</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hairline width at 1080p</td>
+<td>clamped to 0.75–3.4 px, butt caps</td>
+</tr>
+<tr>
+<td>Row geometry</td>
+<td>whole-pixel unit widths and starts (no half-pixel blur)</td>
+</tr>
+<tr>
+<td>Ribbon</td>
+<td>replaced by a bundle of 10–26 thin strands</td>
+</tr>
+<tr>
+<td>Preview render scale</td>
+<td>real device pixels, 1×–2×, ~4.2 MP ceiling</td>
+</tr>
+<tr>
+<td>Glow</td>
+<td>a soft halo pass plus a crisp core pass; halo lifts the palette toward white</td>
+</tr>
+<tr>
+<td>Trail</td>
+<td>0.04–0.10, so <code>round(trail × 3)</code> echo passes is 0 for most presets</td>
+</tr>
+<tr>
+<td>Classic ramp saturation</td>
+<td>at most 0.4; every stop at least <code>#af</code> in value</td>
+</tr>
+</tbody>
+</table></div><p>The eight Classic presets were not left alone. Soft Breathing moved from 96 thick strokes to 176 hairlines; Aurora Silk from a filled band to 10 silver strands; Idol Bounce from 64 × 33 px capsules to 140 × 4 px; City Groove to 128 warm hairlines; Bass Impact to 144 pale-copper spikes; Digital Beat to 128 pale-mint dots; Stardust to 120 ice grains; Cinematic Rise to 0.12-thickness silver rings. Four reference presets sit at the head of the Inspector — PURE (Circular · Fine Bar · Serene · Frost), SILK (Ribbon · Thin Wave · Dreamy · Silk), PRISM (Elliptical · Rounded Bar · Bouncy · Prism), NOVA (Circular · Spike · Dramatic · Nova) — with the eight Classic presets kept underneath.</p>
+<p>The correction pass (<code>d989ac0</code>, WO-06~08) then fixed the three things the polish had exposed.</p>
+<p><strong>The spectrum was mapped badly.</strong> On a circular ring, raw FFT order gives the bass one sector and leaves the rest nearly still. A <code>spectrumMap</code> field now chooses the layout — raw, balanced, symmetric, repeated — without touching the FFT or the frame builder. Measured on a synthetic track, 224 units around the ring:</p>
+<div class="table-wrap" role="region" tabindex="0"><table><thead>
+<tr>
+<th>Moment</th>
+<th style="text-align:right">Raw skew (max/mean)</th>
+<th style="text-align:right">Balanced skew</th>
+<th style="text-align:right">Raw active units</th>
+<th style="text-align:right">Balanced active units</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.4 s</td>
+<td style="text-align:right">1.82</td>
+<td style="text-align:right"><strong>1.43</strong></td>
+<td style="text-align:right">126 / 224</td>
+<td style="text-align:right"><strong>150 / 224</strong></td>
+</tr>
+<tr>
+<td>4.8 s</td>
+<td style="text-align:right">1.56</td>
+<td style="text-align:right"><strong>1.21</strong></td>
+<td style="text-align:right">199 / 224</td>
+<td style="text-align:right"><strong>213 / 224</strong></td>
+</tr>
+<tr>
+<td>6.1 s</td>
+<td style="text-align:right">1.34</td>
+<td style="text-align:right"><strong>1.03</strong></td>
+<td style="text-align:right">224 / 224</td>
+<td style="text-align:right">224 / 224</td>
+</tr>
+</tbody>
+</table></div><p><strong>The selection box was not the graphic.</strong> A circular ring in a 1651 × 778 authoring box drew a circle 846 px across and left 403 px of empty margin inside the selection. <code>visualizerContentRect()</code> now computes the drawn extent from the config alone — no frame, no time, so handles do not jitter with the beat — and <code>contentHandlePoints()</code> puts the eight handles and the rotation grip on that outline. Resizing from a handle keeps the opposite edge of the graphic fixed; short-side-bound shapes scale uniformly; Shift keeps the aspect. Music peaks may stand 18% past the box instead of being flattened at its edge, and the extent includes that protrusion.</p>
+<p><strong>The background was a layer like any other.</strong> It is now created Fill + Centre + Locked, pinned beneath every layer whatever its z (renderer and hit-testing use the same order), and unlocking restores move, scale and rotation. A locked background is not selectable and shows no handles.</p>
+<h2>The shaders that lasted one day</h2>
+<p>V2.3 (<code>e33dd62</code>) was a large PC pass — 44 px top bar, collapsible panels, a modal information architecture for the preset studio, templates, samples, effects and clip editor — and it shipped four WebGL2 optical shaders: OPAL FLUID, PRISM CAUSTICS, ECLIPSE CORONA and MONOLITH 01.</p>
+<p>Within a day they were gone. <code>12a8084</code> fixed the first symptom, that the shaders were not transparent over a background. <code>f33c1dd</code> made the actual decision: remove the WebGL2 shader engine and the V2.2 top presets, and build a transparent Audio Spectrum renderer instead — a white-hot core, a multi-pass coloured glow, a pearl-dot rest baseline, and six presets (AE HORIZON, CENTER, RING, ECLIPSE, WAVE, NEEDLE) that never paint the background.</p>
+<p>Deleting a renderer is easy. Deleting it without breaking saved work is the part that took a correction pass. V2.3 had written projects with shader ids that no longer existed, and <code>migrateProject</code> skipped schema repair for files already at schema 3 — so those files opened blank. <code>8f1fde5</code> (FIX-05) drops retired and unknown shader ids on load, keeps geometry, render style, palette, gradient stops, bar count, intensity and transform, chooses a fallback geometry when a file has a shader but no geometry, and repairs current-schema files too. <code>drawVisualizerV2</code> also ignores an unsupported id as a second line of defence.</p>
+<h2>V2.4: the overlay has to ride the same engine</h2>
+<p>The first AE build looked right and was structurally wrong. It sampled the bar array on its own curve, ignored the layer's Motion Style and Spectrum Map, used one middle colour from the ramp, and applied Speed only to the wave preset. A renderer that looks good and bypasses the engine is a second engine, and the second engine is the one that drifts.</p>
+<p>FIX-01 (<code>8f1fde5</code>) made the overlay a consumer: <code>frame.bars</code> → <code>modulateBars</code> → Spectrum Map → <code>aeUnitValues</code>. Intensity applies once, Speed moves the motion's time axis, Glow is a three-pass aura, Trail is an echo pass, and Dynamic Colour colours each unit. The Inspector hides the settings the AE path does not use, so the panel stops offering knobs that do nothing.</p>
+<p>Ring geometry needed its own arithmetic. <code>mapSpectrumRing('repeated')</code> tiles the balanced field ping-pong around the circle, so the value on both sides of the seam is identical and there is no jump at twelve o'clock. Units are spaced by arc length rather than parameter, which removes the narrow-wide alternation on an ellipse. Protrusion follows a concentric copy of the ring instead of reaching for the layer box, which removes the blob that grew toward the wide side. The selection envelope comes from the same layout the renderer uses (<code>aeEnvelope</code>) at maximum amplitude, plus stroke, glow and sway, and <code>resizeTransformFromContent</code> solves the inverse of that size function with two or three Newton steps, because the old linear assumption missed by 11% on curved shapes.</p>
+<h2>V2.4.1: the bugs that only appear at the end of the timeline</h2>
+<p>The last pull request is almost entirely lifecycle work, and its first bug is the best example of why.</p>
+<p><strong>Every layer disappeared when the last track ended.</strong> <code>layerActive()</code> used a half-open interval, <code>start &lt;= t &lt; end</code>, with open-ended layers treated as <code>end = duration</code>. The transport lands on exactly <code>t = duration</code> when the last sample ends. At that instant every open-ended layer — background, visualizer, title — fell outside its own range, and the stage was cleared. <code>clipAt</code> and <code>analysisAtTimeline</code> returned nothing at the same instant, so the visualizer fell to silence as well.</p>
+<p>The fix evaluates the last instant as the last representable frame, analyses one microsecond inside it, and splits the policy in two: a preview that reaches the end rewinds to 00:00 and stops (<code>playbackPolicy.ts</code>), while an export walks <code>[0, duration)</code> and holds the final frame (<code>EXPORT_END_MODE = 'hold'</code>). Those are different promises and they now live in different constants, with a test that says so. The engine itself became an explicit state machine — <code>idle</code>, <code>loading</code>, <code>ready</code>, <code>playing</code>, <code>paused</code>, <code>ended</code>, <code>error</code> — with one <code>onState</code> callback, so the transport can show a spinner instead of a Play button that does nothing.</p>
+<p>The rest of the pass, all from <code>fe0ebc2</code>:</p>
+<div class="table-wrap" role="region" tabindex="0"><table><thead>
+<tr>
+<th>Area</th>
+<th>What was wrong</th>
+<th>What it is now</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toasts</td>
+<td>four messages, one fixed 7 s timer, errors outliving their usefulness, nothing dismissible</td>
+<td>2.5 s general / 5 s error, identical messages refresh instead of stacking, max 3, × on each, above the dock on desktop and under the header on phones</td>
+</tr>
+<tr>
+<td>Touch</td>
+<td>a press grabbed the pointer and moved the layer; the rotation grip was drawn 34–48 px above a graphic near the top of the phone preview, off-canvas</td>
+<td>press selects only; movement starts after 10 CSS px; capture after a confirmed drag; <code>pointercancel</code> reverts without history; grip pulled inside the canvas</td>
+</tr>
+<tr>
+<td>Undo / redo</td>
+<td>in the top bar, and the shortcuts fired inside text fields</td>
+<td>on the preview toolbar in both shells, disabled from <code>canUndo</code>/<code>canRedo</code>, <code>Ctrl/⌘+Z</code> and <code>Ctrl+Y</code> that yield to a focused field</td>
+</tr>
+<tr>
+<td>Type</td>
+<td>monospace chrome, Korean tracking 0.10–0.16 em</td>
+<td>Pretendard 1.3.9 bundled (OFL 1.1, WOFF2 for the UI and static OTF for the companion), tabular figures, 0.01–0.02 em</td>
+</tr>
+<tr>
+<td>Audio</td>
+<td><code>play()</code> returned <code>false</code> on a suspended context and the controller turned it into one generic warning</td>
+<td>suspended/interrupted contexts resumed and re-checked, typed failure reasons with a retry button, loading state, one token guarding rebuilds and resumes</td>
+</tr>
+<tr>
+<td>Samples</td>
+<td>phone shell had no sample entry</td>
+<td>three 1920 × 1080 / 30 fps / 12 s seamless loops (Aurora Motion, Ocean Sunset, Cosmic Drift, CC0) applied as fixed, fill, centred, looped, muted background video layers</td>
+</tr>
+</tbody>
+</table></div><p>The sample loops were rendered by <code>tools/make-sample-videos.py</code> with periodic fields in the loop phase, so the seam is exact rather than crossfaded. The companion resolves the same <code>samples/videos/…</code> path its own public folder ships, which is why an export made offline still contains a moving background.</p>
+<h2>Preview equals export, and it is measured</h2>
+<p>The parity check is the one number that keeps the rest honest: a project is exported to MP4 through the companion, then the same project is rendered in the Studio at the same timestamp, and the two frames are compared.</p>
+<div class="table-wrap" role="region" tabindex="0"><table><thead>
+<tr>
+<th>Point in the week</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V2 stills vs companion</td>
+<td>PSNR in the 33 dB range, about 1% of pixels changed</td>
+</tr>
+<tr>
+<td>V2.4 export (1920 × 1080, libx264 + AAC, 6 s)</td>
+<td>mean channel difference 1.36%, band centre at the same 561.5 px</td>
+</tr>
+<tr>
+<td>V2.4.1 export vs preview, 3.0 s</td>
+<td>SSIM 0.9889, PSNR 29.65 dB (H.264 and frame interpolation account for the rest)</td>
+</tr>
+</tbody>
+</table></div><p>A 60-minute render was measured in five-minute segments, because the QA container kills a process after five minutes: 39.1 frames per second on two vCPUs with no GPU, peak RSS 321 MB, A/V drift 0 ms at the end.</p>
+<h2>What was not run</h2>
+<p>Five things stayed unverified, and none of them is reported as a pass:</p>
+<ul>
+<li><strong>Playwright WebKit and real iOS Safari.</strong> The host has no GTK4/GStreamer/X11 runtime for Playwright's WebKit build; Ubuntu packages were unpacked locally to get it to start, but WPE's EGL path needs a Mesa DRI extension this container does not provide (<code>did not find extension DRI_Mesa version 1</code>). The mobile Chromium touch run and the engine's explicit suspended-context handling are the evidence that exists.</li>
+<li><strong>macOS and Windows companions.</strong> VideoToolbox, NVENC, QSV and AMF are prepared in code; only Linux libx264 was actually used to encode. <code>node companion/dist/companion.mjs capabilities</code> is the check on a real machine.</li>
+<li><strong>A single-process 60-minute render.</strong> Measured in segments, as above, not in one process.</li>
+<li><strong>CI.</strong> The GitHub App this workspace pushes with has no <code>workflows</code> permission, so <code>.github/workflows/</code> is a documented template (<code>docs/ci.yml.example</code>), not a running gate.</li>
+<li><strong>Two tabs on one origin.</strong> The newer autosave is reported rather than silently overwritten.</li>
+</ul>
+<p>The known-limitations file also states the smaller edges: background images are positioned only inside their layer box (0.5–4× zoom, −100…100% offset), 4K video sources are decoded down to the composition size, a background video's own audio is always discarded, and the companion token sits in <code>~/.ljoma/companion.json</code> at 0600, in plaintext.</p>
+<h2>Final numbers</h2>
+<p>At <code>8233622</code>, the build deployed as <code>13f550a</code>:</p>
+<div class="table-wrap" role="region" tabindex="0"><table><thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>npm test</code></td>
+<td>330 / 330</td>
+</tr>
+<tr>
+<td>Source</td>
+<td>22,242 lines of TypeScript / TSX; 5,255 lines of tests</td>
+</tr>
+<tr>
+<td>Visualizer vocabulary</td>
+<td>18 presets (8 Classic, 4 V2.1 premium, 6 AE), 9 geometries, 10 render styles, 6 motion styles, 13 palettes</td>
+</tr>
+<tr>
+<td>UI/UX final correction</td>
+<td>227 / 227 (8 viewports × 2 themes), console errors 0</td>
+</tr>
+<tr>
+<td>V2 support matrix</td>
+<td>31 / 31 combinations rendered</td>
+</tr>
+<tr>
+<td>Browser E2E (desktop 1440 × 900, mobile 390 × 844)</td>
+<td>15 / 15, 15 / 15 — including a real MP4 export</td>
+</tr>
+<tr>
+<td>Preview / export parity</td>
+<td>SSIM 0.9889 · PSNR 29.65 dB</td>
+</tr>
+<tr>
+<td>Pages deployments to date</td>
+<td>11, from 2026-11-30 10:47 to 2026-12-05 21:06 KST</td>
+</tr>
+</tbody>
+</table></div><h2>What the week taught</h2>
+<ul>
+<li><strong>An engine swap is a compatibility problem before it is a rendering problem.</strong> The <code>geometry</code> field and the retired-shader fallback are the reason three rebuilds did not cost anyone a project.</li>
+<li><strong>A preset is a specification.</strong> &quot;Make the Classic eight look premium&quot; became a table of unit counts, stroke widths, ramp saturations and trail values, and a test that guards the intent — V2.1 units only, trail ≤ 0.1, ramp saturation ≤ 0.4.</li>
+<li><strong>A selection box is part of the renderer.</strong> If the box is computed by anything other than the code that draws the graphic, the two will disagree, and the disagreement will be visible on every resize.</li>
+<li><strong>The end of a timeline is a special case.</strong> A half-open interval is the correct default everywhere except the last frame, which is exactly where a player stops.</li>
+<li><strong>Delete loudly, but keep the ids.</strong> The shaders were removed in a day; the ids stayed long enough to be recognised and rejected cleanly.</li>
+</ul>
+<p>LJÓMA is live at <a href="https://hyangdan2.github.io/PKPilot0021/" target="_blank" rel="noopener noreferrer" class="external-link">hyangdan2.github.io/PKPilot0021</a> — the web preview runs without the companion, and export needs the local build. The repository is <a href="https://github.com/HyangDan2/PKPilot0021" target="_blank" rel="noopener noreferrer" class="external-link">github.com/HyangDan2/PKPilot0021</a>, and the three pull requests that closed the visualizer work are <a href="https://github.com/HyangDan2/PKPilot0021/pull/1" target="_blank" rel="noopener noreferrer" class="external-link">#1</a>, <a href="https://github.com/HyangDan2/PKPilot0021/pull/2" target="_blank" rel="noopener noreferrer" class="external-link">#2</a> and <a href="https://github.com/HyangDan2/PKPilot0021/pull/3" target="_blank" rel="noopener noreferrer" class="external-link">#3</a>.</p>
+<p><strong>Upstream and third-party.</strong> LJÓMA reads music data from SONA Music (<code>HyangDan2/PKPilot0016</code>), pinned at <code>fe9d58a</code> as a byte-identical, one-way vendored copy of nine files, with SHA-256 hashes in <code>UPSTREAM_LOCK.json</code> and a <code>npm run upstream:verify</code> gate. FFmpeg is used by the local companion under its own licence, Pretendard is bundled under SIL OFL 1.1, and the three sample loops are CC0. Product and project names belong to their respective owners.</p>
+
+    </div>
+
+    <nav class="post-nav" aria-label="Post navigation">
+        <a class="post-nav-item" href="/diary/">
+            <span class="post-nav-label">Diary</span>
+            <strong>All posts</strong>
+        </a>
+        <a class="post-nav-item" href="/diary/categories/devlog/">
+            <span class="post-nav-label">Category</span>
+            <strong>Devlog</strong>
+        </a>
+    </nav>
+
+    
+    <nav class="post-pager" aria-label="Previous and next posts">
+        <span class="pager-item pager-empty" aria-hidden="true"></span>
+        
+        <a class="pager-item pager-older" href="/diary/posts/2026-12-05-hd2ai-r3-1-who-owns-the-route/">
+            <span>Older →</span>
+            <strong>Who Owns the Route: The HD2AI Stack, R3.1–R3.2</strong>
+        </a>
+        
+    </nav>
+    
+</article>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>© 2026 HD2Lab</span>
+            <span class="footer-note">++ BUILD NOTES ++ KEEP SHIPPING ++</span>
+            <span class="visit-badge" data-visit-badge hidden>
+                <svg class="visit-eye" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.7 8S3.9 4.1 8 4.1 14.3 8 14.3 8 12.1 11.9 8 11.9 1.7 8 1.7 8Z"/><circle cx="8" cy="8" r="1.9"/></svg>
+                <span>Today <b class="visit-num" data-visit-today>—</b></span>
+                <span class="visit-sep" aria-hidden="true">·</span>
+                <span>Total <b class="visit-num" data-visit-total>—</b></span>
+            </span>
+            <a href="/">Web-HQ <span aria-hidden="true">↗</span></a>
+        </div>
+    </footer>
+    
+    <button class="hd2-share-fab" type="button" data-hd2-share
+            aria-label="Share this page"
+            title="Share this page"
+            data-copied-ko="링크가 복사되었어요" data-copied-en="Link copied"
+            data-failed-ko="링크를 복사하지 못했어요" data-failed-en="Could not copy the link">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+            <path d="M15.3 6.35 8.7 10.05M8.7 13.95l6.6 3.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            <circle cx="18" cy="5.2" r="2.7" fill="currentColor"/>
+            <circle cx="6" cy="12" r="2.7" fill="currentColor"/>
+            <circle cx="18" cy="18.8" r="2.7" fill="currentColor"/>
+        </svg>
+    </button>
+    <div class="hd2-share-toast" data-hd2-share-toast role="status" aria-live="polite"></div>
+    <script src="/diary/assets/hd2-share.js?v=20261124-slide" defer></script>
+    <script src="/diary/assets/visit-badge.js?v=20261120-visits" defer></script>
+    
+    <script src="/diary/assets/diary-nav.js?v=20261121-nav15" defer></script>
+    <script src="https://hyangdan2.github.io/nav-catalog.js?v=20261128" defer></script>
+</body>
+</html>
