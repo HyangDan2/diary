@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FAFAFD">
+    <title>LUMINÉA: A Ray Tracer in a Browser Tab, and an Energy Ledger That Had to Close · HD2&#39;s Diary</title>
+    <meta name="description" content="LUMINÉA&#39;s first commit is dated 15:20 on December 2; R1.0.0-rc.2 was live on GitHub Pages at 09:33 the next morning, with 128 unit tests and an energy balance closed to −4.7e-12. By December 4 the same repository carried a CAD-kernel PoC that took the guard simulation from 19.259 s to 107.6 ms and an extraction-optics branch whose −1.1e-5 energy error turned out to be an accounting omission, not physics.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="HD2Lab · HD2&#39;s Diary">
+    <meta property="og:title" content="LUMINÉA: A Ray Tracer in a Browser Tab, and an Energy Ledger That Had to Close · HD2&#39;s Diary">
+    <meta property="og:description" content="LUMINÉA&#39;s first commit is dated 15:20 on December 2; R1.0.0-rc.2 was live on GitHub Pages at 09:33 the next morning, with 128 unit tests and an energy balance closed to −4.7e-12. By December 4 the same repository carried a CAD-kernel PoC that took the guard simulation from 19.259 s to 107.6 ms and an extraction-optics branch whose −1.1e-5 energy error turned out to be an accounting omission, not physics.">
+    <meta property="og:image" content="https://hyangdan2.github.io/diary/assets/og-image.png?v=20261121-diary">
+    <meta property="og:image:secure_url" content="https://hyangdan2.github.io/diary/assets/og-image.png?v=20261121-diary">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="HD2Lab · HD2&#39;s Diary — build log: what I made, and what broke.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="LUMINÉA: A Ray Tracer in a Browser Tab, and an Energy Ledger That Had to Close · HD2&#39;s Diary">
+    <meta name="twitter:description" content="LUMINÉA&#39;s first commit is dated 15:20 on December 2; R1.0.0-rc.2 was live on GitHub Pages at 09:33 the next morning, with 128 unit tests and an energy balance closed to −4.7e-12. By December 4 the same repository carried a CAD-kernel PoC that took the guard simulation from 19.259 s to 107.6 ms and an extraction-optics branch whose −1.1e-5 energy error turned out to be an accounting omission, not physics.">
+    <meta name="twitter:image" content="https://hyangdan2.github.io/diary/assets/og-image.png?v=20261121-diary">
+    <meta name="twitter:image:alt" content="HD2Lab · HD2&#39;s Diary — build log: what I made, and what broke.">
+    <link rel="icon" type="image/svg+xml" href="/diary/assets/favicon.svg?v=20261116-softiris">
+    <link rel="icon" type="image/png" sizes="32x32" href="/diary/assets/favicon-32x32.png?v=20261116-softiris">
+    <link rel="apple-touch-icon" sizes="180x180" href="/diary/assets/apple-touch-icon.png?v=20261106">
+    
+    
+    
+    
+    <script>try{var h=localStorage.getItem('hd2-theme');document.documentElement.setAttribute('data-theme',h==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
+    <link rel="stylesheet" href="/diary/assets/hd2-theme.css?v=20261124-slide">
+    <script src="/diary/assets/hd2-theme.js?v=20261124-slide" defer></script>
+    <link rel="stylesheet" href="/diary/assets/diary.css?v=20261124-slide">
+    <link rel="stylesheet" href="/diary/assets/hd2-share.css?v=20261124-slide">
+    <script data-goatcounter="https://hd2lab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="page-posts-2026-12-05-luminea-3d-optical-workbench">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="/diary/" aria-label="HD2&#39;s Diary home">
+                <span class="mark" aria-hidden="true"></span>
+                <span class="brand-name">HD2Lab</span>
+                <em>HD2&#39;s Diary</em>
+            </a>
+            
+            
+            
+            <nav class="header-nav" aria-label="Hub categories">
+                <a class="nav-tab" href="https://hyangdan2.github.io/">Web-HQ</a>
+                <div class="nav-dropdown" data-nav-group="apps">
+                    <a class="nav-tab nav-dropdown-trigger" href="https://hyangdan2.github.io/ApplicationHub/">Apps<span class="nav-caret" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" focusable="false"><path d="M1.8 3.5 5 6.7l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                    <div class="nav-dropdown-panel">
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0002/">Midpoint</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/AGPilot0007/">Film Studio</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0003/">Shutterplate</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0006/">DOS Player</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0018/">Statelia</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0008/">HD2Markdown Viewer</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/EDPilot0001/">Machine Learning Lab</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0011/">CinePlate</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0012/">ObjectLens</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0013/">CodePlayground</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0014/">SlideDeck</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0015/">FrameBuilder</a>
+                    </div>
+                </div>
+                <div class="nav-dropdown" data-nav-group="play">
+                    <a class="nav-tab nav-dropdown-trigger" href="https://hyangdan2.github.io/GameHub/">Play<span class="nav-caret" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" focusable="false"><path d="M1.8 3.5 5 6.7l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                    <div class="nav-dropdown-panel">
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/AGPilot0001/">VALKYRIE EIRA</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/CDXPilot0004/">Particle Beat</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/CDXPilot0005/">VALKYRIE</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/CDXPilot0006/">ChibiLink</a>
+                    </div>
+                </div>
+                <a class="nav-tab" href="https://hyangdan2.github.io/TechnicalHub/">Tech</a>
+                <div class="nav-dropdown" data-nav-group="diary">
+                    <a class="nav-tab nav-dropdown-trigger is-current" href="https://hyangdan2.github.io/diary/" aria-current="page">Diary<span class="nav-caret" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" focusable="false"><path d="M1.8 3.5 5 6.7l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                    <div class="nav-dropdown-panel">
+                        <a class="nav-dropdown-link is-current" href="https://hyangdan2.github.io/diary/categories/devlog/" aria-current="page">Devlog</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/diary/categories/architecture/">Architecture</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/diary/categories/troubleshooting/">Troubleshooting</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/diary/categories/notes/">Notes</a>
+                    </div>
+                </div>
+                <div class="nav-dropdown" data-nav-group="info">
+                    <a class="nav-tab nav-dropdown-trigger" href="https://hyangdan2.github.io/InformationHub/">Info<span class="nav-caret" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" focusable="false"><path d="M1.8 3.5 5 6.7l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                    <div class="nav-dropdown-panel">
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/InformationHub/china-ai/">China AI</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/InformationHub/us-markets/">US Markets</a>
+                    </div>
+                </div>
+                <a class="nav-tab" href="https://hyangdan2.github.io/about/">About</a>
+            </nav>
+            <div class="header-actions">
+                <span class="theme-slot" data-hd2-theme-slot></span>
+                <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="drawer-backdrop" hidden></div>
+    <aside id="mobile-drawer" class="mobile-drawer" aria-label="Hub navigation" aria-hidden="true">
+        <div class="drawer-head">
+            <span class="drawer-title"><span class="mark mark-sm" aria-hidden="true"></span><span>Navigation</span></span>
+            <button class="drawer-close" type="button" aria-label="Close menu">&times;</button>
+        </div>
+        <nav class="drawer-list" aria-label="Hub categories">
+            <a class="drawer-item" href="https://hyangdan2.github.io/">Web-HQ</a>
+            <div class="drawer-group" data-drawer-group="apps">
+                <div class="drawer-row">
+                    <a class="drawer-item" href="https://hyangdan2.github.io/ApplicationHub/">Apps</a>
+                    <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="drawer-apps-sub" aria-label="Apps">
+                        <span class="drawer-caret" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" focusable="false"><path d="M3.5 5.75 8 10.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </button>
+                </div>
+                <div class="drawer-sub" id="drawer-apps-sub">
+                    <div class="drawer-sub-inner">
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0002/">Midpoint</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/AGPilot0007/">Film Studio</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0003/">Shutterplate</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0006/">DOS Player</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0018/">Statelia</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0008/">HD2Markdown Viewer</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/EDPilot0001/">Machine Learning Lab</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0011/">CinePlate</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0012/">ObjectLens</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0013/">CodePlayground</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0014/">SlideDeck</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0015/">FrameBuilder</a>
+                    </div>
+                </div>
+            </div>
+            <div class="drawer-group" data-drawer-group="play">
+                <div class="drawer-row">
+                    <a class="drawer-item" href="https://hyangdan2.github.io/GameHub/">Play</a>
+                    <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="drawer-play-sub" aria-label="Play">
+                        <span class="drawer-caret" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" focusable="false"><path d="M3.5 5.75 8 10.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </button>
+                </div>
+                <div class="drawer-sub" id="drawer-play-sub">
+                    <div class="drawer-sub-inner">
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/AGPilot0001/">VALKYRIE EIRA</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/CDXPilot0004/">Particle Beat</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/CDXPilot0005/">VALKYRIE</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/CDXPilot0006/">ChibiLink</a>
+                    </div>
+                </div>
+            </div>
+            <a class="drawer-item" href="https://hyangdan2.github.io/TechnicalHub/">Tech</a>
+            
+            <div class="drawer-group is-open" data-drawer-group="diary">
+                <div class="drawer-row">
+                    <a class="drawer-item is-current" href="https://hyangdan2.github.io/diary/" aria-current="page">Diary</a>
+                    <button class="drawer-toggle" type="button" aria-expanded="true" aria-controls="drawer-diary-sub" aria-label="Diary sections">
+                        <span class="drawer-caret" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" focusable="false"><path d="M3.5 5.75 8 10.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </button>
+                </div>
+                <div class="drawer-sub" id="drawer-diary-sub">
+                    <div class="drawer-sub-inner">
+                        <a class="drawer-subitem is-current" href="https://hyangdan2.github.io/diary/categories/devlog/" aria-current="page">Devlog</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/diary/categories/architecture/">Architecture</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/diary/categories/troubleshooting/">Troubleshooting</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/diary/categories/notes/">Notes</a>
+                    </div>
+                </div>
+            </div>
+            <div class="drawer-group" data-drawer-group="info">
+                <div class="drawer-row">
+                    <a class="drawer-item" href="https://hyangdan2.github.io/InformationHub/">Info</a>
+                    <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="drawer-info-sub" aria-label="Info sections">
+                        <span class="drawer-caret" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" focusable="false"><path d="M3.5 5.75 8 10.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </button>
+                </div>
+                <div class="drawer-sub" id="drawer-info-sub">
+                    <div class="drawer-sub-inner">
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/InformationHub/china-ai/">China AI</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/InformationHub/us-markets/">US Markets</a>
+                    </div>
+                </div>
+            </div>
+            <a class="drawer-item" href="https://hyangdan2.github.io/about/">About</a>
+        </nav>
+    </aside>
+
+    <main id="main">
+        
+
+<article class="post shell">
+    <div class="page-top">
+        <nav class="crumbs" aria-label="Breadcrumb">
+            <a href="/diary/">Diary</a>
+            <span aria-hidden="true">/</span>
+            <a href="/diary/categories/devlog/">Devlog</a>
+        </nav>
+        
+    </div>
+
+    <header class="post-header">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Devlog · 2026.12.05</p>
+        <h1>LUMINÉA: A Ray Tracer in a Browser Tab, and an Energy Ledger That Had to Close</h1>
+        <p class="post-summary">LUMINÉA&#39;s first commit is dated 15:20 on December 2; R1.0.0-rc.2 was live on GitHub Pages at 09:33 the next morning, with 128 unit tests and an energy balance closed to −4.7e-12. By December 4 the same repository carried a CAD-kernel PoC that took the guard simulation from 19.259 s to 107.6 ms and an extraction-optics branch whose −1.1e-5 energy error turned out to be an accounting omission, not physics.</p>
+        <div class="post-meta">
+            <span class="badge">Devlog</span>
+            
+            <time datetime="2026-12-05">2026.12.05</time>
+            <span>8 min read</span>
+            
+            
+            
+            <span class="post-tags">
+                <span class="tag">#luminea</span><span class="tag">#pkpilot0022</span><span class="tag">#devlog</span><span class="tag">#optics</span><span class="tag">#ray-tracing</span><span class="tag">#cad</span><span class="tag">#webassembly</span>
+            </span>
+            
+        </div>
+    </header>
+
+    <div class="md-body post-content">
+        <p>LUMINÉA (<code>HyangDan2/PKPilot0022</code>) is a 3D geometric-optics workbench that runs in a browser tab. It exists to answer a narrow question well: in an edge-lit backlight, where the LEDs sit against a light guide plate in a strip only a few millimetres wide, how much light couples in, how far it has to travel before it mixes, and how uniform it is when it gets there.</p>
+<p>The domain makes the constraint interesting. A light guide plate is a transparent slab — 30 × 30 × 1.5 mm in the demo project, n = 1.49 — with five LEDs at the edge, 5 mm pitch, 2 × 1 mm emitting area, a 0.2 mm air gap, a 2 mm shading area, and a reflector 0.05 mm behind it at 98% reflectance. Light enters the entrance face, is trapped by total internal reflection, and is supposed to leave through the top face after mixing. In R1 there is no extraction pattern, no diffuser and no prism sheet, so most of it leaves through the sides — which is the physically correct answer for an ideal slab and a useful reminder that a simulation is only as useful as the model it states.</p>
+<p>Everything runs in the page: no server, no account, no upload, no CDN, zero external requests during use. The engine, <code>GEISLI</code>, is plain TypeScript that imports neither React nor Three.js, so the same code runs in Vitest, in a Web Worker, and in the viewport.</p>
+<h2>Eighteen hours to a release candidate</h2>
+<div class="table-wrap" role="region" tabindex="0"><table><thead>
+<tr>
+<th>Stage</th>
+<th>Scope</th>
+<th>Landed as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1.0.0-rc.1</td>
+<td>P0 foundation, P1 geometry + physics, P2 ray modes + 3D viewer, P3 detectors + analysis, P4 sweep, P5 persistence and export, P6 verification</td>
+<td>PR <a href="https://github.com/HyangDan2/PKPilot0022/pull/1" target="_blank" rel="noopener noreferrer" class="external-link">#1</a>, 106 files, +22,270 / −2</td>
+</tr>
+<tr>
+<td>R1.0.0-rc.2</td>
+<td>four workspaces, physics corrections PHY-FIX-01~06 + ADD-01~05, qualification</td>
+<td>PR <a href="https://github.com/HyangDan2/PKPilot0022/pull/2" target="_blank" rel="noopener noreferrer" class="external-link">#2</a>, 66 files, +7,142 / −2,890</td>
+</tr>
+<tr>
+<td>R2.0.0-poc.2</td>
+<td>one geometry, CAD kernel, guard optics, fast Monte Carlo</td>
+<td>PR <a href="https://github.com/HyangDan2/PKPilot0022/pull/3" target="_blank" rel="noopener noreferrer" class="external-link">#3</a> — open</td>
+</tr>
+<tr>
+<td>R2.1.0-poc.1</td>
+<td>extraction pattern optics, output detector, energy ledger</td>
+<td>PR <a href="https://github.com/HyangDan2/PKPilot0022/pull/4" target="_blank" rel="noopener noreferrer" class="external-link">#4</a> — open</td>
+</tr>
+</tbody>
+</table></div><p>R1 was merged into <code>main</code> at 09:32 on December 3 and deployed at 09:33; RC2 was merged into the R1 branch in the same minute, as a stacked pull request. That is the build on Pages today: <code>R1.0.0-rc.2</code>, 128 unit tests across seven files, and 34 browser checks against the GitHub Pages sub-path.</p>
+<p>R2 is not deployed. Both pull requests are open, one stacked on the other, and the last section explains why the licence is a release gate rather than a formality.</p>
+<h2>The physics that has to be exactly right</h2>
+<p>A ray tracer that is approximately right is a rendering. LUMINÉA's tests are written against analytic answers, not screenshots, and the table is the specification:</p>
+<div class="table-wrap" role="region" tabindex="0"><table><thead>
+<tr>
+<th>Test</th>
+<th>Reference</th>
+<th>Measured</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Normal incidence</td>
+<td>R = ((1 − 1.49) / (1 + 1.49))²</td>
+<td>0.0387251819, T = 0.9612748181</td>
+</tr>
+<tr>
+<td>Snell</td>
+<td>asin(sin 45° / 1.49)</td>
+<td>28.331246°</td>
+</tr>
+<tr>
+<td>Critical angle</td>
+<td>asin(1 / 1.49)</td>
+<td>42.15518425°</td>
+</tr>
+<tr>
+<td>Fresnel split</td>
+<td>R + T = 1, 0–89°</td>
+<td>max error &lt; 1e-14; r_p = 0 at Brewster 56.3°</td>
+</tr>
+<tr>
+<td>TIR</td>
+<td>θ &gt; θ_c → R = 1</td>
+<td>45° inside: R = 1.000000, T = 0</td>
+</tr>
+<tr>
+<td>Lambertian</td>
+<td>E[cos θ] = 2/3</td>
+<td>0.6667 ± 0.002 over 200,000 samples</td>
+</tr>
+<tr>
+<td>Beer–Lambert</td>
+<td>exp(−αL)</td>
+<td>0.904837418 (1e-12)</td>
+</tr>
+<tr>
+<td>Energy, 10,000 rays</td>
+<td>0.1%</td>
+<td>−1.155e-14</td>
+</tr>
+<tr>
+<td>Energy, 100,000 rays</td>
+<td>0.1%</td>
+<td>−4.688e-12</td>
+</tr>
+<tr>
+<td>Reproducibility</td>
+<td>same seed, same buffer</td>
+<td>byte-identical positions</td>
+</tr>
+</tbody>
+</table></div><p>The engine is non-sequential and branching: at every Fresnel interface it follows both the reflected and the transmitted ray, down to a maximum bounce count and a minimum power threshold, with whatever is left below that threshold summed as residual flux. Detectors are observation planes — they record crossings without absorbing power — so their readings never enter the energy balance. That rule has a dedicated test (PHY-12), because double-counting a detector is the easiest way to make a beautiful, wrong energy budget.</p>
+<h2>RC2: six corrections, five addenda</h2>
+<p>The RC1 workbench had thirteen KPIs and a physics problem underneath them. RC2 was the pass that made the numbers honest.</p>
+<p><strong>Uniformity included zero-power bins.</strong> RC1 excluded empty bins, so a design with a dark edge scored well. RC2 evaluates the whole ROI: a profile of <code>[100, 100, 0, 0, 100, 100, 0, 0]</code> now scores 0%, and if the whole range is zero, the report says there is no valid number rather than dividing by a convenient denominator. Statistical sufficiency moved to a separate Sampling Confidence record — zero-hit ratio, effective sample size, relative noise, half-run convergence.</p>
+<p><strong>Guided power had to mean inside the plate.</strong> The X-scan now counts only segments propagating inside the LGP as guided power, reports air paths separately as <code>externalForward</code> / <code>externalBackward</code>, and keeps forward, backward and net for each detector.</p>
+<p><strong>Detector filters were global when they should have been per-detector.</strong> Source, ray class and crossing direction are now evaluated for each detector, on the final classification of the ray.</p>
+<p><strong>Horizontal and vertical distributions overwrote each other.</strong> <code>horizontalHalfAngleDeg</code>, <code>verticalHalfAngleDeg</code> and their cutoffs are now independent, normalised over the 3D solid angle, with a schema migration and a warning for RC1 files.</p>
+<p><strong>The entrance Fresnel was unaccounted.</strong> Incident, reflected, transmitted, first-entry and re-entry are now separate quantities, and coupling is measured on the first entry only: at normal incidence into PMMA, 0.038725 W reflected and 0.961275 W transmitted out of 1 W.</p>
+<p><strong>The shading boundary was not opaque.</strong> It is now an opaque mask with <code>reference</code>, <code>absorbing</code> and <code>reflecting</code> modes; transmitted power through an opaque boundary is zero, and A + R = 1.</p>
+<p>On top of those, ADD-03 gave every result a lifecycle — project revision, config hash, run ID and status — so a late message from an older run cannot overwrite a newer one, and a change to geometry or a filter marks the result <code>STALE</code> instead of leaving a number that no longer describes the scene. ADD-05 added five analytic reference cases (REF-01~05).</p>
+<p>The four-workspace shell came with the same pass: Design, Trace, Analysis and Sweep under one toolbar, with workspace changes that do not reset the project or re-run the solver, a model tree with a property drawer that opens only for a selection, context controls that are mutually exclusive, and a KPI band of four numbers — coupling efficiency, shading-edge uniformity, mixing distance, guided power — above a collapsible detail area that holds the other nine.</p>
+<h2>The workbench got slower on purpose</h2>
+<p>RC2 is 10–15% slower than RC1: 10,000 rays in 1.40 s instead of 1.27 s, 100,000 in 9.24 s instead of 8.03 s, 1,000,000 in 71.8 s instead of 65.4 s. The report lists all five causes instead of hiding them: per-detector filters evaluated at every crossing, the entrance Fresnel accounting, the X-scan checking inside/outside and Y/Z membership per segment, independent H/V inverse-CDF sampling, and the config hash.</p>
+<p>None of those is optional for correctness, and none was optimised away to make a number look better. The detector instrument itself has a price that is easy to see:</p>
+<div class="table-wrap" role="region" tabindex="0"><table><thead>
+<tr>
+<th>Configuration, 100,000 rays</th>
+<th style="text-align:right">Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No instrumentation</td>
+<td style="text-align:right">5.46 s</td>
+</tr>
+<tr>
+<td>Four detectors, X-scan at 4 stations</td>
+<td style="text-align:right">6.03 s</td>
+</tr>
+<tr>
+<td>Four detectors, X-scan at 32 stations (all KPIs)</td>
+<td style="text-align:right">8.03 s</td>
+</tr>
+</tbody>
+</table></div><p>The 100,000-ray energy balance of the demo project closes like this: 5.000000 W in, 4.367066 W coupled (87.34%), 0.020358 W top leakage, 0.000022 W bottom leakage, 4.899137 W side leakage, 0.080422 W absorbed, 0.000046 W residual, error −4.688e-12. The side leakage is not a bug. It is what an ideal slab does without an extraction pattern — and R2 is where that pattern arrives.</p>
+<h2>Deployment: the workflow the app could not push</h2>
+<p>The GitHub App this workspace pushes with has no <code>workflows</code> permission, so the deployment workflow could not be created from here; the repository owner added <code>.github/workflows/deploy.yml</code> through GitHub itself. The header of the template still explains the blockage, which is why the file looks like a workaround even though it now runs.</p>
+<p>Its first run failed, and the log is short: <code>No test files found, exiting with code 1</code>. The workflow had been committed on top of the empty scaffold (<code>378a9f2</code>, parent <code>5856bda</code>), so it built a repository that had no tests yet. The run on the R1 merge commit (<code>284956e</code>) then passed every gate — type check, mandatory unit tests, production build, Pages artifact, deploy — and the site has been live since:</p>
+<p><a href="https://hyangdan2.github.io/PKPilot0022/" target="_blank" rel="noopener noreferrer" class="external-link">hyangdan2.github.io/PKPilot0022</a></p>
+<p>E2E runs against a local server that reproduces the <code>/PKPilot0022/</code> sub-path, with <code>base: './'</code>, 34 of 34 checks, zero external requests and zero console errors. Real GPU, Safari, Firefox and iOS devices were not part of R1's evidence: the browser work ran on Chromium with SwiftShader.</p>
+<h2>R2: one geometry, a CAD kernel in a worker, and a 179× speed-up</h2>
+<p>R2 changes what the simulator is. R1 modelled the LGP as analytic planes and the LEDs as analytic boxes. R2 makes a CAD B-Rep the single source of truth for rendering, optics and export, and loads a real CAD kernel — OpenCascade 8.0 through <code>replicad-opencascadejs</code> 1.2.1 — in a Web Worker.</p>
+<p>The kernel's WASM is 22,942,327 bytes (21.9 MiB), single-threaded because GitHub Pages cannot send the COOP/COEP headers a shared-memory build needs, and it is never part of the initial bundle: the app shell stays at roughly 850 kB and the kernel loads when the CAD workspace opens.</p>
+<div class="table-wrap" role="region" tabindex="0"><table><thead>
+<tr>
+<th>Step</th>
+<th>Measurement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kernel load (worker)</td>
+<td>249–268 ms local; 474 ms in the browser</td>
+</tr>
+<tr>
+<td>Fourteen parts synchronised</td>
+<td>27 ms; only changed revisions rebuild</td>
+</tr>
+<tr>
+<td>STEP write, 3 solids</td>
+<td>48,700 B, 1,079 entities, 141–148 ms</td>
+</tr>
+<tr>
+<td>STEP write, full assembly, 13 parts, AP242</td>
+<td>203,334 B, 135–275 ms</td>
+</tr>
+<tr>
+<td>STEP read, 13 bodies with mesh</td>
+<td>650–676 ms</td>
+</tr>
+<tr>
+<td>Native ↔ round-trip dimensions</td>
+<td>0 mm maximum error on all 13 parts</td>
+</tr>
+<tr>
+<td>Native ↔ round-trip optics</td>
+<td>coupling Δ0 W, leakage Δ1e-5 W, absorbed Δ8.2e-5 W</td>
+</tr>
+<tr>
+<td>Triangle BVH, 12-triangle LGP</td>
+<td>0.20 ms build, 3 nodes</td>
+</tr>
+<tr>
+<td>Guard ON vs OFF, 2,000 rays</td>
+<td>total leakage 4.919 → 2.659 W (−45.9%), balance 1.6e-12%</td>
+</tr>
+<tr>
+<td>Serration ON vs OFF</td>
+<td>horizontal angle p50 17.1° → 34.0°, p75 26.5° → 53.0°, power unchanged</td>
+</tr>
+<tr>
+<td>Mixing distance with serration</td>
+<td>22.03 → 4.22 mm; ROI-end uniformity 0.611 → 0.680</td>
+</tr>
+</tbody>
+</table></div><p>The CAD work has its own traps, and the report names them. <code>write.step.schema</code> only takes effect after a writer exists, so setting AP242 before the first writer silently produces AP214. <code>Write()</code> accepts only a relative path; an absolute path fails with <code>IFSelect_RetVoid</code> and no file. The build has no <code>STEPCAFControl_Reader</code>, so an exported assembly keeps PRODUCT names but a re-imported one reconstructs hierarchy from the exchange text on a best-effort basis. A Shell cannot be a dielectric — it needs a closed Solid with a consistent normal, corrected from the B-Rep face orientation.</p>
+<p>Then there is the opaque housing. A closed six-sided guard cavity makes rays bounce hundreds of times; by CP4 an imported six-face guard at 500 rays took 19.2 s, and the native CP2 measurement needed 4–5 s for 2,000 rays. The correction branch (<code>fix/r2-poc-geometry-performance</code>) replaced deterministic branch splitting with a fast Monte Carlo solver — Fresnel R/T sampled once with the weight kept, a single reflection direction for reflector and guard hits, Russian roulette below a power floor — while keeping the deterministic solver for single rays, fan views, the inspector and reference tests.</p>
+<div class="table-wrap" role="region" tabindex="0"><table><thead>
+<tr>
+<th>Rays, guard-heavy project</th>
+<th style="text-align:right">Before</th>
+<th style="text-align:right">After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>500</td>
+<td style="text-align:right">19.259 s</td>
+<td style="text-align:right"><strong>107.6 ms</strong> (179×)</td>
+</tr>
+<tr>
+<td>2,000</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">179.0 ms</td>
+</tr>
+<tr>
+<td>10,000</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">711.3 ms</td>
+</tr>
+<tr>
+<td>100,000</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">5.441 s</td>
+</tr>
+<tr>
+<td>Detector preview, cached</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">1.4–5.8 ms</td>
+</tr>
+</tbody>
+</table></div><p>Fast Monte Carlo is not free. At 100,000 rays it differs from the deterministic solver by −0.041% in coupling, −0.015% in guided power, +1.116% in final escape, +0.140% in absorbed and +0.599% in guard absorbed. The escape difference is the one worth stating: it comes from the deterministic solver's residual cut-off policy, not from the physics, and the report says so instead of presenting the faster solver as strictly better.</p>
+<h2>R2.1: the energy ledger that was off by 1.1e-5</h2>
+<p>The extraction branch adds the part R1 deliberately omitted: a pattern on the bottom face that lets light out. Patterns can be uniform, linear, nonlinear with a gamma, segmented, or a custom CSV, with shading exclusion, bilinear sampling and normalisation. A new output detector sits 0.1 mm above the LGP top face, and a surface-output analysis accounts for six terms with eight KPIs and nine charts. A pattern sweep varies probability, gamma, pattern X and absorptance against output efficiency and uniformity.</p>
+<p>The interesting number was small: the energy balance carried a residual of about −1.1e-5. Small enough to ignore, large enough to be wrong. It was not physics. Russian roulette changes a ray's weight when it survives (<code>w /= p</code>) and drops the weight when it is killed; those two quantities were not being written to the ledger. The fix introduces an identity that must hold in a single run:</p>
+<pre class="code-block" data-lang="text"><code class="hljs language-text">initial + RR gained − RR killed − accounted = 0
+</code></pre>
+<p>Measured, it holds at 1e-14 to 1e-12. The same noise had a second consequence: the sweep's case validator read Russian-roulette variance as an &quot;energy balance error&quot; and could discard a perfectly valid case. Validity is now judged on conservation, not on the estimator's variance.</p>
+<p>The integrated experiments show what the model can do:</p>
+<div class="table-wrap" role="region" tabindex="0"><table><thead>
+<tr>
+<th>Case, 10,000 rays</th>
+<th style="text-align:right">Output efficiency</th>
+<th style="text-align:right">Y-column uniformity</th>
+<th style="text-align:right">End-face leak</th>
+<th style="text-align:right">Final escape</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Propagation only</td>
+<td style="text-align:right">0.81%</td>
+<td style="text-align:right">6.4%</td>
+<td style="text-align:right">0.2061 W</td>
+<td style="text-align:right">0.0409 W</td>
+</tr>
+<tr>
+<td>Uniform extraction, 10%</td>
+<td style="text-align:right">19.23%</td>
+<td style="text-align:right">45.3%</td>
+<td style="text-align:right">0.1462 W</td>
+<td style="text-align:right">0.9617 W</td>
+</tr>
+<tr>
+<td>Gradient extraction, 5→35%</td>
+<td style="text-align:right">32.72%</td>
+<td style="text-align:right">49.7%</td>
+<td style="text-align:right">0.1096 W</td>
+<td style="text-align:right">1.6364 W</td>
+</tr>
+<tr>
+<td>Serration + gradient</td>
+<td style="text-align:right">26.66%</td>
+<td style="text-align:right">51.0%</td>
+<td style="text-align:right">0.0542 W</td>
+<td style="text-align:right">1.3331 W</td>
+</tr>
+<tr>
+<td>Best case, constrained sweep</td>
+<td style="text-align:right">35.15%</td>
+<td style="text-align:right">51.8%</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">1.7575 W</td>
+</tr>
+</tbody>
+</table></div><p>Extraction is faster than propagation in this model — 100,000 rays in 4,541 ms with the pattern on versus 6,048 ms with it off — because a pattern that pulls rays out of the bottom face reduces the average number of inside bounces from 18.98 to 12.19. That is a real effect, and the report gives segments per second alongside the ray count so the comparison cannot be mistaken for a shortcut.</p>
+<h2>What LUMINÉA does not claim</h2>
+<ul>
+<li><strong>R1 models an ideal planar LGP.</strong> No extraction pattern, diffuser, prism sheet, LED lens or housing. Top and bottom leakage near zero with side leakage dominating is the correct result for that model, not a prediction of a real backlight's luminance uniformity.</li>
+<li><strong>No polarisation, wavelength dependence, diffraction or surface scattering.</strong> Fresnel is the unpolarised average; one refractive index and one absorption coefficient (550 nm); reflectors are ideal specular plus ideal Lambertian.</li>
+<li><strong>Uniformity depends on the surface being evaluated.</strong> The headline number is the Y-profile at the ROI end; the primary detector's own Min/Max at the shading length is a different, lower number, and both are reported.</li>
+<li><strong>Mixing distance is sensitive to ray count.</strong> At 10,000 rays the confidence is <code>insufficient</code> (a 5.7 pp difference against a half-run); at 100,000 it converges to 18.28 mm and ROI-end uniformity moves from 71% to 90%.</li>
+<li><strong>1,000,000 rays takes about 72 s on CPU</strong>, with progress and cancel. Two million was not tested.</li>
+<li><strong>R1 is a PC engineering tool.</strong> Mobile layout was not in scope, and the browser evidence is Chromium with SwiftShader.</li>
+<li><strong>The CAD branch is a proof of concept.</strong> Guard B-Rep and the analytic guard model still disagree by 0.25 mm (the correction branch addresses it), the <code>STEPCAFControl_Reader</code> is absent, face mapping does not survive a different STEP identity by design, and a nested dielectric boundary is booked as absorption rather than guessed.</li>
+<li><strong>The licence gates the release.</strong> <code>replicad-opencascadejs</code> is LGPL-2.1-only, the WASM is shipped as a separate replaceable asset, and third-party notices are written. Whether the corresponding-source hosting is adequate has <strong>not</strong> been verified — so formal deployment of R2 is on hold, and both R2 pull requests are open rather than merged.</li>
+</ul>
+<h2>Final numbers</h2>
+<p>At <code>284956e</code>, the build deployed on December 3:</p>
+<div class="table-wrap" role="region" tabindex="0"><table><thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tsc --noEmit</code></td>
+<td>pass</td>
+</tr>
+<tr>
+<td><code>npm test</code></td>
+<td>128 / 128 (7 files)</td>
+</tr>
+<tr>
+<td><code>npm run e2e</code></td>
+<td>34 / 34, sub-path, zero external requests, zero console errors</td>
+</tr>
+<tr>
+<td>Energy balance, 10k / 100k / 1M</td>
+<td>−1.155e-14 / −4.688e-12 / −1.99e-11</td>
+</tr>
+<tr>
+<td>Performance, 10k / 100k / 1M</td>
+<td>1.40 s / 9.24 s / 71.8 s</td>
+</tr>
+<tr>
+<td>Source / tests</td>
+<td>13,169 lines / 1,841 lines</td>
+</tr>
+<tr>
+<td>Project schema</td>
+<td>1.1.0, with automatic migration from RC1 files</td>
+</tr>
+</tbody>
+</table></div><p>On the R2 branches: 186 tests at the CAD PoC, 200 at <code>R2.0.0-poc.2</code>, 231 at <code>R2.1.0-poc.1</code> (19 files), with 23/23 and 53/53 browser UAT checks respectively.</p>
+<h2>What the release taught</h2>
+<ul>
+<li><strong>An energy budget is a test, not a report.</strong> The 1.1e-5 residual was small enough to ship and specific enough to find a missing ledger entry. The identity is now the assertion.</li>
+<li><strong>A detector must not touch what it measures.</strong> Keeping observation out of the balance is the difference between a measurement and a model that has been quietly changed by watching it.</li>
+<li><strong>A slower correct pass is cheaper than a fast wrong one.</strong> RC2 gave up 10–15% and gained a uniformity number that does not flatter a dark edge.</li>
+<li><strong>A CAD kernel is an asset with a licence, not a dependency.</strong> 21.9 MiB of WASM, LGPL, replaceable file, and a release gate that stays closed until the source obligation is settled.</li>
+<li><strong>The first deployment failed on an empty repository.</strong> The log said <code>No test files found</code>, and that is worth keeping: a green pipeline that never had tests is not evidence.</li>
+</ul>
+<p>LUMINÉA R1.0.0-rc.2 is at <a href="https://hyangdan2.github.io/PKPilot0022/" target="_blank" rel="noopener noreferrer" class="external-link">hyangdan2.github.io/PKPilot0022</a>. The repository is <a href="https://github.com/HyangDan2/PKPilot0022" target="_blank" rel="noopener noreferrer" class="external-link">github.com/HyangDan2/PKPilot0022</a>; R2 is in pull requests <a href="https://github.com/HyangDan2/PKPilot0022/pull/3" target="_blank" rel="noopener noreferrer" class="external-link">#3</a> and <a href="https://github.com/HyangDan2/PKPilot0022/pull/4" target="_blank" rel="noopener noreferrer" class="external-link">#4</a>.</p>
+<p><strong>Scope and credit.</strong> LUMINÉA and the GEISLI engine are independently developed for geometric optics based on published physical models. The demo geometry is for development verification and is not a product specification. Results from an ideal planar model must not be read as the luminance uniformity of a manufactured backlight. Third-party components — OpenCascade via <code>replicad-opencascadejs</code> (LGPL-2.1-only), Three.js and React (MIT) — remain subject to their own licences and notices.</p>
+
+    </div>
+
+    <nav class="post-nav" aria-label="Post navigation">
+        <a class="post-nav-item" href="/diary/">
+            <span class="post-nav-label">Diary</span>
+            <strong>All posts</strong>
+        </a>
+        <a class="post-nav-item" href="/diary/categories/devlog/">
+            <span class="post-nav-label">Category</span>
+            <strong>Devlog</strong>
+        </a>
+    </nav>
+
+    
+    <nav class="post-pager" aria-label="Previous and next posts">
+        <span class="pager-item pager-empty" aria-hidden="true"></span>
+        
+        <a class="pager-item pager-older" href="/diary/posts/2026-12-05-ljoma-audio-visualizer-v2/">
+            <span>Older →</span>
+            <strong>LJÓMA: Seven Days, Four Visualizer Engines, and One Deletion</strong>
+        </a>
+        
+    </nav>
+    
+</article>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>© 2026 HD2Lab</span>
+            <span class="footer-note">++ BUILD NOTES ++ KEEP SHIPPING ++</span>
+            <span class="visit-badge" data-visit-badge hidden>
+                <svg class="visit-eye" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.7 8S3.9 4.1 8 4.1 14.3 8 14.3 8 12.1 11.9 8 11.9 1.7 8 1.7 8Z"/><circle cx="8" cy="8" r="1.9"/></svg>
+                <span>Today <b class="visit-num" data-visit-today>—</b></span>
+                <span class="visit-sep" aria-hidden="true">·</span>
+                <span>Total <b class="visit-num" data-visit-total>—</b></span>
+            </span>
+            <a href="/">Web-HQ <span aria-hidden="true">↗</span></a>
+        </div>
+    </footer>
+    
+    <button class="hd2-share-fab" type="button" data-hd2-share
+            aria-label="Share this page"
+            title="Share this page"
+            data-copied-ko="링크가 복사되었어요" data-copied-en="Link copied"
+            data-failed-ko="링크를 복사하지 못했어요" data-failed-en="Could not copy the link">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+            <path d="M15.3 6.35 8.7 10.05M8.7 13.95l6.6 3.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            <circle cx="18" cy="5.2" r="2.7" fill="currentColor"/>
+            <circle cx="6" cy="12" r="2.7" fill="currentColor"/>
+            <circle cx="18" cy="18.8" r="2.7" fill="currentColor"/>
+        </svg>
+    </button>
+    <div class="hd2-share-toast" data-hd2-share-toast role="status" aria-live="polite"></div>
+    <script src="/diary/assets/hd2-share.js?v=20261124-slide" defer></script>
+    <script src="/diary/assets/visit-badge.js?v=20261120-visits" defer></script>
+    
+    <script src="/diary/assets/diary-nav.js?v=20261121-nav15" defer></script>
+    <script src="https://hyangdan2.github.io/nav-catalog.js?v=20261128" defer></script>
+</body>
+</html>
