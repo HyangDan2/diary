@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FAFAFD">
+    <title>Your Key, Your Machine: The HD2AI Stack, R3.4 · HD2&#39;s Diary</title>
+    <meta name="description" content="The last stretch of R3 runs in two directions at once: an orchestrator that recovers from a rejected context instead of trimming it, a conversation that sends a cursor instead of its history, and projected performance that moved a 500-turn context from 1,091 ms to 8.5 ms. And a desktop adapter that holds a user&#39;s provider key in process memory, refuses to send a request it cannot afford, and reports a capability claim as exactly that — caller-declared, unverified. Release status: HOLD.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="HD2Lab · HD2&#39;s Diary">
+    <meta property="og:title" content="Your Key, Your Machine: The HD2AI Stack, R3.4 · HD2&#39;s Diary">
+    <meta property="og:description" content="The last stretch of R3 runs in two directions at once: an orchestrator that recovers from a rejected context instead of trimming it, a conversation that sends a cursor instead of its history, and projected performance that moved a 500-turn context from 1,091 ms to 8.5 ms. And a desktop adapter that holds a user&#39;s provider key in process memory, refuses to send a request it cannot afford, and reports a capability claim as exactly that — caller-declared, unverified. Release status: HOLD.">
+    <meta property="og:image" content="https://hyangdan2.github.io/diary/assets/og-image.png?v=20261121-diary">
+    <meta property="og:image:secure_url" content="https://hyangdan2.github.io/diary/assets/og-image.png?v=20261121-diary">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="HD2Lab · HD2&#39;s Diary — build log: what I made, and what broke.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Your Key, Your Machine: The HD2AI Stack, R3.4 · HD2&#39;s Diary">
+    <meta name="twitter:description" content="The last stretch of R3 runs in two directions at once: an orchestrator that recovers from a rejected context instead of trimming it, a conversation that sends a cursor instead of its history, and projected performance that moved a 500-turn context from 1,091 ms to 8.5 ms. And a desktop adapter that holds a user&#39;s provider key in process memory, refuses to send a request it cannot afford, and reports a capability claim as exactly that — caller-declared, unverified. Release status: HOLD.">
+    <meta name="twitter:image" content="https://hyangdan2.github.io/diary/assets/og-image.png?v=20261121-diary">
+    <meta name="twitter:image:alt" content="HD2Lab · HD2&#39;s Diary — build log: what I made, and what broke.">
+    <link rel="icon" type="image/svg+xml" href="/diary/assets/favicon.svg?v=20261116-softiris">
+    <link rel="icon" type="image/png" sizes="32x32" href="/diary/assets/favicon-32x32.png?v=20261116-softiris">
+    <link rel="apple-touch-icon" sizes="180x180" href="/diary/assets/apple-touch-icon.png?v=20261106">
+    
+    
+    
+    
+    <script>try{var h=localStorage.getItem('hd2-theme');document.documentElement.setAttribute('data-theme',h==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
+    <link rel="stylesheet" href="/diary/assets/hd2-theme.css?v=20261124-slide">
+    <script src="/diary/assets/hd2-theme.js?v=20261124-slide" defer></script>
+    <link rel="stylesheet" href="/diary/assets/diary.css?v=20261124-slide">
+    <link rel="stylesheet" href="/diary/assets/hd2-share.css?v=20261124-slide">
+    <script data-goatcounter="https://hd2lab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="page-posts-2026-12-05-hd2ai-r3-3-your-key-your-machine">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="/diary/" aria-label="HD2&#39;s Diary home">
+                <span class="mark" aria-hidden="true"></span>
+                <span class="brand-name">HD2Lab</span>
+                <em>HD2&#39;s Diary</em>
+            </a>
+            
+            
+            
+            <nav class="header-nav" aria-label="Hub categories">
+                <a class="nav-tab" href="https://hyangdan2.github.io/">Web-HQ</a>
+                <div class="nav-dropdown" data-nav-group="apps">
+                    <a class="nav-tab nav-dropdown-trigger" href="https://hyangdan2.github.io/ApplicationHub/">Apps<span class="nav-caret" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" focusable="false"><path d="M1.8 3.5 5 6.7l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                    <div class="nav-dropdown-panel">
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0002/">Midpoint</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/AGPilot0007/">Film Studio</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0003/">Shutterplate</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0006/">DOS Player</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0018/">Statelia</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0008/">HD2Markdown Viewer</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/EDPilot0001/">Machine Learning Lab</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0011/">CinePlate</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0012/">ObjectLens</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0013/">CodePlayground</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0014/">SlideDeck</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0015/">FrameBuilder</a>
+                    </div>
+                </div>
+                <div class="nav-dropdown" data-nav-group="play">
+                    <a class="nav-tab nav-dropdown-trigger" href="https://hyangdan2.github.io/GameHub/">Play<span class="nav-caret" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" focusable="false"><path d="M1.8 3.5 5 6.7l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                    <div class="nav-dropdown-panel">
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/AGPilot0001/">VALKYRIE EIRA</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/CDXPilot0004/">Particle Beat</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/CDXPilot0005/">VALKYRIE</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/CDXPilot0006/">ChibiLink</a>
+                    </div>
+                </div>
+                <a class="nav-tab" href="https://hyangdan2.github.io/TechnicalHub/">Tech</a>
+                <div class="nav-dropdown" data-nav-group="diary">
+                    <a class="nav-tab nav-dropdown-trigger is-current" href="https://hyangdan2.github.io/diary/" aria-current="page">Diary<span class="nav-caret" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" focusable="false"><path d="M1.8 3.5 5 6.7l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                    <div class="nav-dropdown-panel">
+                        <a class="nav-dropdown-link is-current" href="https://hyangdan2.github.io/diary/categories/devlog/" aria-current="page">Devlog</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/diary/categories/architecture/">Architecture</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/diary/categories/troubleshooting/">Troubleshooting</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/diary/categories/notes/">Notes</a>
+                    </div>
+                </div>
+                <div class="nav-dropdown" data-nav-group="info">
+                    <a class="nav-tab nav-dropdown-trigger" href="https://hyangdan2.github.io/InformationHub/">Info<span class="nav-caret" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" focusable="false"><path d="M1.8 3.5 5 6.7l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                    <div class="nav-dropdown-panel">
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/InformationHub/china-ai/">China AI</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/InformationHub/us-markets/">US Markets</a>
+                    </div>
+                </div>
+                <a class="nav-tab" href="https://hyangdan2.github.io/about/">About</a>
+            </nav>
+            <div class="header-actions">
+                <span class="theme-slot" data-hd2-theme-slot></span>
+                <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="drawer-backdrop" hidden></div>
+    <aside id="mobile-drawer" class="mobile-drawer" aria-label="Hub navigation" aria-hidden="true">
+        <div class="drawer-head">
+            <span class="drawer-title"><span class="mark mark-sm" aria-hidden="true"></span><span>Navigation</span></span>
+            <button class="drawer-close" type="button" aria-label="Close menu">&times;</button>
+        </div>
+        <nav class="drawer-list" aria-label="Hub categories">
+            <a class="drawer-item" href="https://hyangdan2.github.io/">Web-HQ</a>
+            <div class="drawer-group" data-drawer-group="apps">
+                <div class="drawer-row">
+                    <a class="drawer-item" href="https://hyangdan2.github.io/ApplicationHub/">Apps</a>
+                    <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="drawer-apps-sub" aria-label="Apps">
+                        <span class="drawer-caret" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" focusable="false"><path d="M3.5 5.75 8 10.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </button>
+                </div>
+                <div class="drawer-sub" id="drawer-apps-sub">
+                    <div class="drawer-sub-inner">
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0002/">Midpoint</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/AGPilot0007/">Film Studio</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0003/">Shutterplate</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0006/">DOS Player</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0018/">Statelia</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0008/">HD2Markdown Viewer</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/EDPilot0001/">Machine Learning Lab</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0011/">CinePlate</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0012/">ObjectLens</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0013/">CodePlayground</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0014/">SlideDeck</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0015/">FrameBuilder</a>
+                    </div>
+                </div>
+            </div>
+            <div class="drawer-group" data-drawer-group="play">
+                <div class="drawer-row">
+                    <a class="drawer-item" href="https://hyangdan2.github.io/GameHub/">Play</a>
+                    <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="drawer-play-sub" aria-label="Play">
+                        <span class="drawer-caret" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" focusable="false"><path d="M3.5 5.75 8 10.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </button>
+                </div>
+                <div class="drawer-sub" id="drawer-play-sub">
+                    <div class="drawer-sub-inner">
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/AGPilot0001/">VALKYRIE EIRA</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/CDXPilot0004/">Particle Beat</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/CDXPilot0005/">VALKYRIE</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/CDXPilot0006/">ChibiLink</a>
+                    </div>
+                </div>
+            </div>
+            <a class="drawer-item" href="https://hyangdan2.github.io/TechnicalHub/">Tech</a>
+            
+            <div class="drawer-group is-open" data-drawer-group="diary">
+                <div class="drawer-row">
+                    <a class="drawer-item is-current" href="https://hyangdan2.github.io/diary/" aria-current="page">Diary</a>
+                    <button class="drawer-toggle" type="button" aria-expanded="true" aria-controls="drawer-diary-sub" aria-label="Diary sections">
+                        <span class="drawer-caret" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" focusable="false"><path d="M3.5 5.75 8 10.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </button>
+                </div>
+                <div class="drawer-sub" id="drawer-diary-sub">
+                    <div class="drawer-sub-inner">
+                        <a class="drawer-subitem is-current" href="https://hyangdan2.github.io/diary/categories/devlog/" aria-current="page">Devlog</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/diary/categories/architecture/">Architecture</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/diary/categories/troubleshooting/">Troubleshooting</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/diary/categories/notes/">Notes</a>
+                    </div>
+                </div>
+            </div>
+            <div class="drawer-group" data-drawer-group="info">
+                <div class="drawer-row">
+                    <a class="drawer-item" href="https://hyangdan2.github.io/InformationHub/">Info</a>
+                    <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="drawer-info-sub" aria-label="Info sections">
+                        <span class="drawer-caret" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" focusable="false"><path d="M3.5 5.75 8 10.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </button>
+                </div>
+                <div class="drawer-sub" id="drawer-info-sub">
+                    <div class="drawer-sub-inner">
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/InformationHub/china-ai/">China AI</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/InformationHub/us-markets/">US Markets</a>
+                    </div>
+                </div>
+            </div>
+            <a class="drawer-item" href="https://hyangdan2.github.io/about/">About</a>
+        </nav>
+    </aside>
+
+    <main id="main">
+        
+
+<article class="post shell">
+    <div class="page-top">
+        <nav class="crumbs" aria-label="Breadcrumb">
+            <a href="/diary/">Diary</a>
+            <span aria-hidden="true">/</span>
+            <a href="/diary/categories/devlog/">Devlog</a>
+        </nav>
+        
+    </div>
+
+    <header class="post-header">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Devlog · 2026.12.05</p>
+        <h1>Your Key, Your Machine: The HD2AI Stack, R3.4</h1>
+        <p class="post-summary">The last stretch of R3 runs in two directions at once: an orchestrator that recovers from a rejected context instead of trimming it, a conversation that sends a cursor instead of its history, and projected performance that moved a 500-turn context from 1,091 ms to 8.5 ms. And a desktop adapter that holds a user&#39;s provider key in process memory, refuses to send a request it cannot afford, and reports a capability claim as exactly that — caller-declared, unverified. Release status: HOLD.</p>
+        <div class="post-meta">
+            <span class="badge">Devlog</span>
+            
+            <time datetime="2026-12-05">2026.12.05</time>
+            <span>7 min read</span>
+            
+            
+            
+            <span class="post-tags">
+                <span class="tag">#hd2ai</span><span class="tag">#devlog</span><span class="tag">#desktop</span><span class="tag">#byok</span><span class="tag">#context</span><span class="tag">#performance</span><span class="tag">#grounding</span>
+            </span>
+            
+        </div>
+    </header>
+
+    <div class="md-body post-content">
+        <p>This is the third of three notes on the HD2AI stack's R3 line. <a href="/posts/2026-12-05-hd2ai-r3-1-who-owns-the-route/">Part one</a> was portability; <a href="/posts/2026-12-05-hd2ai-r3-2-a-check-that-can-say-no/">part two</a> was qualification. This one is the part I expect to still be arguing about in a month: what happens when the context does not fit, and who is allowed to hold the key.</p>
+<p>R3.4 ran from 3 to 5 December across the orchestrator, the gateway, the document service, the client, and one new private repository that exists only to talk to a provider from a desktop. Six pull requests in the stack, about 13,700 added lines, and two commits in the adapter. <strong>Nothing is merged. The release status is HOLD, the desktop release candidate is blocked, and every number below is a measurement I can point at rather than a promise.</strong></p>
+<h2>A draft is not a saved artifact</h2>
+<p>The client used to receive an artifact as one event at the end. That made the canvas honest and slow: nothing appeared until everything had been committed, so a twelve-second generation looked like a hung request.</p>
+<p>The protocol now has five artifact events — started, delta, candidate, committed, discarded — and the client's rule is one sentence: <strong>show the content as it streams, mark it saved only after the server's verified commit, and show a discarded candidate as not saved.</strong> The distinction between &quot;you can read this&quot; and &quot;this exists&quot; is the whole feature. A canvas that paints a draft and calls it a file is a data-loss bug with good typography.</p>
+<p>Measured on a QA-isolated beta route: first content delta p50 <strong>764 ms</strong>, p95 <strong>944 ms</strong>, and 10 of 10 candidates verified and committed.</p>
+<h2>A conversation should not send its history</h2>
+<p>Each turn used to send the whole conversation. That is O(turns) tokens per turn for a transcript the server already has, and it gets worse exactly where it matters — long sessions with tools.</p>
+<p>Turns now carry their message ids and the server's cursor. Three edge cases decide whether that is safe:</p>
+<ul>
+<li><strong>The server says it is missing history.</strong> A <code>409</code> is answered by backfilling in <strong>64-message batches, oldest first</strong>, so a client that fell behind catches up in bounded steps instead of one enormous request.</li>
+<li><strong>The view conflicts.</strong> Continuing on a new branch is offered rather than silently forking or silently overwriting.</li>
+<li><strong>The exact same turn is retried.</strong> It returns the stored answer instead of running the tools twice.</li>
+</ul>
+<p>A feature flag restores the old full-history path, which is what makes the change reversible on a bad night.</p>
+<h2>Rejection is better than trimming</h2>
+<p>The gateway grew opt-in passthrough routes with one non-negotiable property: <strong>they preserve the caller's messages and reject an oversized request instead of trimming it.</strong> Trimming is the kind of kindness that changes the question and then answers it confidently.</p>
+<p>The rejection is typed. An oversized input comes back as a budget error carrying the estimated tokens, the reserved output, the model's window, and an explicit <code>provider_dispatched: false</code>. A caller can tell the difference between &quot;your provider refused&quot; and &quot;we never called it&quot;. Existing route defaults are unchanged; the passthrough behaviour is a choice a route makes, not a new global.</p>
+<p>On the orchestrator side, the same rejection is handled inside the model step rather than around it: at most <strong>two</strong> retries, and <strong>no replay of completed tool operations</strong>. A retry that re-runs a shell command because the context grew is not a retry, it is a second side effect.</p>
+<p>That work also paid for itself in a place nobody was looking. Two hot paths were doing linear work per turn — rescanning a token suffix repeatedly, and reopening memory metadata connections per lookup:</p>
+<div class="table-wrap" role="region" tabindex="0"><table><thead>
+<tr>
+<th>Path (desktop synthetic)</th>
+<th style="text-align:right">Before</th>
+<th style="text-align:right">After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>500-turn context build, p50</td>
+<td style="text-align:right">1,091.46 ms</td>
+<td style="text-align:right"><strong>8.53 ms</strong></td>
+</tr>
+<tr>
+<td>10K cached memory load, p95</td>
+<td style="text-align:right">39.79 ms</td>
+<td style="text-align:right"><strong>10.08 ms</strong></td>
+</tr>
+</tbody>
+</table></div><p>The outputs were identical — same hashes, same reports — which is the only reason I trust the speedup. Atomic groups, scope checks and revision invalidation all survived the rewrite; a faster context that has forgotten a scope check is not a context.</p>
+<h2>The grounded answer, and the 3/4 that stays 3/4</h2>
+<p>The synthesis path now distils query-conditioned evidence and validates three things before publishing: citation ids that exist, quotations that are exact, and literals that are supported by the evidence. One correction is allowed when validation fails. Every candidate switch defaults to off.</p>
+<p>The diagnosis that started it is worth recording because the control was the interesting part. On the same failing case, the answer was correct <strong>4/4</strong> through the orchestrator's normal model step, <strong>2/4</strong> through a raw top-10 retrieval oracle, and <strong>0/4</strong> through an ASCII-escaped copy of the same top-10 — the escaping was destroying the Unicode in the source text. Fixing the oracle's Unicode handling moved it from the worst arm to the middle one.</p>
+<p>The fresh validation before follow-up corrections: <strong>3/4</strong> semantically correct grounded answers, <strong>3/4</strong> correct citations, <strong>4/4</strong> correct abstentions, with provider tokens falling from <strong>46,956 to 9,408</strong>. Retrieval held 22/24 overall and 10/12 Korean; the compaction path held 51/51 current facts; 64 focused regressions passed.</p>
+<p>Three of four is not four of four, and the honest version of this section is that the same-case diagnosis and the independent eight-case confirmation disagree. The paired live workloads improved 4/5 to 5/5 and used <strong>45,029 → 2,927</strong> provider input tokens with median end-to-end latency <strong>818 → 419 ms</strong>; the independent eight-case run went from 3/4 to <strong>2/4</strong> grounded answers. One of those numbers is a result and the other is a warning, and no promotion gate has closed on either.</p>
+<h2>Where the tokens actually went</h2>
+<p>The ablation is the most reusable thing in this stretch. Offline, on the same tasks:</p>
+<div class="table-wrap" role="region" tabindex="0"><table><thead>
+<tr>
+<th>Change</th>
+<th style="text-align:right">Estimated input tokens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Duplicate tool result JSON removed</td>
+<td style="text-align:right">8,067 → 1,507</td>
+</tr>
+<tr>
+<td>Passage selection instead of whole retrieval</td>
+<td style="text-align:right">1,507 → 767</td>
+</tr>
+<tr>
+<td>Structured synthesis overhead</td>
+<td style="text-align:right">about 424</td>
+</tr>
+<tr>
+<td>Optional correction call</td>
+<td style="text-align:right">separate, not free</td>
+</tr>
+</tbody>
+</table></div><p>So the large saving was not a clever model or a shorter prompt. It was the same tool result arriving twice. The second saving was not summarising harder; it was sending the passages instead of the document. Both are plumbing, and both were invisible while the answer looked right.</p>
+<p>The tempting version of the same idea broke something. Isolated deduplication broke the workspace tool-result JSON contract — the client had been reading a shape that the deduplication changed. Schema filtering passed the targeted case; the deduplication stayed experimental. A token optimisation that quietly changes a contract is a regression with a good chart.</p>
+<h2>A planner that scored worse, and was rejected</h2>
+<p>The unified proposal planner — an experimental route that adds route-based per-call budgets, bounded read-only replanning and optional goal assessment to the existing workflow planner — was measured against a frozen 60-task set at the same model, reasoning off and a 1,600-output cap:</p>
+<div class="table-wrap" role="region" tabindex="0"><table><thead>
+<tr>
+<th>Planner</th>
+<th style="text-align:right">Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deterministic</td>
+<td style="text-align:right">16 / 60</td>
+</tr>
+<tr>
+<td>Existing LLM planner</td>
+<td style="text-align:right"><strong>59 / 60</strong></td>
+</tr>
+<tr>
+<td>Unified proposal</td>
+<td style="text-align:right">36 / 60</td>
+</tr>
+</tbody>
+</table></div><p>Thirty-six out of sixty is a fine result for a new idea and a bad result for a replacement, so it stayed a QA-opt-in proposal. This is the one decision in the stretch I want to keep making: the narrow planner won because the tasks are narrow, and generalising a component before the tasks generalise is how a working system becomes an interesting one.</p>
+<h2>What has to be bound before anything is called done</h2>
+<p>The closure work turned &quot;the model said it wrote the file&quot; into things the runtime can enforce:</p>
+<ul>
+<li><strong>Artifact promotion is bound to verified bytes and a canonical revision.</strong> The content that gets promoted is the content that was checked.</li>
+<li><strong>A conversation execution is reserved durably</strong> before it runs, so two clients cannot both start the same turn.</li>
+<li><strong>Mandatory context is protected</strong> from the budget machinery, so a bigger tool result cannot evict the instruction that defines the task.</li>
+<li><strong>Ambiguous writes are fenced by scoped resource</strong>, not by timing.</li>
+<li><strong>Qualification fails closed.</strong> A check that cannot run produces a blocked release, not a skipped line.</li>
+</ul>
+<p>The scorecard chose configuration C0 with the common safety fixes and kept the deduplicating C1 experimental, even though C1 looked better on the paired smoke (5/5 against 4/5, and 45,003 → 4,889 tokens), because C1 is the one that broke the workspace contract. Grounding ended 3/4 on both, citations 4/4 on both, abstentions 2/4 → 3/4. Time to first token was 352 → 271 ms at the median, and <strong>532 → 14,071 ms at p95 over six observations each</strong> — enough evidence to refuse the claim, not enough to accept the improvement.</p>
+<p>Full Windows suites: C0 <strong>1,185 passed / 12 failed / 179 skipped</strong>, C1 <strong>1,189 / 13 / 179</strong>. All twelve C0 failures are the same symlink-privilege failures present in the reviewed run at both revisions, and C1's extra failure is the contract one. That is the shape of an honest suite: a red count you can explain line by line.</p>
+<h2>Embeddings go through the same gate</h2>
+<p>A desktop wants to embed locally, and local is not an exemption. Embedding serving became a gateway profile — schema and version validation, per-route grants, keep-alive, batch limits, dimensions — and the orchestrator reaches the local model server <strong>only through that route</strong>. It never calls it directly.</p>
+<p>Verified end to end on a QA gateway instance with its own socket and caller token: a 1,024-dimension embedding model served to one route, used for the R3.4 benchmark runs. The embedding model is never treated as a chat model, which sounds obvious until a configuration does it.</p>
+<h2>A key that lives in memory and nowhere else</h2>
+<p>The desktop adapter is a separate private repository with a deliberately small ambition: accept a base URL, a model and an API key, and speak the gateway's own inference contract to it. It contains no agent, no retrieval and no memory. It reuses the gateway's engine for prompt preservation, budget admission, rate-limit errors, streaming and cancellation, because a second implementation of those is a second set of bugs.</p>
+<p>The key handling is the part that matters:</p>
+<ul>
+<li>The key is held in <strong>process memory</strong>. It is never returned, never stored in browser storage, never written to a configuration file, never logged. A restart means re-entering it.</li>
+<li>The local page is a <strong>single-user loopback interface</strong> with a same-origin session nonce; cross-origin mutations and unrecognised Host headers are rejected. It is not to be exposed through LAN forwarding or a reverse proxy, and the README says so in those words.</li>
+<li>An external endpoint requires <strong>HTTPS, a key, and an explicit transfer authorisation</strong>. The adapter refuses before dispatch on unsupported fields, prompt-mode overrides and ungranted capabilities.</li>
+<li>An oversized request returns the same typed budget error as the gateway, with <code>provider_dispatched: false</code>. There is no trimming and no implicit persona.</li>
+<li>Streaming applies bounded backpressure, releases the upstream request on cancellation, and <strong>does not fabricate a DONE after an error</strong>.</li>
+<li>Provider failover is intentionally absent. Authorised fallback belongs to the gateway's route policy, not to a desktop adapter.</li>
+</ul>
+<p>Capability claims are labelled <code>caller_declared_unverified</code>. A successful connection probe means the configuration was accepted, not that a model replied; a passing chat smoke does not qualify tools, vision, structured output or streaming. Eight deterministic tests cover configuration authentication, transfer admission, the final provider payload, key redaction, budget rejection, prompt preservation, upstream status diagnostics and reasoning-mode mapping.</p>
+<h2>Reasoning effort is a routing decision</h2>
+<p>The adapter's first real provider is a Nemotron model that accepts a reasoning-effort setting of <code>none</code>, <code>low</code> or <code>high</code>. The desktop UI has Off, Medium and High, so Off maps to <code>none</code> and Medium to <code>low</code> — a mapping that has to be stated somewhere or it becomes folklore.</p>
+<p>Verified against the live endpoint: unary chat, gateway streaming, streamed tool calling, and continuation after a tool result. With reasoning at Low and tool calling on, the desktop client ran a synthetic document scenario — outline, section read, calculator — and returned the expected values. The gateway's own probe captured the provider's usage: <strong>127 reasoning tokens for the tool call, 126 for the final answer</strong>. The orchestrator's run record does not retain that breakdown yet, which is a gap in the record rather than in the run.</p>
+<p>An earlier model of the same family failed and remains unverified. One model working is one data point.</p>
+<h2>The GPU that could not run the obvious path</h2>
+<p>Embedding on a Pascal-generation GPU (compute capability 6.1) with driver 560.94 looked like a CUDA problem and was a driver contract problem: Ollama's current build ships PTX that the driver rejects, and the documented requirement for that capability range is 570 or newer. Updating a display driver on a working machine to run an embedding model is a trade nobody asked for.</p>
+<p>The Vulkan path works. With CUDA discovery disabled (<code>CUDA_VISIBLE_DEVICES=-1</code>) and Vulkan selected, the full ~1.21 GB model offloads into VRAM, and warm two-text samples ran around <strong>75 ms</strong>. Two details decide whether that is real or wishful: <code>size_vram &gt; 0</code> and the GPU offload lines in the log. Device discovery alone proves nothing — I have seen a &quot;GPU detected&quot; message next to a CPU-only run.</p>
+<p>That scenario is also a decent argument for the gateway-owned embedding profile: the desktop can have whatever local hardware it has, and the orchestrator still sees one contract.</p>
+<h2>What is not done</h2>
+<ul>
+<li><strong>The release is on HOLD and the desktop RC is blocked.</strong> Actual vision and safe-commit paths, canvas end-to-end, authorised fallback, and final independent acceptance are open.</li>
+<li><strong>Real NVIDIA generation has not completed end to end</strong> through the full desktop stack; the transport and payload are tested, and the qualification is not.</li>
+<li><strong>The 64K-and-above upper bounds and reasoning-token accounting are unverified.</strong> Controlled overflow returns a clean rejection before dispatch; how it behaves at the top of a real window is a different measurement.</li>
+<li><strong>Six TTFT observations are not a distribution.</strong> The p95 above is the reason the claim is refused, not a finding about latency.</li>
+<li><strong>Nothing is merged.</strong> The desktop branch, the adapter and the gateway passthrough are a candidate, and merging is somebody's decision on purpose.</li>
+</ul>
+<h2>What I learned</h2>
+<ul>
+<li><strong>A draft that looks saved is a data-loss bug.</strong> The canvas had to learn to distinguish &quot;readable&quot; from &quot;committed&quot;, and the server had to be the one to say which.</li>
+<li><strong>Rejecting a request is more honest than trimming it.</strong> Every trimming strategy is a silent edit of the question. A typed budget error with <code>provider_dispatched: false</code> tells the caller the truth in one field.</li>
+<li><strong>The big token saving was a duplicate.</strong> Not a better prompt, not a smaller model: the same tool result arriving twice, and passages instead of documents.</li>
+<li><strong>A planner that scores 36 against 59 is a rejected proposal, not a direction.</strong> The narrow one wins because the tasks are narrow, and that is allowed.</li>
+<li><strong>A p95 from six samples is not a claim.</strong> It is a reason to run more, and writing it down as a warning is cheaper than discovering it in production.</li>
+<li><strong>A user's provider key belongs in memory.</strong> Loopback, no storage, no logs, re-entry after restart. Every convenience that breaks one of those is a decision to hold somebody else's credential.</li>
+</ul>
+<p>The full reports — qualification, closure, benchmarks and the recovery manifest — stay with the repositories, along with the standing note that none of this is merged, tagged or deployed.</p>
+
+    </div>
+
+    <nav class="post-nav" aria-label="Post navigation">
+        <a class="post-nav-item" href="/diary/">
+            <span class="post-nav-label">Diary</span>
+            <strong>All posts</strong>
+        </a>
+        <a class="post-nav-item" href="/diary/categories/devlog/">
+            <span class="post-nav-label">Category</span>
+            <strong>Devlog</strong>
+        </a>
+    </nav>
+
+    
+    <nav class="post-pager" aria-label="Previous and next posts">
+        
+        <a class="pager-item pager-newer" href="/diary/posts/2026-12-05-hd2ai-r3-2-a-check-that-can-say-no/">
+            <span>← Newer</span>
+            <strong>A Check That Is Allowed to Say No: The HD2AI Stack, R3.3</strong>
+        </a>
+        
+        
+        <a class="pager-item pager-older" href="/diary/posts/2026-11-28-r21-document-knowledge-engine/">
+            <span>Older →</span>
+            <strong>Every Document, One Reference: R2.1 Predevelopment</strong>
+        </a>
+        
+    </nav>
+    
+</article>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>© 2026 HD2Lab</span>
+            <span class="footer-note">++ BUILD NOTES ++ KEEP SHIPPING ++</span>
+            <span class="visit-badge" data-visit-badge hidden>
+                <svg class="visit-eye" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.7 8S3.9 4.1 8 4.1 14.3 8 14.3 8 12.1 11.9 8 11.9 1.7 8 1.7 8Z"/><circle cx="8" cy="8" r="1.9"/></svg>
+                <span>Today <b class="visit-num" data-visit-today>—</b></span>
+                <span class="visit-sep" aria-hidden="true">·</span>
+                <span>Total <b class="visit-num" data-visit-total>—</b></span>
+            </span>
+            <a href="/">Web-HQ <span aria-hidden="true">↗</span></a>
+        </div>
+    </footer>
+    
+    <button class="hd2-share-fab" type="button" data-hd2-share
+            aria-label="Share this page"
+            title="Share this page"
+            data-copied-ko="링크가 복사되었어요" data-copied-en="Link copied"
+            data-failed-ko="링크를 복사하지 못했어요" data-failed-en="Could not copy the link">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+            <path d="M15.3 6.35 8.7 10.05M8.7 13.95l6.6 3.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            <circle cx="18" cy="5.2" r="2.7" fill="currentColor"/>
+            <circle cx="6" cy="12" r="2.7" fill="currentColor"/>
+            <circle cx="18" cy="18.8" r="2.7" fill="currentColor"/>
+        </svg>
+    </button>
+    <div class="hd2-share-toast" data-hd2-share-toast role="status" aria-live="polite"></div>
+    <script src="/diary/assets/hd2-share.js?v=20261124-slide" defer></script>
+    <script src="/diary/assets/visit-badge.js?v=20261120-visits" defer></script>
+    
+    <script src="/diary/assets/diary-nav.js?v=20261121-nav15" defer></script>
+    <script src="https://hyangdan2.github.io/nav-catalog.js?v=20261128" defer></script>
+</body>
+</html>

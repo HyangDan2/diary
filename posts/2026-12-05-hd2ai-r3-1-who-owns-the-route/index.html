@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FAFAFD">
+    <title>Who Owns the Route: The HD2AI Stack, R3.1–R3.2 · HD2&#39;s Diary</title>
+    <meta name="description" content="The first of December was spent teaching a four-service assistant stack to run somewhere other than the machine it grew up on. A retired admin route had to leave three sets of defaults at once, a hard-coded LAN address became deployment configuration, scanned pages got OCR, Office previews learned to say what they are and are not, and a qualification gate started running on three operating systems before anyone called the branch portable. Eleven pull requests, roughly 21,100 added lines, and one defect that turned out to be entirely the client&#39;s fault.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="HD2Lab · HD2&#39;s Diary">
+    <meta property="og:title" content="Who Owns the Route: The HD2AI Stack, R3.1–R3.2 · HD2&#39;s Diary">
+    <meta property="og:description" content="The first of December was spent teaching a four-service assistant stack to run somewhere other than the machine it grew up on. A retired admin route had to leave three sets of defaults at once, a hard-coded LAN address became deployment configuration, scanned pages got OCR, Office previews learned to say what they are and are not, and a qualification gate started running on three operating systems before anyone called the branch portable. Eleven pull requests, roughly 21,100 added lines, and one defect that turned out to be entirely the client&#39;s fault.">
+    <meta property="og:image" content="https://hyangdan2.github.io/diary/assets/og-image.png?v=20261121-diary">
+    <meta property="og:image:secure_url" content="https://hyangdan2.github.io/diary/assets/og-image.png?v=20261121-diary">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="HD2Lab · HD2&#39;s Diary — build log: what I made, and what broke.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Who Owns the Route: The HD2AI Stack, R3.1–R3.2 · HD2&#39;s Diary">
+    <meta name="twitter:description" content="The first of December was spent teaching a four-service assistant stack to run somewhere other than the machine it grew up on. A retired admin route had to leave three sets of defaults at once, a hard-coded LAN address became deployment configuration, scanned pages got OCR, Office previews learned to say what they are and are not, and a qualification gate started running on three operating systems before anyone called the branch portable. Eleven pull requests, roughly 21,100 added lines, and one defect that turned out to be entirely the client&#39;s fault.">
+    <meta name="twitter:image" content="https://hyangdan2.github.io/diary/assets/og-image.png?v=20261121-diary">
+    <meta name="twitter:image:alt" content="HD2Lab · HD2&#39;s Diary — build log: what I made, and what broke.">
+    <link rel="icon" type="image/svg+xml" href="/diary/assets/favicon.svg?v=20261116-softiris">
+    <link rel="icon" type="image/png" sizes="32x32" href="/diary/assets/favicon-32x32.png?v=20261116-softiris">
+    <link rel="apple-touch-icon" sizes="180x180" href="/diary/assets/apple-touch-icon.png?v=20261106">
+    
+    
+    
+    
+    <script>try{var h=localStorage.getItem('hd2-theme');document.documentElement.setAttribute('data-theme',h==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
+    <link rel="stylesheet" href="/diary/assets/hd2-theme.css?v=20261124-slide">
+    <script src="/diary/assets/hd2-theme.js?v=20261124-slide" defer></script>
+    <link rel="stylesheet" href="/diary/assets/diary.css?v=20261124-slide">
+    <link rel="stylesheet" href="/diary/assets/hd2-share.css?v=20261124-slide">
+    <script data-goatcounter="https://hd2lab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="page-posts-2026-12-05-hd2ai-r3-1-who-owns-the-route">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="/diary/" aria-label="HD2&#39;s Diary home">
+                <span class="mark" aria-hidden="true"></span>
+                <span class="brand-name">HD2Lab</span>
+                <em>HD2&#39;s Diary</em>
+            </a>
+            
+            
+            
+            <nav class="header-nav" aria-label="Hub categories">
+                <a class="nav-tab" href="https://hyangdan2.github.io/">Web-HQ</a>
+                <div class="nav-dropdown" data-nav-group="apps">
+                    <a class="nav-tab nav-dropdown-trigger" href="https://hyangdan2.github.io/ApplicationHub/">Apps<span class="nav-caret" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" focusable="false"><path d="M1.8 3.5 5 6.7l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                    <div class="nav-dropdown-panel">
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0002/">Midpoint</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/AGPilot0007/">Film Studio</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0003/">Shutterplate</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0006/">DOS Player</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0018/">Statelia</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0008/">HD2Markdown Viewer</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/EDPilot0001/">Machine Learning Lab</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0011/">CinePlate</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0012/">ObjectLens</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0013/">CodePlayground</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0014/">SlideDeck</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0015/">FrameBuilder</a>
+                    </div>
+                </div>
+                <div class="nav-dropdown" data-nav-group="play">
+                    <a class="nav-tab nav-dropdown-trigger" href="https://hyangdan2.github.io/GameHub/">Play<span class="nav-caret" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" focusable="false"><path d="M1.8 3.5 5 6.7l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                    <div class="nav-dropdown-panel">
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/AGPilot0001/">VALKYRIE EIRA</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/CDXPilot0004/">Particle Beat</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/CDXPilot0005/">VALKYRIE</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/CDXPilot0006/">ChibiLink</a>
+                    </div>
+                </div>
+                <a class="nav-tab" href="https://hyangdan2.github.io/TechnicalHub/">Tech</a>
+                <div class="nav-dropdown" data-nav-group="diary">
+                    <a class="nav-tab nav-dropdown-trigger is-current" href="https://hyangdan2.github.io/diary/" aria-current="page">Diary<span class="nav-caret" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" focusable="false"><path d="M1.8 3.5 5 6.7l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                    <div class="nav-dropdown-panel">
+                        <a class="nav-dropdown-link is-current" href="https://hyangdan2.github.io/diary/categories/devlog/" aria-current="page">Devlog</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/diary/categories/architecture/">Architecture</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/diary/categories/troubleshooting/">Troubleshooting</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/diary/categories/notes/">Notes</a>
+                    </div>
+                </div>
+                <div class="nav-dropdown" data-nav-group="info">
+                    <a class="nav-tab nav-dropdown-trigger" href="https://hyangdan2.github.io/InformationHub/">Info<span class="nav-caret" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" focusable="false"><path d="M1.8 3.5 5 6.7l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                    <div class="nav-dropdown-panel">
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/InformationHub/china-ai/">China AI</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/InformationHub/us-markets/">US Markets</a>
+                    </div>
+                </div>
+                <a class="nav-tab" href="https://hyangdan2.github.io/about/">About</a>
+            </nav>
+            <div class="header-actions">
+                <span class="theme-slot" data-hd2-theme-slot></span>
+                <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="drawer-backdrop" hidden></div>
+    <aside id="mobile-drawer" class="mobile-drawer" aria-label="Hub navigation" aria-hidden="true">
+        <div class="drawer-head">
+            <span class="drawer-title"><span class="mark mark-sm" aria-hidden="true"></span><span>Navigation</span></span>
+            <button class="drawer-close" type="button" aria-label="Close menu">&times;</button>
+        </div>
+        <nav class="drawer-list" aria-label="Hub categories">
+            <a class="drawer-item" href="https://hyangdan2.github.io/">Web-HQ</a>
+            <div class="drawer-group" data-drawer-group="apps">
+                <div class="drawer-row">
+                    <a class="drawer-item" href="https://hyangdan2.github.io/ApplicationHub/">Apps</a>
+                    <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="drawer-apps-sub" aria-label="Apps">
+                        <span class="drawer-caret" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" focusable="false"><path d="M3.5 5.75 8 10.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </button>
+                </div>
+                <div class="drawer-sub" id="drawer-apps-sub">
+                    <div class="drawer-sub-inner">
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0002/">Midpoint</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/AGPilot0007/">Film Studio</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0003/">Shutterplate</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0006/">DOS Player</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0018/">Statelia</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0008/">HD2Markdown Viewer</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/EDPilot0001/">Machine Learning Lab</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0011/">CinePlate</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0012/">ObjectLens</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0013/">CodePlayground</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0014/">SlideDeck</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0015/">FrameBuilder</a>
+                    </div>
+                </div>
+            </div>
+            <div class="drawer-group" data-drawer-group="play">
+                <div class="drawer-row">
+                    <a class="drawer-item" href="https://hyangdan2.github.io/GameHub/">Play</a>
+                    <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="drawer-play-sub" aria-label="Play">
+                        <span class="drawer-caret" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" focusable="false"><path d="M3.5 5.75 8 10.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </button>
+                </div>
+                <div class="drawer-sub" id="drawer-play-sub">
+                    <div class="drawer-sub-inner">
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/AGPilot0001/">VALKYRIE EIRA</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/CDXPilot0004/">Particle Beat</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/CDXPilot0005/">VALKYRIE</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/CDXPilot0006/">ChibiLink</a>
+                    </div>
+                </div>
+            </div>
+            <a class="drawer-item" href="https://hyangdan2.github.io/TechnicalHub/">Tech</a>
+            
+            <div class="drawer-group is-open" data-drawer-group="diary">
+                <div class="drawer-row">
+                    <a class="drawer-item is-current" href="https://hyangdan2.github.io/diary/" aria-current="page">Diary</a>
+                    <button class="drawer-toggle" type="button" aria-expanded="true" aria-controls="drawer-diary-sub" aria-label="Diary sections">
+                        <span class="drawer-caret" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" focusable="false"><path d="M3.5 5.75 8 10.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </button>
+                </div>
+                <div class="drawer-sub" id="drawer-diary-sub">
+                    <div class="drawer-sub-inner">
+                        <a class="drawer-subitem is-current" href="https://hyangdan2.github.io/diary/categories/devlog/" aria-current="page">Devlog</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/diary/categories/architecture/">Architecture</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/diary/categories/troubleshooting/">Troubleshooting</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/diary/categories/notes/">Notes</a>
+                    </div>
+                </div>
+            </div>
+            <div class="drawer-group" data-drawer-group="info">
+                <div class="drawer-row">
+                    <a class="drawer-item" href="https://hyangdan2.github.io/InformationHub/">Info</a>
+                    <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="drawer-info-sub" aria-label="Info sections">
+                        <span class="drawer-caret" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" focusable="false"><path d="M3.5 5.75 8 10.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </button>
+                </div>
+                <div class="drawer-sub" id="drawer-info-sub">
+                    <div class="drawer-sub-inner">
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/InformationHub/china-ai/">China AI</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/InformationHub/us-markets/">US Markets</a>
+                    </div>
+                </div>
+            </div>
+            <a class="drawer-item" href="https://hyangdan2.github.io/about/">About</a>
+        </nav>
+    </aside>
+
+    <main id="main">
+        
+
+<article class="post shell">
+    <div class="page-top">
+        <nav class="crumbs" aria-label="Breadcrumb">
+            <a href="/diary/">Diary</a>
+            <span aria-hidden="true">/</span>
+            <a href="/diary/categories/devlog/">Devlog</a>
+        </nav>
+        
+    </div>
+
+    <header class="post-header">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Devlog · 2026.12.05</p>
+        <h1>Who Owns the Route: The HD2AI Stack, R3.1–R3.2</h1>
+        <p class="post-summary">The first of December was spent teaching a four-service assistant stack to run somewhere other than the machine it grew up on. A retired admin route had to leave three sets of defaults at once, a hard-coded LAN address became deployment configuration, scanned pages got OCR, Office previews learned to say what they are and are not, and a qualification gate started running on three operating systems before anyone called the branch portable. Eleven pull requests, roughly 21,100 added lines, and one defect that turned out to be entirely the client&#39;s fault.</p>
+        <div class="post-meta">
+            <span class="badge">Devlog</span>
+            
+            <time datetime="2026-12-05">2026.12.05</time>
+            <span>8 min read</span>
+            
+            
+            
+            <span class="post-tags">
+                <span class="tag">#hd2ai</span><span class="tag">#devlog</span><span class="tag">#architecture</span><span class="tag">#gateway</span><span class="tag">#documents</span><span class="tag">#ocr</span><span class="tag">#portability</span>
+            </span>
+            
+        </div>
+    </header>
+
+    <div class="md-body post-content">
+        <p>This is the first of three notes on the HD2AI stack's R3 line. The stack is four services and one record: an orchestrator that runs conversations and tool calls (<code>AGCore</code>), a document service that owns the file endpoints (<code>AGTools</code>), a gateway that routes models and declares what each of them can do (<code>AI Gateway</code>), a client that people actually look at (<code>HD2AI</code>), and an ops repository that keeps the operating record. The previous note in this diary, <a href="/posts/2026-11-28-r21-document-knowledge-engine/">R2.1</a>, was about giving those services one shared idea of what a document is. R3 is about everything that breaks once the same answer has to be true on a different computer.</p>
+<p>This stretch produced eleven pull requests across the four services and about 21,100 added lines, in three waves: R3.1 hardening, R3.2 as a common upstream baseline, and a prerelease wave that put a product shell on top. Every branch is stacked on the one before it and <strong>none of them is merged or deployed</strong>; merging is a separate decision with its own gate. What follows is the engineering, not the release.</p>
+<h2>Retirement is a three-place operation</h2>
+<p>The admin channel had already been folded into the beta client during integration, which left retired routes sitting in default configuration in three different services.</p>
+<p>The gateway held one in its default policy file. The orchestrator held a built-in binding for it. The document service held a default for a vision route that no longer existed. Each default was harmless in the environment where it was written and wrong for every new installation, which is the definition of a default that has become a bug.</p>
+<p>The fixes were deliberately uneven, because the installations are not in the same state:</p>
+<ul>
+<li><strong>New installs</strong> no longer contain the retired route at all.</li>
+<li><strong>Existing installs</strong> keep working: the migration leaves the route in place for anyone still configured against it.</li>
+<li><strong>Removing it from an existing install</strong> is an explicit tool, not a side effect of upgrading.</li>
+</ul>
+<p>The gateway change also had to fix something subtler. Saving a policy file rewrote its ownership, because an operations cleanup had run as root. The next save then failed for the caller who actually owned the service. A configuration file's permissions are part of its contract, so the save now preserves owner and permissions explicitly and keeps the previous version beside the new one. A policy history is worth one file.</p>
+<h2>The address that was not configuration</h2>
+<p>Two defaults had to go for a plainer reason: they were somebody's network.</p>
+<p>The gateway shipped with a built-in address for the local model server, which was one HD2Lab LAN host's address. That is fine on the machine it was written on and wrong everywhere else — in a container, on a laptop, on a customer's network. It is now deployment configuration with no fallback: if production does not set it, the embedding path does not pretend to work.</p>
+<p>The document service shipped with a hard-coded service token default. That is worse than an address, because a token that exists in source is a token that exists in every fork and every archive. The default is gone, and the service now fails closed when the token is unset or has been revoked: the request is refused with a stated reason instead of being served by a service that cannot prove who called it. The same rule retired a default vision route.</p>
+<p>The pattern in all three cases is the same. A default is not a convenience; it is the policy for the next machine, and the next machine belongs to someone who did not read the source.</p>
+<h2>Portability is a test, not an intention</h2>
+<p>&quot;We support Linux, macOS and Windows&quot; is a sentence. A qualification matrix is a claim that can fail.</p>
+<p>R3.2 established one across four targets — Linux x86_64, Windows, macOS ARM64 and an ARM64 Raspberry Pi — and the failures it found were exactly the kind a single-developer setup never sees:</p>
+<div class="table-wrap" role="region" tabindex="0"><table><thead>
+<tr>
+<th>Area</th>
+<th>What was actually broken</th>
+<th>What changed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows file locking</td>
+<td>POSIX locking assumptions in the workspace layer</td>
+<td>An <code>msvcrt</code> path beside the POSIX one; POSIX-only tests marked as such instead of failing the matrix</td>
+</tr>
+<tr>
+<td>macOS Python children</td>
+<td>A <code>sandbox-exec</code> profile killed every Python child process, which made confinement look like a crash</td>
+<td>The profile fixed and confinement re-verified, not disabled</td>
+</tr>
+<tr>
+<td>macOS interpreters</td>
+<td>Version-pinned launchers rejected 3.13</td>
+<td>Launchers accept both versions</td>
+</tr>
+<tr>
+<td>Windows MCP</td>
+<td>Command strings were split with POSIX rules; rule paths were POSIX</td>
+<td>OS-aware parsing and path handling</td>
+</tr>
+<tr>
+<td>Stdio MCP</td>
+<td>A development opt-in could start a stdio server on Windows</td>
+<td>Fails closed even with the opt-in</td>
+</tr>
+<tr>
+<td>Non-ASCII downloads</td>
+<td>Filenames with Korean characters arrived mangled</td>
+<td>RFC 5987 encoding</td>
+</tr>
+<tr>
+<td>Time zones</td>
+<td>No <code>tzdata</code> on Windows</td>
+<td>Declared as a dependency</td>
+</tr>
+</tbody>
+</table></div><p>The CI side is where this becomes a gate rather than a badge. The portability workflow runs the same suites on Linux x86_64 and Windows plus a Korean OCR pass, and ends in a <strong>JUnit gate that fails on any engine failure</strong> — not on a summary line, not on &quot;tests completed&quot;, on any failure at all. It runs on the working branches with the matching refs of the other services, because a gate that builds a different revision than the one under review qualifies nothing. One concession is recorded explicitly: Chromium's sandbox is opted out <strong>only on hosted Ubuntu runners</strong>, because the hosted kernel cannot run it; the production configuration keeps it.</p>
+<p>That is the shape a portability claim should have: a list of platforms, a list of things that broke on each, and a job that goes red when one of them breaks again.</p>
+<h2>Each format in its own units, still</h2>
+<p>The document layer's first rule from R2.1 held: don't flatten four formats into one text shape. R3 filled in the places where the units were thinner than the citations promised.</p>
+<ul>
+<li><strong>Spreadsheets</strong> now carry a sheet-and-row locator per chunk, so a citation can land on a row rather than &quot;somewhere in a workbook&quot;. A formula with no cached value is indexed as its text, not as nothing: <code>=SUM(B2:B40)</code> is the content a reader is looking for, and a cached <code>42</code> alone cannot answer &quot;which cells does this depend on&quot;.</li>
+<li><strong>Presentations</strong> had a defect worth naming. When generating slides, every first-level heading overwrote the previous slide's title, so a five-section document produced one titled slide and four untitled ones. Each level-one heading now starts a new slide.</li>
+<li><strong>Preservation tests</strong> for DOCX, XLSX and PPTX generation were added, because &quot;the file opens&quot; and &quot;the file kept its formatting&quot; are different claims.</li>
+</ul>
+<p>The locator work is the unglamorous half of the knowledge engine. An answer that says &quot;page 4&quot; is useful; an answer that says &quot;row 118 of the June sheet&quot; can be checked.</p>
+<h2>A page with no text layer</h2>
+<p>Scanned documents were the honest gap: the reader returned zero characters and the pipeline treated that as a thin document rather than a different kind of document.</p>
+<p>Tesseract now runs in both the upload/indexing pipeline and the reader, and every OCR page carries a page locator like any other page. Three details mattered more than the engine choice:</p>
+<ul>
+<li><strong>OCR is no longer gated on vision.</strong> They were being treated as one capability. They are not: OCR needs a local binary and no model, while vision needs a model that accepts images. Coupling them meant a deployment without vision could not read a scanned page it could have read.</li>
+<li><strong>Korean needs page segmentation, not just a language pack.</strong> With the default full-page segmentation, mixed Korean layouts merged columns and dropped spaces between words. Page segmentation mode 4 with preserved word spacing fixed the readable output, and languages are configurable rather than compiled in.</li>
+<li><strong>Windows needed a temp file</strong> for DOCX-to-Markdown upload, because the streaming path held a handle the converter wanted to reopen.</li>
+</ul>
+<h2>Render, and say what kind of render it is</h2>
+<p>The client needed to show an Office file and hand back a PDF, and both requests can be answered dishonestly if nobody is careful.</p>
+<p>The preview endpoint returns <code>fidelity: structured</code> — headings, paragraphs, tables, header and footer for DOCX; cells with formulas and chart/rule counts for XLSX; titles, text, tables and notes for PPTX. That is not a page image, and the label says so. The PDF endpoint takes Markdown, HTML, text, code or JSON and returns a real PDF through PyMuPDF's Story renderer with a Korean-capable font. Apples-to-apples: a one-page Korean Markdown document exports at <strong>62 KB</strong> with the font subset, against <strong>15.4 MB</strong> when the whole font is embedded. If no font is present the endpoint answers <code>503 pdf_unavailable</code> rather than emitting a PDF full of empty boxes.</p>
+<p>Office files use the same path through their structured content, which keeps one export path rather than two half-paths.</p>
+<p>Templates got one flag that decides a whole class of complaints: <code>template_mode</code>. <code>whole</code> keeps the template's slides and is the old behaviour; <code>styles</code> takes the template's styles, theme, masters, layouts and header/footer <strong>without its text</strong>. A user who uploads a company deck wants the second one; a user who uploads a form wants the first.</p>
+<h2>Two hundred files that were the client's fault</h2>
+<p>The most useful bug of the day arrived as a report: about two hundred files failed to index from a browser-selected folder.</p>
+<p>The server was innocent. The client's folder walk read every file with <code>text()</code>, which fails for every file that is not a text blob — which, for a browser folder picker, is most of them. The fix reads through <code>getFile()</code>. The same walk now applies the server's exclusion policy: version-control directories, dependency and cache folders, OS clutter such as <code>.DS_Store</code> and <code>Thumbs.db</code>, and the repository's own <code>.gitignore</code>.</p>
+<p>The server side got the matching half of that idea. A file that arrives without content is recorded as <code>SKIPPED/content_not_captured</code> with a reason, instead of being queued for an index job that cannot succeed. Rows left in <code>FAILED/storage_unavailable</code> by earlier attempts are repaired when the indexer starts, so a transient storage problem does not become a permanent red mark.</p>
+<p>Source-code workspaces were the new capability on top: shared scan policy, source files read as text by extension plus the files that have no extension and matter anyway (<code>Dockerfile</code>, <code>Makefile</code>, <code>LICENSE</code>, <code>*.example</code>). And a small correctness fix — a run event for a file now fires only when a workspace write <strong>really produced</strong> that file, looked up in the caller's scope, rather than when the model mentioned a filename.</p>
+<h2>One door for the browser</h2>
+<p>The client never speaks to the document service directly. Preview, PDF, capture and upload all go through the orchestrator, which is the only process that holds both the caller's identity and the service credentials. It costs a hop and buys one place where authorization is decided.</p>
+<p>The same rule produced the design-request path: a request may carry document examples — one per format, either a style reference or a template — and the outline of an example rides into the user turn <strong>as untrusted reference data</strong>. On routes that compose the system prompt themselves, the system message is dropped rather than smuggled through. It is a small distinction that decides whether a document example can rewrite the assistant's instructions.</p>
+<h2>A monochrome edition, counted</h2>
+<p>The client's visual work that day was a design-system change, not a repaint. The same interface had accumulated three ways to express the same colour and a set of glows that only looked consistent on the machine where they were tuned.</p>
+<ul>
+<li>About <strong>1,030 colours</strong> were moved into one token file.</li>
+<li>Dark-mode overrides went from <strong>202 to 12</strong>, because most of them were restating what the token already said.</li>
+<li>A duplicated <code>!important</code> block was removed; glows and gradients went; status colours stayed, because a warning that is not yellow is a design decision nobody asked for.</li>
+<li><strong>123</strong> emoji and character &quot;icons&quot; were replaced with a real icon set, and every icon-only button got a label.</li>
+</ul>
+<p>The verification was geometric rather than aesthetic: five widths (320, 390, 430, 768, 1440) in both themes, with no horizontal overflow anywhere, plus 11 browser E2E checks. Brand assets — mark, light and dark icons, favicon, PWA icon, OG card — are generated from the same Dual Skew geometry the rest of the lab uses, emitted under the app's own base path so the root brand assets stay untouched. One deployment guard elsewhere still pins the app's icons to the old root assets; that rule has to move before this can ship, and it is written down rather than discovered in production.</p>
+<h2>The workbench, and a conversation with 500 turns</h2>
+<p>The prerelease wave turned the client into something closer to a workbench:</p>
+<ul>
+<li><strong>One right-hand panel</strong> holds the artifact viewer, the explorer and the canvas, resizable, maximisable, full-screen on a narrow viewport. A second panel that covers the chat is not a panel, it is an interruption.</li>
+<li><strong>Structured preview</strong> for DOCX, XLSX and PPTX in the viewer, labelled as structured; a <strong>layout preview</strong> when the renderer can produce one; <strong>real PDF export</strong> with an explicit page range.</li>
+<li><strong>Nine built-in Office examples</strong>, stored local-first per user, attached only to requests that actually generate a document — one per request, changeable, or none.</li>
+<li><strong>A virtualised conversation.</strong> At 500 turns the DOM stays at roughly 600 nodes, and no long task interrupts streaming. The previous canvas preview re-rendered on every keystroke; deferring it to a pause after typing moved the split-typing p95 from <strong>622 ms to 32 ms</strong>.</li>
+</ul>
+<p>Verification for that wave: 196 unit tests, 11 browser E2E checks, 9/9 new UAT scenarios, 14/14 responsive checks (seven viewports × two themes), and a live pass on a QA-isolated beta route for five workflows, one end-to-end scenario and document-example generation.</p>
+<h2>The first stretch's ledger</h2>
+<div class="table-wrap" role="region" tabindex="0"><table><thead>
+<tr>
+<th>Wave</th>
+<th>Services touched</th>
+<th style="text-align:right">Size</th>
+<th>Verification recorded</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R3.1 hardening</td>
+<td>all four</td>
+<td style="text-align:right">+4,375 / −42, 74 files</td>
+<td>Gateway 95 (Pi) / 91 (macOS); document service 168/168 both; lifecycle and live model scenarios pass</td>
+</tr>
+<tr>
+<td>R3.2 baseline</td>
+<td>orchestrator, document service, gateway</td>
+<td style="text-align:right">+5,339 / −355, 117 files</td>
+<td>Pi, x86_64, Windows, macOS; JUnit gate on any engine failure</td>
+</tr>
+<tr>
+<td>Prerelease</td>
+<td>orchestrator, document service, client</td>
+<td style="text-align:right">+9,687 / −1,025, 227 files</td>
+<td>Orchestrator 1,075 passed / 169 skipped / 0 failed; document service 181 passed; client 196 unit + 11 E2E + 9/9 UAT</td>
+</tr>
+<tr>
+<td>Monochrome</td>
+<td>client</td>
+<td style="text-align:right">+1,717 / −1,411, 68 files</td>
+<td>Five widths × two themes, no overflow; 11 E2E</td>
+</tr>
+</tbody>
+</table></div><p>Those tests are not a green wall in the sense that nothing failed anywhere. The macOS gateway count is two tests lighter than Linux because two Unix-domain-socket tests do not exist there, and that is recorded as a skip rather than counted as a pass.</p>
+<h2>What is not done</h2>
+<p>Nothing from this day is merged, deployed or handed to a public channel. Three things are explicitly open:</p>
+<ul>
+<li>The branding guard that pins the client's icons to the old root assets has to move before the monochrome edition can deploy.</li>
+<li>Real-model checks through the new render and preview paths ran on a QA-isolated stack, not on production routes.</li>
+<li>The branch stack itself is the deliverable. Merging R3.1 through R3.2 in order is a decision someone has to make on purpose.</li>
+</ul>
+<h2>What I learned</h2>
+<ul>
+<li><strong>A default is a policy aimed at a stranger's computer.</strong> Every hard-coded address and token I removed had been reasonable on the day it was written. What made it wrong was that it outlived the reason.</li>
+<li><strong>Retirement has to be uneven on purpose.</strong> New installs should be clean, existing installs should keep working, and removal should be a tool somebody runs. Doing all three with one change breaks the installs that have been up longest.</li>
+<li><strong>A portability matrix is a bug list with a schedule.</strong> The gate did not say &quot;we support Windows&quot;; it said which five things were broken on Windows and which job now fails when they break again.</li>
+<li><strong>A renderer has to name itself.</strong> <code>structured</code> and <code>layout</code> are different promises, and the cheapest way to make previews trustworthy is to print which one the reader is looking at.</li>
+<li><strong>When two hundred files fail, check the caller first.</strong> The server had been blamed before the client was read.</li>
+</ul>
+<p>The branches, the qualification runs and the reports stay with the repositories. <a href="/posts/2026-12-05-hd2ai-r3-2-a-check-that-can-say-no/">Part two</a> covers the qualification phase that followed the next day: a library that lives in git, memory that knows its scope, and a verification that is allowed to answer <code>UNVERIFIED</code>.</p>
+
+    </div>
+
+    <nav class="post-nav" aria-label="Post navigation">
+        <a class="post-nav-item" href="/diary/">
+            <span class="post-nav-label">Diary</span>
+            <strong>All posts</strong>
+        </a>
+        <a class="post-nav-item" href="/diary/categories/devlog/">
+            <span class="post-nav-label">Category</span>
+            <strong>Devlog</strong>
+        </a>
+    </nav>
+
+    
+    <nav class="post-pager" aria-label="Previous and next posts">
+        <span class="pager-item pager-empty" aria-hidden="true"></span>
+        
+        <a class="pager-item pager-older" href="/diary/posts/2026-12-05-hd2ai-r3-2-a-check-that-can-say-no/">
+            <span>Older →</span>
+            <strong>A Check That Is Allowed to Say No: The HD2AI Stack, R3.3</strong>
+        </a>
+        
+    </nav>
+    
+</article>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>© 2026 HD2Lab</span>
+            <span class="footer-note">++ BUILD NOTES ++ KEEP SHIPPING ++</span>
+            <span class="visit-badge" data-visit-badge hidden>
+                <svg class="visit-eye" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.7 8S3.9 4.1 8 4.1 14.3 8 14.3 8 12.1 11.9 8 11.9 1.7 8 1.7 8Z"/><circle cx="8" cy="8" r="1.9"/></svg>
+                <span>Today <b class="visit-num" data-visit-today>—</b></span>
+                <span class="visit-sep" aria-hidden="true">·</span>
+                <span>Total <b class="visit-num" data-visit-total>—</b></span>
+            </span>
+            <a href="/">Web-HQ <span aria-hidden="true">↗</span></a>
+        </div>
+    </footer>
+    
+    <button class="hd2-share-fab" type="button" data-hd2-share
+            aria-label="Share this page"
+            title="Share this page"
+            data-copied-ko="링크가 복사되었어요" data-copied-en="Link copied"
+            data-failed-ko="링크를 복사하지 못했어요" data-failed-en="Could not copy the link">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+            <path d="M15.3 6.35 8.7 10.05M8.7 13.95l6.6 3.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            <circle cx="18" cy="5.2" r="2.7" fill="currentColor"/>
+            <circle cx="6" cy="12" r="2.7" fill="currentColor"/>
+            <circle cx="18" cy="18.8" r="2.7" fill="currentColor"/>
+        </svg>
+    </button>
+    <div class="hd2-share-toast" data-hd2-share-toast role="status" aria-live="polite"></div>
+    <script src="/diary/assets/hd2-share.js?v=20261124-slide" defer></script>
+    <script src="/diary/assets/visit-badge.js?v=20261120-visits" defer></script>
+    
+    <script src="/diary/assets/diary-nav.js?v=20261121-nav15" defer></script>
+    <script src="https://hyangdan2.github.io/nav-catalog.js?v=20261128" defer></script>
+</body>
+</html>
