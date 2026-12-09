@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#FAFAFD">
     <title>An LLM App in Five Pictures: Chat, Photo, Tools, Loop · HD2&#39;s Diary</title>
-    <meta name="description" content="Five pictures instead of lecture notes. The model gets the whole chat again each time, a photo rides along as an image_url, the app runs the tools, and a loop keeps going until the answer is ready. One receipt photo carries the whole thing.">
+    <meta name="description" content="Five pictures instead of lecture notes. The model gets the previous conversation again every time, a photo rides along as an image_url, the app runs the tools, and the same steps repeat until the answer is ready. One receipt photo carries the whole thing.">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="HD2Lab · HD2&#39;s Diary">
     <meta property="og:title" content="An LLM App in Five Pictures: Chat, Photo, Tools, Loop · HD2&#39;s Diary">
-    <meta property="og:description" content="Five pictures instead of lecture notes. The model gets the whole chat again each time, a photo rides along as an image_url, the app runs the tools, and a loop keeps going until the answer is ready. One receipt photo carries the whole thing.">
+    <meta property="og:description" content="Five pictures instead of lecture notes. The model gets the previous conversation again every time, a photo rides along as an image_url, the app runs the tools, and the same steps repeat until the answer is ready. One receipt photo carries the whole thing.">
     <meta property="og:image" content="https://hyangdan2.github.io/diary/assets/og-image.png?v=20261121-diary">
     <meta property="og:image:secure_url" content="https://hyangdan2.github.io/diary/assets/og-image.png?v=20261121-diary">
     <meta property="og:image:type" content="image/png">
@@ -18,7 +18,7 @@
     <meta property="og:image:alt" content="HD2Lab · HD2&#39;s Diary — build log: what I made, and what broke.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="An LLM App in Five Pictures: Chat, Photo, Tools, Loop · HD2&#39;s Diary">
-    <meta name="twitter:description" content="Five pictures instead of lecture notes. The model gets the whole chat again each time, a photo rides along as an image_url, the app runs the tools, and a loop keeps going until the answer is ready. One receipt photo carries the whole thing.">
+    <meta name="twitter:description" content="Five pictures instead of lecture notes. The model gets the previous conversation again every time, a photo rides along as an image_url, the app runs the tools, and the same steps repeat until the answer is ready. One receipt photo carries the whole thing.">
     <meta name="twitter:image" content="https://hyangdan2.github.io/diary/assets/og-image.png?v=20261121-diary">
     <meta name="twitter:image:alt" content="HD2Lab · HD2&#39;s Diary — build log: what I made, and what broke.">
     <link rel="icon" type="image/svg+xml" href="/diary/assets/favicon.svg?v=20261116-softiris">
@@ -210,7 +210,7 @@
     <header class="post-header">
         <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Notes · 2026.12.09</p>
         <h1>An LLM App in Five Pictures: Chat, Photo, Tools, Loop</h1>
-        <p class="post-summary">Five pictures instead of lecture notes. The model gets the whole chat again each time, a photo rides along as an image_url, the app runs the tools, and a loop keeps going until the answer is ready. One receipt photo carries the whole thing.</p>
+        <p class="post-summary">Five pictures instead of lecture notes. The model gets the previous conversation again every time, a photo rides along as an image_url, the app runs the tools, and the same steps repeat until the answer is ready. One receipt photo carries the whole thing.</p>
         <div class="post-meta">
             <span class="badge">Notes</span>
             
@@ -227,24 +227,24 @@
     </header>
 
     <div class="md-body post-content">
-        <p>The material is hard not because the idea is hard, but because hardly anyone writes it plainly. Here it is in five pictures.</p>
+        <p>The material is hard not because the idea is hard, but because few people write it plainly. Here it is in five pictures.</p>
 <p>Two examples: &quot;What's today's date, and what's 128 × 47?&quot; and one photo of a receipt.</p>
-<h2>Chapter 1. Chat Completion — a brain that only talks</h2>
-<p><img src="/diary/assets/images/en/2026-12-09-llm-app-01-chat-completion.png" alt="The app sends the whole conversation every time; the model writes one next line"></p>
-<p>The model remembers nothing. The app re-sends the whole conversation every time. On its own it doesn't know today's date, and it can get 128 × 47 wrong.</p>
-<h2>Chapter 2. VLM <code>image_url</code> — sending a photo along</h2>
-<p><img src="/diary/assets/images/en/2026-12-09-llm-app-02-vlm-image-url.png" alt="content holds the words and the image_url side by side"></p>
-<p><code>content</code> carries the words and the photo side by side. The photo travels as a web address (<code>https://…</code>), or as text-packed data (<code>data:image/jpeg;base64,…</code>) when there is no public link. A model that reads both is a VL model.</p>
-<h2>Chapter 3. Tool Calling — asking with a note</h2>
-<p><img src="/diary/assets/images/en/2026-12-09-llm-app-03-tool-calling.png" alt="The model writes a tool_calls note; the app is what actually runs it"></p>
-<p>The model has no clock and no calculator. It only writes a note asking for the date and the calculator (<code>tool_calls</code>). The app does the running.</p>
-<h2>Chapter 4. Orchestration — the loop</h2>
-<p><img src="/diary/assets/images/en/2026-12-09-llm-app-04-orchestration.png" alt="The app feeds the result back and repeats until no tool is left to call"></p>
-<p>The app puts the result back into the model and repeats until there is no more tool to call. The app decides when to stop.</p>
-<h2>Chapter 5. One loop, and that is an Agent app</h2>
-<p><img src="/diary/assets/images/en/2026-12-09-llm-app-05-agent-app.png" alt="It reads the photo, checks the date, does the maths, then answers"></p>
-<p>Five steps going around once make an app that reads a photo, checks the date and does the maths. The model is the head; the app is the hands.</p>
-<p>That is all five pictures. Nothing harder than that. The engine itself is in <a href="/diary/en/posts/2026-11-18-llm-and-qwen-models/">Under the Hood</a>.</p>
+<h2>Chapter 1. Chat Completion — the previous conversation, sent again</h2>
+<p><img src="/diary/assets/images/en/2026-12-09-llm-app-01-chat-completion.png" alt="The app sends the whole previous conversation every time; the model writes the next reply"></p>
+<p>The model doesn't remember the conversation; the app sends the whole previous conversation along every time. The model only sees what it was sent and writes the next reply. On its own it doesn't know today's date, and it can get a large multiplication (128 × 47) wrong.</p>
+<h2>Chapter 2. VLM <code>image_url</code> — text and image together</h2>
+<p><img src="/diary/assets/images/en/2026-12-09-llm-app-02-vlm-image-url.png" alt="content holds the text and the image_url side by side"></p>
+<p><code>content</code> holds the text (<code>text</code>) and the image (<code>image_url</code>) side by side. The image goes in as a web address (<code>https://…</code>) or as Base64 data (<code>data:image/jpeg;base64,…</code>), unchanged. A model that reads the image too is a VL model.</p>
+<h2>Chapter 3. Tool Calling — the app runs it, not the model</h2>
+<p><img src="/diary/assets/images/en/2026-12-09-llm-app-03-tool-calling.png" alt="The model picks the tool name and values; the app is what actually runs it"></p>
+<p>The model executes nothing. It picks the tool name and values it needs and asks the app (<code>tool_calls</code>). The actual running — checking today's date, hitting the calculator — is the app's job.</p>
+<h2>Chapter 4. Orchestration — a loop that passes results back</h2>
+<p><img src="/diary/assets/images/en/2026-12-09-llm-app-04-orchestration.png" alt="The app passes the result back and repeats until no tool call is left"></p>
+<p>The app passes the tool result back to the model and repeats until there are no more tool calls. The order is request → app run → result → final answer. Guards like a maximum number of rounds or a time limit are the app's to set.</p>
+<h2>Chapter 5. Five steps, one Agent app</h2>
+<p><img src="/diary/assets/images/en/2026-12-09-llm-app-05-agent-app.png" alt="Read the receipt, look up the date, run the calculator, answer"></p>
+<p>Read the receipt → look up the date → run the calculator → answer. One question in, and those four steps run as one flow. Running tools and repeating is all the app; the model reads the conversation and decides the next step.</p>
+<p>That is all five pictures. The engine itself is in <a href="/diary/en/posts/2026-11-18-llm-and-qwen-models/">Under the Hood</a>.</p>
 
     </div>
 
