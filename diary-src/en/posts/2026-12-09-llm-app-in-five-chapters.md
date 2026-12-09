@@ -1,46 +1,45 @@
 ---
-title: "An LLM App in Five Pictures: Chat, Photo, Tools, Loop"
+title: "From a receipt photo to an LLM tool call"
 date: 2026-12-09T09:00:00+09:00
 category: Notes
-summary: "Five pictures instead of lecture notes. The model gets the previous conversation again every time, a photo rides along as an image_url, the app runs the tools, and the same steps repeat until the answer is ready. One receipt photo carries the whole thing."
+summary: "A receipt photo and two questions: “Did I buy this today, and does the total add up?” Follow what the model sees, what the app runs, and what the answer can verify."
 tags: [llm, chat-completion, vlm, image-url, tool-calling, orchestration, agent, notes]
 lang: en
 translationKey: notes-llm-app-in-five-chapters
 layout: post
 ---
 
-The material is hard not because the idea is hard, but because few people write it plainly. Here it is in five pictures.
+Imagine uploading a receipt and asking: **“Did I buy this today, and does the total add up?”** The sample receipt says December 9, three cartons of milk at ₩2,400 each, fruit at ₩4,800, and a total of ₩12,000. The app needs to read the image, check the date in Korea, and add the line items again. Follow those three jobs to see how the pieces fit.
 
-Two examples: "What's today's date, and what's 128 × 47?" and one photo of a receipt.
+## 1. The app supplies the relevant context
 
-## Chapter 1. Chat Completion — the previous conversation, sent again
+Suppose the previous message established “use Korea time.” In a basic chat API call, the model does not go looking through the app's conversation history. The app supplies the relevant earlier messages or a summary with the new question. It need not resend everything: this request needs the timezone and the receipt being checked.
 
-![The app sends the whole previous conversation every time; the model writes the next reply](/diary/assets/images/en/2026-12-09-llm-app-01-chat-completion.png)
+**Keep in this request:** Korea time · the uploaded photo · check the date and total.
 
-The model doesn't remember the conversation; the app sends the whole previous conversation along every time. The model only sees what it was sent and writes the next reply. On its own it doesn't know today's date, and it can get a large multiplication (128 × 47) wrong.
+## 2. The model reads the photo; unclear values stay unclear
 
-## Chapter 2. VLM `image_url` — text and image together
+The app sends the question and image together. One Chat Completions format represents them as text and `image_url` items in `content`. The useful values here are the receipt date, unit prices, quantities, and printed total. If a quantity might be 3 or 8, ask for a clearer picture of that line rather than working backwards from the total and calling it certain.
 
-![content holds the text and the image_url side by side](/diary/assets/images/en/2026-12-09-llm-app-02-vlm-image-url.png)
+**Read from the image:** December 9 · ₩2,400 × 3 · ₩4,800 · printed total ₩12,000.
 
-`content` holds the text (`text`) and the image (`image_url`) side by side. The image goes in as a web address (`https://…`) or as Base64 data (`data:image/jpeg;base64,…`), unchanged. A model that reads the image too is a VL model.
+## 3. The model requests a tool; the app runs it
 
-## Chapter 3. Tool Calling — the app runs it, not the model
+The model can request today's date in Seoul. The app checks that the tool is allowed and that the timezone argument is valid before running it. Calculation works the same way. Here is the abbreviated trace for the example, not an API payload:
 
-![The model picks the tool name and values; the app is what actually runs it](/diary/assets/images/en/2026-12-09-llm-app-03-tool-calling.png)
+```text
+date lookup(Asia/Seoul)       → December 9  [example run date]
+calculate(2400 × 3 + 4800)   → KRW 12000
+```
 
-The model executes nothing. It picks the tool name and values it needs and asks the app (`tool_calls`). The actual running — checking today's date, hitting the calculator — is the app's job.
+A real receipt may also show discounts, tax, or delivery fees. Include those when comparing totals. This example assumes that there are no additional adjustments.
 
-## Chapter 4. Orchestration — a loop that passes results back
+## 4. Return each result with its call ID
 
-![The app passes the result back and repeats until no tool call is left](/diary/assets/images/en/2026-12-09-llm-app-04-orchestration.png)
+The app pairs each result with the tool call that produced it and returns it to the model. The model can then request another tool or write the answer. The app caps the number of rounds and the time spent. If the date lookup fails, still report the arithmetic, but do not claim that the purchase was today.
 
-The app passes the tool result back to the model and repeats until there are no more tool calls. The order is request → app run → result → final answer. Guards like a maximum number of rounds or a time limit are the app's to set.
+## 5. Show enough arithmetic to check the answer
 
-## Chapter 5. Five steps, one Agent app
+> The receipt is dated December 9, which matches today's date in Korea. Three cartons at ₩2,400 plus ₩4,800 for fruit comes to ₩12,000, matching the printed total.
 
-![Read the receipt, look up the date, run the calculator, answer](/diary/assets/images/en/2026-12-09-llm-app-05-agent-app.png)
-
-Read the receipt → look up the date → run the calculator → answer. One question in, and those four steps run as one flow. Running tools and repeating is all the app; the model reads the conversation and decides the next step.
-
-That is all five pictures. The engine itself is in [Under the Hood](/diary/en/posts/2026-11-18-llm-and-qwen-models/).
+For this one fixed task, the app could extract values and then run the date check and calculation in a fixed sequence. Letting the model choose tools and run extra rounds earns its keep when different questions need different checks.

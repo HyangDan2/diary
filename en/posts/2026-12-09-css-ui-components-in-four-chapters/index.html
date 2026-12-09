@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#FAFAFD">
-    <title>CSS, UI, and Components in Four Diagrams · HD2&#39;s Diary</title>
-    <meta name="description" content="Making one screen needs less CSS than it looks. Four diagrams — the skeleton, the box and its tokens, the components, the responsive fold — with two or three lines each.">
+    <title>When a mobile toolbar cuts off its last button · HD2&#39;s Diary</title>
+    <meta name="description" content="At 390px, a long filename pushes Export off screen. Here are four checks for the same editor: layout, spacing, focus, and what to keep visible.">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="HD2Lab · HD2&#39;s Diary">
-    <meta property="og:title" content="CSS, UI, and Components in Four Diagrams · HD2&#39;s Diary">
-    <meta property="og:description" content="Making one screen needs less CSS than it looks. Four diagrams — the skeleton, the box and its tokens, the components, the responsive fold — with two or three lines each.">
+    <meta property="og:title" content="When a mobile toolbar cuts off its last button · HD2&#39;s Diary">
+    <meta property="og:description" content="At 390px, a long filename pushes Export off screen. Here are four checks for the same editor: layout, spacing, focus, and what to keep visible.">
     <meta property="og:image" content="https://hyangdan2.github.io/diary/assets/og-image.png?v=20261121-diary">
     <meta property="og:image:secure_url" content="https://hyangdan2.github.io/diary/assets/og-image.png?v=20261121-diary">
     <meta property="og:image:type" content="image/png">
@@ -17,8 +17,8 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="HD2Lab · HD2&#39;s Diary — build log: what I made, and what broke.">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="CSS, UI, and Components in Four Diagrams · HD2&#39;s Diary">
-    <meta name="twitter:description" content="Making one screen needs less CSS than it looks. Four diagrams — the skeleton, the box and its tokens, the components, the responsive fold — with two or three lines each.">
+    <meta name="twitter:title" content="When a mobile toolbar cuts off its last button · HD2&#39;s Diary">
+    <meta name="twitter:description" content="At 390px, a long filename pushes Export off screen. Here are four checks for the same editor: layout, spacing, focus, and what to keep visible.">
     <meta name="twitter:image" content="https://hyangdan2.github.io/diary/assets/og-image.png?v=20261121-diary">
     <meta name="twitter:image:alt" content="HD2Lab · HD2&#39;s Diary — build log: what I made, and what broke.">
     <link rel="icon" type="image/svg+xml" href="/diary/assets/favicon.svg?v=20261116-softiris">
@@ -209,8 +209,8 @@
 
     <header class="post-header">
         <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Notes · 2026.12.09</p>
-        <h1>CSS, UI, and Components in Four Diagrams</h1>
-        <p class="post-summary">Making one screen needs less CSS than it looks. Four diagrams — the skeleton, the box and its tokens, the components, the responsive fold — with two or three lines each.</p>
+        <h1>When a mobile toolbar cuts off its last button</h1>
+        <p class="post-summary">At 390px, a long filename pushes Export off screen. Here are four checks for the same editor: layout, spacing, focus, and what to keep visible.</p>
         <div class="post-meta">
             <span class="badge">Notes</span>
             
@@ -227,25 +227,33 @@
     </header>
 
     <div class="md-body post-content">
-        <p>Earlier I wrote the <a href="/diary/en/posts/2026-11-20-web-ui-css-layout-glossary/">web UI, CSS and layout glossary</a> in eight groups. It works as a dictionary, but it is long to keep open while drawing a new screen.</p>
-<p>So this is the same material as four diagrams. Two or three lines each.</p>
-<h2>1. The skeleton — Grid · Flex · spacing</h2>
-<p>A topbar, a rail, a main area and a utility bar cover most screens. Inside main, Grid decides the cells; a single row — a toolbar, a line of buttons — is Flex sharing what is left. There are only three kinds of space. Margin outside, Padding inside, Gap between children.</p>
-<p><a href="/diary/assets/images/en/2026-12-09-css-ui-1-layout.png"><img src="/diary/assets/images/en/2026-12-09-css-ui-1-layout.png" alt="Topbar, rail, main and utility bar, with Grid, Flex and the 24, 20 and 16 spaces"></a></p>
-<p><em>Gap only sits between children. Padding 20 inside the card, Gap 16 between cards.</em></p>
-<h2>2. The box and its tokens — Color · Radius · Shadow</h2>
-<p>The width includes the border (<code>box-sizing: border-box</code>). Outside in: space, border, space, content. Colours are not hex in the code — they are <code>--bg</code>, <code>--surface</code>, <code>--text</code>, <code>--accent</code>. Four radii and three shadow steps are enough.</p>
-<p><a href="/diary/assets/images/en/2026-12-09-css-ui-2-box-tokens.png"><img src="/diary/assets/images/en/2026-12-09-css-ui-2-box-tokens.png" alt="The four layers of the box model, colour tokens, radii and elevation steps"></a></p>
-<p><em>Name tokens by role. <code>--accent</code> outlives <code>--purple-500</code>.</em></p>
-<h2>3. Component anatomy — Button · Card · Input · Modal</h2>
-<p>A button is padding and radius; its states change colour and shadow, never size. A card is title, body and action with one padding value. An input is 44px tall with 16px text, and focus is a ring rather than a thicker border. A modal is a scrim, a rounded corner and the highest shadow.</p>
-<p><a href="/diary/assets/images/en/2026-12-09-css-ui-3-components.png"><img src="/diary/assets/images/en/2026-12-09-css-ui-3-components.png" alt="Button, card, input and modal: internal padding and the states inside"></a></p>
-<p><em>States move colour and shadow. The box stays the same size.</em></p>
-<h2>4. Responsive — Mobile ↔ Desktop</h2>
-<p>As the width shrinks, three columns become two, then one. The rail becomes a drawer, and the top navigation moves to a bottom bar. The breakpoint is not a device name — it is the width where the layout breaks. 1024px and 640px cover most of it.</p>
-<p><a href="/diary/assets/images/en/2026-12-09-css-ui-4-responsive.png"><img src="/diary/assets/images/en/2026-12-09-css-ui-4-responsive.png" alt="Desktop, tablet and mobile: how columns and navigation fold"></a></p>
-<p><em>Devices multiply; widths do not. Two breakpoints, two rules.</em></p>
-<p>With names for the parts, the notes get shorter. &quot;Gap 16 between cards, shadow 2&quot; is the whole fix.</p>
+        <p>A toolbar can look fine on a desktop and lose its <strong>Export</strong> button on a phone. Put a long filename in the editor and the button may be pushed off the right edge. Before shrinking the text or hiding horizontal overflow, decide which element is supposed to give up space.</p>
+<p>Here is the order I would check in a sample editor. The numbers in the diagrams are examples, not defaults for every screen.</p>
+<h2>1. Grid for the workspace, Flex for the toolbar</h2>
+<p>Use Grid for the sidebar and workspace. Giving the workspace a <code>minmax(0, 1fr)</code> track lets it shrink even when its contents are wide. Inside the toolbar, let the filename take the remaining space and keep the Export button at its natural width.</p>
+<pre class="code-block" data-lang="css"><code class="hljs language-css"><span class="hljs-selector-class">.toolbar</span> { <span class="hljs-attribute">display</span>: flex; <span class="hljs-attribute">align-items</span>: center; <span class="hljs-attribute">gap</span>: <span class="hljs-number">8px</span>; }
+<span class="hljs-selector-class">.file-name</span> {
+  <span class="hljs-attribute">flex</span>: <span class="hljs-number">1</span>;
+  <span class="hljs-attribute">min-width</span>: <span class="hljs-number">0</span>;
+  <span class="hljs-attribute">overflow</span>: hidden;
+  <span class="hljs-attribute">white-space</span>: nowrap;
+  <span class="hljs-attribute">text-overflow</span>: ellipsis;
+}
+<span class="hljs-selector-class">.export-button</span> { <span class="hljs-attribute">flex</span>: none; }
+</code></pre>
+<p>Truncate the label, not the filename. Keep the full name available in the editor or file details. Only adjust outer spacing once the right element is shrinking.</p>
+<p><a href="/diary/assets/images/en/2026-12-09-css-ui-1-layout.png"><img src="/diary/assets/images/en/2026-12-09-css-ui-1-layout.png" alt="Grid divides the workspace and Flex arranges the controls in one row"></a></p>
+<h2>2. Is the space inside the button or between buttons?</h2>
+<p>Use <code>padding</code> inside a button, <code>gap</code> between buttons, and <code>margin</code> between the toolbar and another block. A 44px border-box button with 10px padding and a 1px border on each side has 22px left for its contents. Check that arithmetic before shrinking an icon.</p>
+<p>For colour, give the workspace and button surfaces different roles such as <code>--bg</code> and <code>--surface</code>. The dark-theme change belongs in the token values, rather than in scattered overrides for individual buttons.</p>
+<p><a href="/diary/assets/images/en/2026-12-09-css-ui-2-box-tokens.png"><img src="/diary/assets/images/en/2026-12-09-css-ui-2-box-tokens.png" alt="The layers of the box model and examples of colour, radius and elevation tokens"></a></p>
+<h2>3. Keep focus visible without moving the row</h2>
+<p>Changing a 1px border to 3px on focus can change the arrangement around a button. Leave its border width alone and give <code>:focus-visible</code> an outline. If Export opens a modal, check that closing it returns keyboard focus to Export. An icon-only button still needs an accessible name.</p>
+<p><a href="/diary/assets/images/en/2026-12-09-css-ui-3-components.png"><img src="/diary/assets/images/en/2026-12-09-css-ui-3-components.png" alt="The parts of a button, card, input and modal"></a></p>
+<h2>4. Find the width where it stops fitting</h2>
+<p>Start at 390px and work down to 320px. Try a long filename, real localised labels, and larger text. When room runs out, move secondary actions into <strong>More</strong> before hiding the control that completes the job. Use the width where that change becomes necessary as the breakpoint.</p>
+<p><a href="/diary/assets/images/en/2026-12-09-css-ui-4-responsive.png"><img src="/diary/assets/images/en/2026-12-09-css-ui-4-responsive.png" alt="An example of how columns and navigation change with width"></a></p>
+<p>That gives a useful acceptance check: <strong>At 390px, only the filename truncates. Export stays visible, and tabbing through the toolbar does not move the buttons.</strong> For viewport height and safe areas, see the <a href="/diary/en/posts/2026-11-20-web-ui-css-layout-glossary/">UI and CSS glossary</a>.</p>
 
     </div>
 
@@ -266,7 +274,7 @@
         
         <a class="pager-item pager-older" href="/diary/en/posts/2026-12-09-llm-app-in-five-chapters/">
             <span>Older →</span>
-            <strong>An LLM App in Five Pictures: Chat, Photo, Tools, Loop</strong>
+            <strong>From a receipt photo to an LLM tool call</strong>
         </a>
         
     </nav>
