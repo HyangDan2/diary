@@ -1,56 +1,120 @@
 ---
-title: "When a mobile toolbar cuts off its last button"
+title: "Frontend basics for vibe coders: four practice slides"
 date: 2026-12-09T10:20:00+09:00
 category: Notes
-summary: "At 390px, a long filename pushes Export off screen. Here are four checks for the same editor: layout, spacing, focus, and what to keep visible."
+summary: "Grid and Flex, badges and dropdowns, modals and scrims, responsive layouts. Learn to name the changes you want in one small photo editor."
 tags: [css, ui, components, layout, responsive, design-tokens, notes]
 lang: en
 translationKey: notes-css-ui-components-four-chapters
 layout: post
+labSlides: true
+uiLab: true
 ---
 
-A toolbar can look fine on a desktop and lose its **Export** button on a phone. Put a long filename in the editor and the button may be pushed off the right edge. Before shrinking the text or hiding horizontal overflow, decide which element is supposed to give up space.
+“You know the window that dims everything behind it?” That is close enough for a conversation, but dimming the background and blocking interaction are two different jobs. For vibe coding, you only need enough shared vocabulary to say **what to change and what should stay the same**.
 
-Here is the order I would check in a sample editor. The numbers in the diagrams are examples, not defaults for every screen.
+Here are four pieces of a photo editor. You can try the format dropdown and the modal right on this page.
 
-## 1. Grid for the workspace, Flex for the toolbar
+## 1. Lay out a screen with Grid and Flex
 
-Use Grid for the sidebar and workspace. Giving the workspace a `minmax(0, 1fr)` track lets it shrink even when its contents are wide. Inside the toolbar, let the filename take the remaining space and keep the Export button at its natural width.
+**See it in an example**: Split a photo editor into a tools area and a workspace, and place the Crop and Rotate buttons in one row.
 
-```css
-.toolbar { display: flex; align-items: center; gap: 8px; }
-.file-name {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+Grid helps when the tool area and workspace belong in separate columns. Flex is a good starting point for a row of buttons. **Padding** is inside a box, **gap** separates its children, and **margin** is outside the element. Those names make “reduce the spacing” a precise request.
+
+<figure class="lab-slide" id="lab-01">
+<figcaption><span class="lab-slide__id">Practice slide 01</span><h3 class="lab-slide__title">Two columns and one row of buttons</h3></figcaption>
+<div class="lab-slide__grid">
+<section class="lab-slide__box"><strong class="lab-slide__label">Code</strong><pre><code>.demo-layout {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 8px;
+  padding: 8px;
 }
-.export-button { flex: none; }
-```
+.demo-toolbar { display: flex; gap: 8px; }</code></pre></section>
+<section class="lab-slide__box"><strong class="lab-slide__label">Try it</strong><div class="lab-slide__demo"><div class="demo-layout"><aside>Tools</aside><div class="demo-toolbar"><button type="button" aria-disabled="true">Crop</button><button type="button" aria-disabled="true">Rotate</button></div></div></div></section>
+</div>
+<p class="lab-slide__takeaway">Example request: “Keep two columns. Leave 8px between buttons and 8px inside the workspace.”</p>
+</figure>
 
-Truncate the label, not the filename. Keep the full name available in the editor or file details. Only adjust outer spacing once the right element is shrinking.
+## 2. Show status with a badge and pick a value with a dropdown
 
-[![Grid divides the workspace and Flex arranges the controls in one row](/diary/assets/images/en/2026-12-09-css-ui-1-layout.png)](/diary/assets/images/en/2026-12-09-css-ui-1-layout.png)
+**See it in an example**: Leave the Draft badge alone and change only the file format from PNG to SVG.
 
-## 2. Is the space inside the button or between buttons?
+A **badge** displays a status. If “Draft” should do nothing, it need not be a button. **Dropdown** describes how something opens. Use a `select` for a setting such as PNG versus SVG; use a menu for actions such as Duplicate or Delete. A **button** runs an action.
 
-Use `padding` inside a button, `gap` between buttons, and `margin` between the toolbar and another block. A 44px border-box button with 10px padding and a 1px border on each side has 22px left for its contents. Check that arithmetic before shrinking an icon.
+<figure class="lab-slide" id="lab-02">
+<figcaption><span class="lab-slide__id">Practice slide 02</span><h3 class="lab-slide__title">Change the format; watch the badge</h3></figcaption>
+<div class="lab-slide__grid">
+<section class="lab-slide__box"><strong class="lab-slide__label">Code</strong><pre><code>&lt;span class=&quot;demo-badge&quot;&gt;Draft&lt;/span&gt;
+&lt;label for=&quot;lab-format&quot;&gt;File format&lt;/label&gt;
+&lt;select id=&quot;lab-format&quot;&gt;
+  &lt;option&gt;PNG&lt;/option&gt;
+  &lt;option&gt;SVG&lt;/option&gt;
+&lt;/select&gt;
+&lt;output id=&quot;lab-format-result&quot;&gt;PNG&lt;/output&gt;
 
-For colour, give the workspace and button surfaces different roles such as `--bg` and `--surface`. The dark-theme change belongs in the token values, rather than in scattered overrides for individual buttons.
+// JS
+const format = document.querySelector("#lab-format");
+const formatResult = document.querySelector("#lab-format-result");
+format.addEventListener(&quot;change&quot;, () =&gt; {
+  formatResult.value = format.value;
+});</code></pre></section>
+<section class="lab-slide__box"><strong class="lab-slide__label">Try it</strong><div class="lab-slide__demo"><span class="demo-badge">Draft</span><div class="lab-slide__controls"><label for="lab-format">File format</label><select id="lab-format"><option>PNG</option><option>SVG</option></select></div><p>Selected: <output id="lab-format-result" class="demo-format-result" for="lab-format">PNG</output></p></div></section>
+</div>
+<p class="lab-slide__takeaway">Choose SVG. The selected value changes and the Draft badge stays put. Example request: “Use a format dropdown and a non-clickable Draft status badge.”</p>
+</figure>
 
-[![The layers of the box model and examples of colour, radius and elevation tokens](/diary/assets/images/en/2026-12-09-css-ui-2-box-tokens.png)](/diary/assets/images/en/2026-12-09-css-ui-2-box-tokens.png)
+## 3. Block background interaction with a modal and dim the screen with a scrim
 
-## 3. Keep focus visible without moving the row
+**See it in an example**: Open Export settings in a modal, press Escape, and watch focus return to the original button.
 
-Changing a 1px border to 3px on focus can change the arrangement around a button. Leave its border width alone and give `:focus-visible` an outline. If Export opens a modal, check that closing it returns keyboard focus to Export. An icon-only button still needs an accessible name.
+A **modal** pauses interaction with the page behind it. The translucent layer that dims the page is the **scrim**. Here, native `dialog.showModal()` blocks background interaction and `::backdrop` sets the colour. The modal should close with Escape or Close, then return focus to its opener.
 
-[![The parts of a button, card, input and modal](/diary/assets/images/en/2026-12-09-css-ui-3-components.png)](/diary/assets/images/en/2026-12-09-css-ui-3-components.png)
+<figure class="lab-slide" id="lab-03">
+<figcaption><span class="lab-slide__id">Practice slide 03</span><h3 class="lab-slide__title">Open settings, see the scrim, then close</h3></figcaption>
+<div class="lab-slide__grid">
+<section class="lab-slide__box"><strong class="lab-slide__label">Code</strong><pre><code>&lt;button id=&quot;lab-open-settings&quot;&gt;Open settings&lt;/button&gt;
+&lt;dialog id=&quot;lab-settings&quot;&gt;
+  &lt;form method=&quot;dialog&quot;&gt;
+    &lt;button autofocus&gt;Close&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;
 
-## 4. Find the width where it stops fitting
+/* CSS */
+#lab-settings::backdrop {
+  background: rgb(16 13 29 / 58%);
+}
 
-Start at 390px and work down to 320px. Try a long filename, real localised labels, and larger text. When room runs out, move secondary actions into **More** before hiding the control that completes the job. Use the width where that change becomes necessary as the breakpoint.
+// JS
+const openSettings = document.querySelector("#lab-open-settings");
+const settings = document.querySelector("#lab-settings");
+openSettings.addEventListener(&quot;click&quot;, () =&gt;
+  settings.showModal());
+settings.addEventListener(&quot;close&quot;, () =&gt;
+  openSettings.focus());</code></pre></section>
+<section class="lab-slide__box"><strong class="lab-slide__label">Try it</strong><div class="lab-slide__demo"><button id="lab-open-settings" type="button" aria-haspopup="dialog">Open settings</button><dialog id="lab-settings" class="demo-dialog" aria-labelledby="lab-settings-title"><h4 id="lab-settings-title">Export settings</h4><p>This sample dialog shows Export settings. Close it before using the background page again.</p><form method="dialog"><button autofocus>Close</button></form></dialog></div></section>
+</div>
+<p class="lab-slide__takeaway">Example request: “Open settings in a modal, block the toolbar while it is open, and return focus to Open settings when I press Escape.”</p>
+</figure>
 
-[![An example of how columns and navigation change with width](/diary/assets/images/en/2026-12-09-css-ui-4-responsive.png)](/diary/assets/images/en/2026-12-09-css-ui-4-responsive.png)
+## 4. Move secondary buttons into a menu when space gets tight
 
-That gives a useful acceptance check: **At 390px, only the filename truncates. Export stays visible, and tabbing through the toolbar does not move the buttons.** For viewport height and safe areas, see the [UI and CSS glossary](/diary/en/posts/2026-11-20-web-ui-css-layout-glossary/).
+**See it in an example**: Move Sort and Filter under More, and keep Export visible at both widths.
+
+A **breakpoint** is the width at which layout changes. This example measures the toolbar container instead of guessing a device type. When it shrinks, put Sort and Filter behind one dropdown and keep Export. Save ellipsis for labels, not for controls the user still needs.
+
+<figure class="lab-slide" id="lab-04">
+<figcaption><span class="lab-slide__id">Practice slide 04</span><h3 class="lab-slide__title">Compare wide and narrow containers</h3></figcaption>
+<div class="lab-slide__grid">
+<section class="lab-slide__box"><strong class="lab-slide__label">Code</strong><pre><code>.demo-frame { container-type: inline-size; }
+.demo-more { display: none; }
+@container (max-width: 215px) {
+  .demo-secondary { display: none; }
+  .demo-more { display: inline-block; }
+}</code></pre></section>
+<section class="lab-slide__box"><strong class="lab-slide__label">Try it</strong><div class="lab-slide__demo"><p>Wide container</p><div class="demo-frame "><div class="demo-commands"><button class="demo-secondary" type="button" aria-disabled="true">Sort</button><button class="demo-secondary" type="button" aria-disabled="true">Filter</button><select class="demo-more" aria-label="More"><option>More</option><option>Sort</option><option>Filter</option></select><button type="button" aria-disabled="true">Export</button></div></div><p>Narrow container</p><div class="demo-frame demo-frame--narrow"><div class="demo-commands"><button class="demo-secondary" type="button" aria-disabled="true">Sort</button><button class="demo-secondary" type="button" aria-disabled="true">Filter</button><select class="demo-more" aria-label="More"><option>More</option><option>Sort</option><option>Filter</option></select><button type="button" aria-disabled="true">Export</button></div></div></div></section>
+</div>
+<p class="lab-slide__takeaway">Example request: “On narrow screens, move Sort and Filter under More and keep Export available.” The 215px cutoff belongs to this example only.</p>
+</figure>
+
+[More UI and CSS terms](/diary/en/posts/2026-11-20-web-ui-css-layout-glossary/).

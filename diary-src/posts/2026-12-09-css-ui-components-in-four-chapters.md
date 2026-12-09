@@ -1,55 +1,119 @@
 ---
-title: "모바일에서 툴바 버튼이 잘릴 때 확인할 4가지"
+title: "바이브 코더를 위한 프런트엔드 기초 4장"
 date: 2026-12-09T10:20:00+09:00
 category: Notes
-summary: "390px에서 긴 파일명이 내보내기 버튼을 밀어낸다. 같은 작업 화면을 예로 Grid와 Flex, 간격, 버튼 상태, 반응형을 어디부터 확인할지 정리했다."
+summary: "Grid와 Flex, 배지와 드롭다운, 모달과 스크림, 반응형. 작은 사진 편집 화면을 직접 눌러 보면서 프런트엔드 수정 요청에 필요한 말과 코드를 익힌다."
 tags: [css, ui, components, layout, responsive, design-tokens, notes]
 layout: post
+labSlides: true
 translationKey: notes-css-ui-components-four-chapters
+uiLab: true
 ---
 
-작업 화면을 만들 때 데스크톱에선 멀쩡하던 툴바가 휴대폰에서 잘릴 때가 있다. 예를 들어 파일명이 길면 오른쪽의 **내보내기** 버튼이 화면 밖으로 밀린다. 글자를 줄이거나 가로 스크롤을 숨기기 전에, 어느 요소가 줄어들어야 하는지부터 보는 게 빠르다.
+“저기 누르면 뒤가 어두워지는 창 있잖아.” 이런 말도 통하지만, 배경만 어둡게 할지 뒤쪽 클릭도 막을지에 따라 구현이 달라진다. 바이브 코딩에서 필요한 건 CSS 속성을 전부 외우는 게 아니라 **무엇을 바꾸고, 무엇이 그대로 남아야 하는지** 말할 수 있는 정도의 공통 어휘다.
 
-아래는 편집 화면 하나를 예로 든 점검 순서다. 그림 속 수치는 출발점으로만 보면 된다.
+사진 편집 화면 하나를 예로 네 가지를 익혀 보자. 형식 선택과 모달은 이 페이지에서 직접 눌러 볼 수 있다.
 
-## 1. 화면의 칸은 Grid, 툴바 한 줄은 Flex
+## 1. Grid와 Flex로 화면 배치하기
 
-왼쪽 도구 목록과 작업 영역은 Grid로 나눈다. 작업 영역의 열을 `minmax(0, 1fr)`로 두면 내용이 길어도 그 열이 줄어들 수 있다. 툴바 안에서는 Flex로 파일명이 남은 공간을 쓰고, 내보내기 버튼은 크기를 유지하게 한다.
+**예시로 알아보기**: 사진 편집 화면에서 도구 영역과 작업 영역을 나누고, 자르기와 회전 버튼을 한 줄로 놓는다.
 
-```css
-.toolbar { display: flex; align-items: center; gap: 8px; }
-.file-name {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+왼쪽 도구 영역과 오른쪽 작업 영역처럼 **칸**을 나눌 때 Grid가 편하다. 버튼을 한 줄로 정렬할 때는 Flex부터 생각해 보자. **Padding**은 상자 안쪽, **Gap**은 나란한 자식 사이, **Margin**은 요소 바깥의 여백이다. 셋을 구분하면 “간격 좀 줄여줘”가 어디를 말하는지 명확해진다.
+
+<figure class="lab-slide" id="lab-01">
+<figcaption><span class="lab-slide__id">실습 슬라이드 01</span><h3 class="lab-slide__title">화면의 두 칸과 버튼 한 줄</h3></figcaption>
+<div class="lab-slide__grid">
+<section class="lab-slide__box"><strong class="lab-slide__label">코드</strong><pre><code>.demo-layout {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 8px;
+  padding: 8px;
 }
-.export-button { flex: none; }
-```
+.demo-toolbar { display: flex; gap: 8px; }</code></pre></section>
+<section class="lab-slide__box"><strong class="lab-slide__label">동작 결과</strong><div class="lab-slide__demo"><div class="demo-layout"><aside>도구</aside><div class="demo-toolbar"><button type="button" aria-disabled="true">자르기</button><button type="button" aria-disabled="true">회전</button></div></div></div></section>
+</div>
+<p class="lab-slide__takeaway">수정 요청 예시: “도구 영역과 작업 영역은 두 칸. 작업 영역의 버튼 사이는 8px, 패널 안쪽 여백은 8px로.”</p>
+</figure>
 
-말줄임은 표시만 줄이는 거라, 입력하거나 파일 상세를 열면 전체 이름을 볼 수 있게 둔다. 작업 영역 바깥의 여백이나 버튼 사이 간격을 줄이는 건 그다음이다.
+## 2. 배지로 상태를 표시하고 드롭다운으로 값 고르기
 
-[![화면을 나누는 Grid와 한 줄을 배치하는 Flex](/diary/assets/images/2026-12-09-css-ui-1-layout.png)](/diary/assets/images/2026-12-09-css-ui-1-layout.png)
+**예시로 알아보기**: ‘초안’ 배지는 그대로 두고, 파일 형식만 PNG에서 SVG로 바꿔 본다.
 
-## 2. 버튼 안이 좁은지, 버튼 사이가 좁은지
+**배지**는 상태를 읽는 표시다. “초안”에 뭔가를 실행할 필요가 없다면 버튼으로 만들지 않는다. **드롭다운**은 펼쳐서 고르는 UI의 모양을 가리킨다. PNG/SVG처럼 값 하나를 선택할 때는 `select`, 복제·삭제처럼 곧바로 행동을 실행할 때는 메뉴에 가깝다. **버튼**은 명령을 실행한다.
 
-아이콘과 버튼 테두리 사이를 넓히려면 `padding`, 버튼끼리 떼려면 부모의 `gap`, 툴바 블록 자체를 다른 영역과 떼려면 `margin`이다. 예를 들어 `box-sizing: border-box`인 44px 버튼에 좌우 패딩 10px과 1px 테두리를 넣으면 내용이 쓸 수 있는 폭은 22px이다. 아이콘이 찌그러지면 이 계산부터 확인한다.
+<figure class="lab-slide" id="lab-02">
+<figcaption><span class="lab-slide__id">실습 슬라이드 02</span><h3 class="lab-slide__title">형식을 바꿔 보고 상태 배지와 비교</h3></figcaption>
+<div class="lab-slide__grid">
+<section class="lab-slide__box"><strong class="lab-slide__label">코드</strong><pre><code>&lt;span class=&quot;demo-badge&quot;&gt;초안&lt;/span&gt;
+&lt;label for=&quot;lab-format&quot;&gt;파일 형식&lt;/label&gt;
+&lt;select id=&quot;lab-format&quot;&gt;
+  &lt;option&gt;PNG&lt;/option&gt;
+  &lt;option&gt;SVG&lt;/option&gt;
+&lt;/select&gt;
+&lt;output id=&quot;lab-format-result&quot;&gt;PNG&lt;/output&gt;
 
-색은 화면의 역할을 따라 고른다. 작업 영역 배경과 버튼 배경을 각각 `--bg`, `--surface`처럼 지정하면, 다크 모드에서 버튼 하나 때문에 보라색 값을 여러 곳에서 찾아 바꿀 일이 없다.
+// JS
+const format = document.querySelector("#lab-format");
+const formatResult = document.querySelector("#lab-format-result");
+format.addEventListener(&quot;change&quot;, () =&gt; {
+  formatResult.value = format.value;
+});</code></pre></section>
+<section class="lab-slide__box"><strong class="lab-slide__label">동작 결과</strong><div class="lab-slide__demo"><span class="demo-badge">초안</span><div class="lab-slide__controls"><label for="lab-format">파일 형식</label><select id="lab-format"><option>PNG</option><option>SVG</option></select></div><p>선택값: <output id="lab-format-result" class="demo-format-result" for="lab-format">PNG</output></p></div></section>
+</div>
+<p class="lab-slide__takeaway">형식을 SVG로 바꾸면 결과값만 바뀐다. ‘초안’ 배지는 계속 보인다. 수정 요청 예시: “PNG/SVG는 드롭다운으로, 초안은 클릭 안 되는 상태 배지로.”</p>
+</figure>
 
-[![박스 모델의 네 겹과 색·모서리·그림자 토큰](/diary/assets/images/2026-12-09-css-ui-2-box-tokens.png)](/diary/assets/images/2026-12-09-css-ui-2-box-tokens.png)
+## 3. 모달로 뒤 화면의 조작을 막고 스크림으로 어둡게 하기
 
-## 3. 누를 때 움직이지 않고, 키보드로도 찾을 수 있게
+**예시로 알아보기**: 내보내기 설정을 모달로 열고, Esc로 닫았을 때 포커스가 원래 버튼으로 돌아오는 흐름을 본다.
 
-버튼에 포커스가 왔을 때 테두리를 1px에서 3px로 바꾸면 옆 버튼까지 밀릴 수 있다. 테두리 폭은 유지하고 `:focus-visible`에 `outline`을 주면 키보드로 이동할 때도 위치를 알 수 있다. 내보내기 옵션을 모달로 열면 닫은 뒤 포커스가 원래 내보내기 버튼으로 돌아오는지도 확인한다. 아이콘만 쓸 때도 버튼 이름은 남겨 둔다.
+**모달**은 결정을 마칠 때까지 뒤 화면 작업을 멈추는 창이다. 뒤를 어둡게 덮는 반투명 층이 **스크림**이다. 이 예에서는 네이티브 `dialog.showModal()`이 뒤쪽과의 상호작용을 막고, 색은 `::backdrop`이 맡는다. 사용자는 Esc나 닫기 버튼으로 빠져나올 수 있어야 하고, 닫으면 원래 버튼으로 돌아가야 한다.
 
-[![버튼·카드·입력·모달에 필요한 구성 요소](/diary/assets/images/2026-12-09-css-ui-3-components.png)](/diary/assets/images/2026-12-09-css-ui-3-components.png)
+<figure class="lab-slide" id="lab-03">
+<figcaption><span class="lab-slide__id">실습 슬라이드 03</span><h3 class="lab-slide__title">설정 열기 → 스크림 보기 → 닫기</h3></figcaption>
+<div class="lab-slide__grid">
+<section class="lab-slide__box"><strong class="lab-slide__label">코드</strong><pre><code>&lt;button id=&quot;lab-open-settings&quot;&gt;설정 열기&lt;/button&gt;
+&lt;dialog id=&quot;lab-settings&quot;&gt;
+  &lt;form method=&quot;dialog&quot;&gt;
+    &lt;button autofocus&gt;닫기&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;
 
-## 4. 기기 이름 대신, 처음 안 맞는 폭을 찾는다
+/* CSS */
+#lab-settings::backdrop {
+  background: rgb(16 13 29 / 58%);
+}
 
-390px에서 시작해 320px까지 좁혀 본다. 긴 파일명과 실제 한국어 버튼을 넣고, 글자를 확대해도 내보내기가 남는지 본다. 그래도 공간이 부족하면 보조 명령부터 **더보기**로 옮기고, 작업을 끝내는 버튼은 화면에 남긴다. 그 전환이 필요한 폭이 이 화면의 브레이크포인트다. 흔히 쓰는 숫자에 맞추려고 화면을 접을 필요는 없다.
+// JS
+const openSettings = document.querySelector("#lab-open-settings");
+const settings = document.querySelector("#lab-settings");
+openSettings.addEventListener(&quot;click&quot;, () =&gt;
+  settings.showModal());
+settings.addEventListener(&quot;close&quot;, () =&gt;
+  openSettings.focus());</code></pre></section>
+<section class="lab-slide__box"><strong class="lab-slide__label">동작 결과</strong><div class="lab-slide__demo"><button id="lab-open-settings" type="button" aria-haspopup="dialog">설정 열기</button><dialog id="lab-settings" class="demo-dialog" aria-labelledby="lab-settings-title"><h4 id="lab-settings-title">내보내기 설정</h4><p>PNG/SVG를 고르는 설정 창 예제다. 뒤 화면은 모달을 닫아야 다시 사용할 수 있다.</p><form method="dialog"><button autofocus>닫기</button></form></dialog></div></section>
+</div>
+<p class="lab-slide__takeaway">수정 요청 예시: “설정은 모달로. 스크림이 보이는 동안 뒤 버튼은 못 누르고, Esc로 닫으면 ‘설정 열기’로 포커스를 돌려줘.”</p>
+</figure>
 
-[![화면 폭에 따라 열과 내비게이션이 달라지는 예시](/diary/assets/images/2026-12-09-css-ui-4-responsive.png)](/diary/assets/images/2026-12-09-css-ui-4-responsive.png)
+## 4. 화면이 좁아지면 보조 버튼을 메뉴로 옮기기
 
-수정 지시도 여기까지 구체적이면 짧다. **“390px에서 파일명만 말줄임. 내보내기는 항상 보이게. 탭으로 이동해도 버튼이 밀리지 않게.”** 뷰포트 높이와 안전 영역은 [UI·CSS 용어 노트](/diary/posts/2026-11-20-web-ui-css-layout-glossary/)에 따로 정리했다.
+**예시로 알아보기**: 정렬과 필터는 ‘더보기’에 넣되, 내보내기 버튼은 넓은 화면과 좁은 화면 모두에 남긴다.
+
+**브레이크포인트**는 배치를 바꾸는 기준 폭이다. 여기서는 기종이 아니라 툴바가 들어가는 상자의 폭을 본다. 좁아지면 정렬과 필터를 한 선택 목록에 넣고 **내보내기**는 그대로 둔다. **말줄임**은 긴 글자에 쓰고, 핵심 버튼을 숨기는 데 쓰지 않는다.
+
+<figure class="lab-slide" id="lab-04">
+<figcaption><span class="lab-slide__id">실습 슬라이드 04</span><h3 class="lab-slide__title">넓은 상자와 좁은 상자</h3></figcaption>
+<div class="lab-slide__grid">
+<section class="lab-slide__box"><strong class="lab-slide__label">코드</strong><pre><code>.demo-frame { container-type: inline-size; }
+.demo-more { display: none; }
+@container (max-width: 215px) {
+  .demo-secondary { display: none; }
+  .demo-more { display: inline-block; }
+}</code></pre></section>
+<section class="lab-slide__box"><strong class="lab-slide__label">동작 결과</strong><div class="lab-slide__demo"><p>넉넉한 폭</p><div class="demo-frame "><div class="demo-commands"><button class="demo-secondary" type="button" aria-disabled="true">정렬</button><button class="demo-secondary" type="button" aria-disabled="true">필터</button><select class="demo-more" aria-label="더보기"><option>더보기</option><option>정렬</option><option>필터</option></select><button type="button" aria-disabled="true">내보내기</button></div></div><p>좁은 폭</p><div class="demo-frame demo-frame--narrow"><div class="demo-commands"><button class="demo-secondary" type="button" aria-disabled="true">정렬</button><button class="demo-secondary" type="button" aria-disabled="true">필터</button><select class="demo-more" aria-label="더보기"><option>더보기</option><option>정렬</option><option>필터</option></select><button type="button" aria-disabled="true">내보내기</button></div></div></div></section>
+</div>
+<p class="lab-slide__takeaway">수정 요청 예시: “좁은 화면에서는 정렬·필터를 더보기로 접고, 내보내기는 항상 남겨줘.” 215px은 이 작은 예제 상자에서만 쓰는 기준이다.</p>
+</figure>
+
+뷰포트·토큰·레이어 순서까지는 [UI·CSS 용어 노트](/diary/posts/2026-11-20-web-ui-css-layout-glossary/)에서 이어서 볼 수 있다.
