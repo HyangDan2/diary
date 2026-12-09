@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#FAFAFD">
-    <title>From a receipt photo to an LLM tool call · HD2&#39;s Diary</title>
-    <meta name="description" content="A receipt photo and two questions: “Did I buy this today, and does the total add up?” Follow what the model sees, what the app runs, and what the answer can verify.">
+    <title>Build an LLM app with OpenAI, from chat to tool calls · HD2&#39;s Diary</title>
+    <meta name="description" content="Follow actual OpenAI request and response formats for chat, images, orchestration, and tool calls. A receipt exercise shows which steps belong to the browser, server, and model.">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="HD2Lab · HD2&#39;s Diary">
-    <meta property="og:title" content="From a receipt photo to an LLM tool call · HD2&#39;s Diary">
-    <meta property="og:description" content="A receipt photo and two questions: “Did I buy this today, and does the total add up?” Follow what the model sees, what the app runs, and what the answer can verify.">
+    <meta property="og:title" content="Build an LLM app with OpenAI, from chat to tool calls · HD2&#39;s Diary">
+    <meta property="og:description" content="Follow actual OpenAI request and response formats for chat, images, orchestration, and tool calls. A receipt exercise shows which steps belong to the browser, server, and model.">
     <meta property="og:image" content="https://hyangdan2.github.io/diary/assets/og-image.png?v=20261121-diary">
     <meta property="og:image:secure_url" content="https://hyangdan2.github.io/diary/assets/og-image.png?v=20261121-diary">
     <meta property="og:image:type" content="image/png">
@@ -17,8 +17,8 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="HD2Lab · HD2&#39;s Diary — build log: what I made, and what broke.">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="From a receipt photo to an LLM tool call · HD2&#39;s Diary">
-    <meta name="twitter:description" content="A receipt photo and two questions: “Did I buy this today, and does the total add up?” Follow what the model sees, what the app runs, and what the answer can verify.">
+    <meta name="twitter:title" content="Build an LLM app with OpenAI, from chat to tool calls · HD2&#39;s Diary">
+    <meta name="twitter:description" content="Follow actual OpenAI request and response formats for chat, images, orchestration, and tool calls. A receipt exercise shows which steps belong to the browser, server, and model.">
     <meta name="twitter:image" content="https://hyangdan2.github.io/diary/assets/og-image.png?v=20261121-diary">
     <meta name="twitter:image:alt" content="HD2Lab · HD2&#39;s Diary — build log: what I made, and what broke.">
     <link rel="icon" type="image/svg+xml" href="/diary/assets/favicon.svg?v=20261116-softiris">
@@ -209,13 +209,13 @@
 
     <header class="post-header">
         <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Notes · 2026.12.09</p>
-        <h1>From a receipt photo to an LLM tool call</h1>
-        <p class="post-summary">A receipt photo and two questions: “Did I buy this today, and does the total add up?” Follow what the model sees, what the app runs, and what the answer can verify.</p>
+        <h1>Build an LLM app with OpenAI, from chat to tool calls</h1>
+        <p class="post-summary">Follow actual OpenAI request and response formats for chat, images, orchestration, and tool calls. A receipt exercise shows which steps belong to the browser, server, and model.</p>
         <div class="post-meta">
             <span class="badge">Notes</span>
             
             <time datetime="2026-12-09">2026.12.09</time>
-            <span>1 min read</span>
+            <span>3 min read</span>
             
             
             
@@ -227,26 +227,216 @@
     </header>
 
     <div class="md-body post-content">
-        <p>Imagine uploading a receipt and asking: <strong>“Did I buy this today, and does the total add up?”</strong> The sample receipt says December 9, three cartons of milk at ₩2,400 each, fruit at ₩4,800, and a total of ₩12,000. The app needs to read the image, check the date in Korea, and add the line items again. Follow those three jobs to see how the pieces fit.</p>
-<h2>1. The app supplies the relevant context</h2>
-<p>Suppose the previous message established “use Korea time.” In a basic chat API call, the model does not go looking through the app's conversation history. The app supplies the relevant earlier messages or a summary with the new question. It need not resend everything: this request needs the timezone and the receipt being checked.</p>
-<p><strong>Keep in this request:</strong> Korea time · the uploaded photo · check the date and total.</p>
-<h2>2. The model reads the photo; unclear values stay unclear</h2>
-<p>The app sends the question and image together. One Chat Completions format represents them as text and <code>image_url</code> items in <code>content</code>. The useful values here are the receipt date, unit prices, quantities, and printed total. If a quantity might be 3 or 8, ask for a clearer picture of that line rather than working backwards from the total and calling it certain.</p>
-<p><strong>Read from the image:</strong> December 9 · ₩2,400 × 3 · ₩4,800 · printed total ₩12,000.</p>
-<h2>3. The model requests a tool; the app runs it</h2>
-<p>The model can request today's date in Seoul. The app checks that the tool is allowed and that the timezone argument is valid before running it. Calculation works the same way. Here is the abbreviated trace for the example, not an API payload:</p>
-<pre class="code-block" data-lang="text"><code class="hljs language-text">date lookup(Asia/Seoul)       → December 9  [example run date]
-calculate(2400 × 3 + 4800)   → KRW 12000
+        <p>What happens between typing a question, attaching a photo, and seeing an answer? Follow one small receipt app. Read each diagram <strong>from top to bottom</strong>: arrows carry data, and the green box shows a step the server performs itself.</p>
+<p>The JSON and results shown here were checked with mocked OpenAI responses. The downloadable app calls OpenAI when you configure a key. The receipt is a teaching sample. Long Base64 data and some shared fields are omitted for readability.</p>
+<p><a href="/diary/assets/labs/openai-intro/openai-llm-lab.zip">Download the Node.js lab ZIP</a></p>
+<p>Unzip the app using Node.js 22 or later. In the app folder, put your own <code>OPENAI_API_KEY</code> in <code>.env</code>, run <code>node --env-file=.env server.mjs</code>, then open <code>http://127.0.0.1:8787/</code>. Do not put the key in browser code or GitHub. Real requests can incur API charges.</p>
+<h2>1. Chat: send a question and render the answer</h2>
+<p>Ask how much two sandwiches cost if one costs ₩4,000. The server puts the question in <code>messages</code> and calls OpenAI. It can include relevant earlier turns when the user follows up. <code>choices[0].message.content</code> is a JSON <strong>string</strong>; parse it before rendering the answer.</p>
+<p><a href="/diary/assets/labs/openai-intro/1-chat-en.svg"><img src="/diary/assets/labs/openai-intro/1-chat-en.svg" alt="Sequence diagram: chat, top to bottom"></a></p>
+<details><summary>Read the sequence as text</summary>
+<ol>
+<li>Question and relevant history</li>
+<li>messages + JSON Schema</li>
+<li>message.content: JSON string</li>
+<li>Parse JSON and validate answer</li>
+<li>Show result.answer in the browser</li>
+</ol>
+</details>
+<h3>Input and code</h3>
+<pre class="code-block" data-lang="js"><code class="hljs language-js"><span class="hljs-comment">// Server-side: openai.mjs</span>
+<span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&quot;https://api.openai.com/v1/chat/completions&quot;</span>, {
+  <span class="hljs-attr">method</span>: <span class="hljs-string">&quot;POST&quot;</span>,
+  <span class="hljs-attr">headers</span>: {
+    <span class="hljs-string">&quot;Content-Type&quot;</span>: <span class="hljs-string">&quot;application/json&quot;</span>,
+    <span class="hljs-title class_">Authorization</span>: <span class="hljs-string">&quot;Bearer &quot;</span> + apiKey,
+  },
+  <span class="hljs-attr">body</span>: <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>({
+    <span class="hljs-attr">model</span>: <span class="hljs-string">&quot;gpt-4.1-mini&quot;</span>,
+    <span class="hljs-attr">messages</span>: [{ <span class="hljs-attr">role</span>: <span class="hljs-string">&quot;user&quot;</span>, <span class="hljs-attr">content</span>: question }],
+    <span class="hljs-attr">response_format</span>: { <span class="hljs-attr">type</span>: <span class="hljs-string">&quot;json_schema&quot;</span>, <span class="hljs-attr">json_schema</span>: {
+      <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;chat_answer&quot;</span>, <span class="hljs-attr">strict</span>: <span class="hljs-literal">true</span>,
+      <span class="hljs-attr">schema</span>: {
+        <span class="hljs-attr">type</span>: <span class="hljs-string">&quot;object&quot;</span>, <span class="hljs-attr">properties</span>: { <span class="hljs-attr">answer</span>: { <span class="hljs-attr">type</span>: <span class="hljs-string">&quot;string&quot;</span> } },
+        <span class="hljs-attr">required</span>: [<span class="hljs-string">&quot;answer&quot;</span>], <span class="hljs-attr">additionalProperties</span>: <span class="hljs-literal">false</span>,
+      },
+    }},
+  }),
+});
+<span class="hljs-keyword">const</span> { choices } = <span class="hljs-keyword">await</span> response.<span class="hljs-title function_">json</span>();
+<span class="hljs-keyword">const</span> { answer } = <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">parse</span>(choices[<span class="hljs-number">0</span>].<span class="hljs-property">message</span>.<span class="hljs-property">content</span>);
+<span class="hljs-comment">// Browser: render the validated server result with textContent.</span>
 </code></pre>
-<p>A real receipt may also show discounts, tax, or delivery fees. Include those when comparing totals. This example assumes that there are no additional adjustments.</p>
-<h2>4. Return each result with its call ID</h2>
-<p>The app pairs each result with the tool call that produced it and returns it to the model. The model can then request another tool or write the answer. The app caps the number of rounds and the time spent. If the date lookup fails, still report the arithmetic, but do not claim that the purchase was today.</p>
-<h2>5. Show enough arithmetic to check the answer</h2>
-<blockquote>
-<p>The receipt is dated December 9, which matches today's date in Korea. Three cartons at ₩2,400 plus ₩4,800 for fruit comes to ₩12,000, matching the printed total.</p>
-</blockquote>
-<p>For this one fixed task, the app could extract values and then run the date check and calculation in a fixed sequence. Letting the model choose tools and run extra rounds earns its keep when different questions need different checks.</p>
+<h3>Example output</h3>
+<pre class="code-block" data-lang="json"><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;choices&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;message&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;role&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;assistant&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;{\&quot;answer\&quot;:\&quot;Two cost 8,000 won.\&quot;}&quot;</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+<h2>2. Image: send a question and receipt photo together</h2>
+<p>Ask for just the date on the receipt. A single <code>user</code> message carries two content parts: the text and the image. The app converts the uploaded photo into a data URL.</p>
+<p><a href="/diary/assets/labs/openai-intro/2-image-en.svg"><img src="/diary/assets/labs/openai-intro/2-image-en.svg" alt="Sequence diagram: image, top to bottom"></a></p>
+<details><summary>Read the sequence as text</summary>
+<ol>
+<li>Question and receipt photo</li>
+<li>content: text + image_url</li>
+<li>Extracted date as answer</li>
+<li>Show the validated date</li>
+</ol>
+</details>
+<h3>Input and code</h3>
+<p><a href="/diary/assets/labs/openai-intro/receipt.jpg"><img src="/diary/assets/labs/openai-intro/receipt.jpg" alt="Sample receipt dated 2026-12-09 with a total of KRW 12,000"></a></p>
+<pre class="code-block" data-lang="json"><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;role&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;user&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;text&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;text&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;What date is printed on the receipt?&quot;</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;image_url&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;image_url&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;url&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;data:image/jpeg;base64,…&quot;</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+<h3>Example output</h3>
+<pre class="code-block" data-lang="json"><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;choices&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;message&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;role&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;assistant&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;{\&quot;answer\&quot;:\&quot;The receipt is dated December 9, 2026.\&quot;}&quot;</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+<h2>3. Orchestration: order extraction, calculation, and display</h2>
+<p>This mode calls the model once. The model extracts the date, line amounts and printed total. The server adds ₩7,200 and ₩4,800 and compares the calculation with the printed total. Unreadable values are left unknown.</p>
+<p><a href="/diary/assets/labs/openai-intro/3-orchestration-en.svg"><img src="/diary/assets/labs/openai-intro/3-orchestration-en.svg" alt="Sequence diagram: orchestration, top to bottom"></a></p>
+<details><summary>Read the sequence as text</summary>
+<ol>
+<li>Photo and request to verify the total</li>
+<li>Photo + receipt_fields schema</li>
+<li>Date, line amounts and printed total</li>
+<li>Validate values, add amounts, compare</li>
+<li>Show the calculated and printed totals</li>
+</ol>
+</details>
+<h3>Input and code</h3>
+<pre class="code-block" data-lang="js"><code class="hljs language-js"><span class="hljs-comment">// lessons.mjs, after validating the model’s receipt_fields JSON</span>
+<span class="hljs-keyword">const</span> extracted = { <span class="hljs-attr">receipt_date</span>: <span class="hljs-string">&quot;2026-12-09&quot;</span>,
+  <span class="hljs-attr">line_amounts</span>: [<span class="hljs-number">7200</span>, <span class="hljs-number">4800</span>], <span class="hljs-attr">printed_total</span>: <span class="hljs-number">12000</span> };
+<span class="hljs-keyword">const</span> checked = <span class="hljs-title function_">verifyReceipt</span>(extracted, today);
+<span class="hljs-keyword">return</span> { extracted, ...checked };
+</code></pre>
+<h3>Example output</h3>
+<pre class="code-block" data-lang="json"><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;receipt_date&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2026-12-09&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;printed_total&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">12000</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;calculated_total&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">12000</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;date_matches&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;total_matches&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+<h2>4. Tool Calling: execute a requested function and return its result</h2>
+<p>The model requests <code>sum_amounts</code> with the values to add. The server runs the function and returns its result using the same call ID. In the next <code>messages</code> array, include the previous assistant tool call before the <code>role: &quot;tool&quot;</code> message.</p>
+<p><a href="/diary/assets/labs/openai-intro/4-tool-calling-en.svg"><img src="/diary/assets/labs/openai-intro/4-tool-calling-en.svg" alt="Sequence diagram: tool-calling, top to bottom"></a></p>
+<details><summary>Read the sequence as text</summary>
+<ol>
+<li>“Add 7,200 and 4,800 won”</li>
+<li>① Question + sum_amounts definition</li>
+<li>tool_calls: call ID and arguments</li>
+<li>Validate input, then add the amounts</li>
+<li>② Assistant call + tool result with same ID</li>
+<li>Schema-matched answer and total</li>
+<li>Check total and display the answer</li>
+</ol>
+</details>
+<h3>Input and code</h3>
+<pre class="code-block" data-lang="json"><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;choices&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;message&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;role&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;assistant&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">null</span></span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;tool_calls&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+          <span class="hljs-punctuation">{</span>
+            <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;call_lab_1&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;function&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;function&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+              <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;sum_amounts&quot;</span><span class="hljs-punctuation">,</span>
+              <span class="hljs-attr">&quot;arguments&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;{\&quot;amounts\&quot;:[7200,4800]}&quot;</span>
+            <span class="hljs-punctuation">}</span>
+          <span class="hljs-punctuation">}</span>
+        <span class="hljs-punctuation">]</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+<pre class="code-block" data-lang="js"><code class="hljs language-js"><span class="hljs-comment">// Server: append this after the assistant message with tool_calls.</span>
+<span class="hljs-keyword">const</span> toolMessage = {
+  <span class="hljs-attr">role</span>: <span class="hljs-string">&quot;tool&quot;</span>,
+  <span class="hljs-attr">tool_call_id</span>: call.<span class="hljs-property">id</span>,
+  <span class="hljs-attr">content</span>: <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>({ <span class="hljs-attr">total</span>: <span class="hljs-number">12000</span> }),
+};
+<span class="hljs-keyword">const</span> nextMessages = [...messages, assistant, toolMessage];
+</code></pre>
+<h3>Example output</h3>
+<pre class="code-block" data-lang="json"><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;choices&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;message&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;role&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;assistant&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;{\&quot;answer\&quot;:\&quot;The total is 12,000 won.\&quot;,\&quot;total\&quot;:12000}&quot;</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+<h2>5. Putting it together: verify a receipt and return structured JSON</h2>
+<p>Ask whether the receipt was issued today and whether the amount adds up. First, the model reads the photo and requests <code>verify_receipt</code>. The server checks the Korea date and total. The second model call uses the verified facts to write the required JSON. The server checks both the shape and the facts. The example fixes the date to 2026-12-09; the running app uses the actual Korea date.</p>
+<p><a href="/diary/assets/labs/openai-intro/5-receipt-en.svg"><img src="/diary/assets/labs/openai-intro/5-receipt-en.svg" alt="Sequence diagram: receipt, top to bottom"></a></p>
+<details><summary>Read the sequence as text</summary>
+<ol>
+<li>Receipt and date/total question</li>
+<li>① Image, question and verify_receipt</li>
+<li>tool_calls: date, line amounts, printed total</li>
+<li>Compare Korea date and calculated total</li>
+<li>② Matching tool result + final JSON Schema</li>
+<li>Answer with date, totals and check results</li>
+<li>Verify format and server facts, then display</li>
+</ol>
+</details>
+<h3>Input and code</h3>
+<pre class="code-block" data-lang="js"><code class="hljs language-js"><span class="hljs-comment">// The server uses this format for the final model response.</span>
+<span class="hljs-attr">response_format</span>: {
+  <span class="hljs-attr">type</span>: <span class="hljs-string">&quot;json_schema&quot;</span>,
+  <span class="hljs-attr">json_schema</span>: { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;receipt_answer&quot;</span>, <span class="hljs-attr">strict</span>: <span class="hljs-literal">true</span>, <span class="hljs-attr">schema</span>: receiptOutput }
+}
+</code></pre>
+<h3>Example output</h3>
+<pre class="code-block" data-lang="json"><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;answer&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;The date and total match. The calculated total is 12,000 won.&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;receipt_date&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2026-12-09&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;printed_total&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">12000</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;calculated_total&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">12000</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;date_matches&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;total_matches&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+<h3>Official docs</h3>
+<p><a href="https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create" target="_blank" rel="noopener noreferrer" class="external-link">Chat Completions</a> · <a href="https://developers.openai.com/api/docs/guides/images-vision" target="_blank" rel="noopener noreferrer" class="external-link">Images and vision</a> · <a href="https://developers.openai.com/api/docs/guides/function-calling" target="_blank" rel="noopener noreferrer" class="external-link">Function calling</a> · <a href="https://developers.openai.com/api/docs/guides/structured-outputs" target="_blank" rel="noopener noreferrer" class="external-link">Structured outputs</a></p>
 
     </div>
 

@@ -1,45 +1,279 @@
 ---
-title: "From a receipt photo to an LLM tool call"
+title: "Build an LLM app with OpenAI, from chat to tool calls"
 date: 2026-12-09T09:00:00+09:00
 category: Notes
-summary: "A receipt photo and two questions: “Did I buy this today, and does the total add up?” Follow what the model sees, what the app runs, and what the answer can verify."
+summary: "Follow actual OpenAI request and response formats for chat, images, orchestration, and tool calls. A receipt exercise shows which steps belong to the browser, server, and model."
 tags: [llm, chat-completion, vlm, image-url, tool-calling, orchestration, agent, notes]
 lang: en
 translationKey: notes-llm-app-in-five-chapters
 layout: post
 ---
 
-Imagine uploading a receipt and asking: **“Did I buy this today, and does the total add up?”** The sample receipt says December 9, three cartons of milk at ₩2,400 each, fruit at ₩4,800, and a total of ₩12,000. The app needs to read the image, check the date in Korea, and add the line items again. Follow those three jobs to see how the pieces fit.
+What happens between typing a question, attaching a photo, and seeing an answer? Follow one small receipt app. Read each diagram **from top to bottom**: arrows carry data, and the green box shows a step the server performs itself.
 
-## 1. The app supplies the relevant context
+The JSON and results shown here were checked with mocked OpenAI responses. The downloadable app calls OpenAI when you configure a key. The receipt is a teaching sample. Long Base64 data and some shared fields are omitted for readability.
 
-Suppose the previous message established “use Korea time.” In a basic chat API call, the model does not go looking through the app's conversation history. The app supplies the relevant earlier messages or a summary with the new question. It need not resend everything: this request needs the timezone and the receipt being checked.
+[Download the Node.js lab ZIP](/diary/assets/labs/openai-intro/openai-llm-lab.zip)
 
-**Keep in this request:** Korea time · the uploaded photo · check the date and total.
+Unzip the app using Node.js 22 or later. In the app folder, put your own `OPENAI_API_KEY` in `.env`, run `node --env-file=.env server.mjs`, then open `http://127.0.0.1:8787/`. Do not put the key in browser code or GitHub. Real requests can incur API charges.
 
-## 2. The model reads the photo; unclear values stay unclear
+## 1. Chat: send a question and render the answer
 
-The app sends the question and image together. One Chat Completions format represents them as text and `image_url` items in `content`. The useful values here are the receipt date, unit prices, quantities, and printed total. If a quantity might be 3 or 8, ask for a clearer picture of that line rather than working backwards from the total and calling it certain.
+Ask how much two sandwiches cost if one costs ₩4,000. The server puts the question in `messages` and calls OpenAI. It can include relevant earlier turns when the user follows up. `choices[0].message.content` is a JSON **string**; parse it before rendering the answer.
 
-**Read from the image:** December 9 · ₩2,400 × 3 · ₩4,800 · printed total ₩12,000.
+[![Sequence diagram: chat, top to bottom](/diary/assets/labs/openai-intro/1-chat-en.svg)](/diary/assets/labs/openai-intro/1-chat-en.svg)
 
-## 3. The model requests a tool; the app runs it
+<details><summary>Read the sequence as text</summary>
 
-The model can request today's date in Seoul. The app checks that the tool is allowed and that the timezone argument is valid before running it. Calculation works the same way. Here is the abbreviated trace for the example, not an API payload:
+1. Question and relevant history
+2. messages + JSON Schema
+3. message.content: JSON string
+4. Parse JSON and validate answer
+5. Show result.answer in the browser
 
-```text
-date lookup(Asia/Seoul)       → December 9  [example run date]
-calculate(2400 × 3 + 4800)   → KRW 12000
+</details>
+
+### Input and code
+
+```js
+// Server-side: openai.mjs
+const response = await fetch("https://api.openai.com/v1/chat/completions", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    Authorization: "Bearer " + apiKey,
+  },
+  body: JSON.stringify({
+    model: "gpt-4.1-mini",
+    messages: [{ role: "user", content: question }],
+    response_format: { type: "json_schema", json_schema: {
+      name: "chat_answer", strict: true,
+      schema: {
+        type: "object", properties: { answer: { type: "string" } },
+        required: ["answer"], additionalProperties: false,
+      },
+    }},
+  }),
+});
+const { choices } = await response.json();
+const { answer } = JSON.parse(choices[0].message.content);
+// Browser: render the validated server result with textContent.
 ```
 
-A real receipt may also show discounts, tax, or delivery fees. Include those when comparing totals. This example assumes that there are no additional adjustments.
+### Example output
 
-## 4. Return each result with its call ID
+```json
+{
+  "choices": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": "{\"answer\":\"Two cost 8,000 won.\"}"
+      }
+    }
+  ]
+}
+```
 
-The app pairs each result with the tool call that produced it and returns it to the model. The model can then request another tool or write the answer. The app caps the number of rounds and the time spent. If the date lookup fails, still report the arithmetic, but do not claim that the purchase was today.
+## 2. Image: send a question and receipt photo together
 
-## 5. Show enough arithmetic to check the answer
+Ask for just the date on the receipt. A single `user` message carries two content parts: the text and the image. The app converts the uploaded photo into a data URL.
 
-> The receipt is dated December 9, which matches today's date in Korea. Three cartons at ₩2,400 plus ₩4,800 for fruit comes to ₩12,000, matching the printed total.
+[![Sequence diagram: image, top to bottom](/diary/assets/labs/openai-intro/2-image-en.svg)](/diary/assets/labs/openai-intro/2-image-en.svg)
 
-For this one fixed task, the app could extract values and then run the date check and calculation in a fixed sequence. Letting the model choose tools and run extra rounds earns its keep when different questions need different checks.
+<details><summary>Read the sequence as text</summary>
+
+1. Question and receipt photo
+2. content: text + image_url
+3. Extracted date as answer
+4. Show the validated date
+
+</details>
+
+### Input and code
+
+[![Sample receipt dated 2026-12-09 with a total of KRW 12,000](/diary/assets/labs/openai-intro/receipt.jpg)](/diary/assets/labs/openai-intro/receipt.jpg)
+
+```json
+{
+  "role": "user",
+  "content": [
+    {
+      "type": "text",
+      "text": "What date is printed on the receipt?"
+    },
+    {
+      "type": "image_url",
+      "image_url": {
+        "url": "data:image/jpeg;base64,…"
+      }
+    }
+  ]
+}
+```
+
+### Example output
+
+```json
+{
+  "choices": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": "{\"answer\":\"The receipt is dated December 9, 2026.\"}"
+      }
+    }
+  ]
+}
+```
+
+## 3. Orchestration: order extraction, calculation, and display
+
+This mode calls the model once. The model extracts the date, line amounts and printed total. The server adds ₩7,200 and ₩4,800 and compares the calculation with the printed total. Unreadable values are left unknown.
+
+[![Sequence diagram: orchestration, top to bottom](/diary/assets/labs/openai-intro/3-orchestration-en.svg)](/diary/assets/labs/openai-intro/3-orchestration-en.svg)
+
+<details><summary>Read the sequence as text</summary>
+
+1. Photo and request to verify the total
+2. Photo + receipt_fields schema
+3. Date, line amounts and printed total
+4. Validate values, add amounts, compare
+5. Show the calculated and printed totals
+
+</details>
+
+### Input and code
+
+```js
+// lessons.mjs, after validating the model’s receipt_fields JSON
+const extracted = { receipt_date: "2026-12-09",
+  line_amounts: [7200, 4800], printed_total: 12000 };
+const checked = verifyReceipt(extracted, today);
+return { extracted, ...checked };
+```
+
+### Example output
+
+```json
+{
+  "receipt_date": "2026-12-09",
+  "printed_total": 12000,
+  "calculated_total": 12000,
+  "date_matches": true,
+  "total_matches": true
+}
+```
+
+## 4. Tool Calling: execute a requested function and return its result
+
+The model requests `sum_amounts` with the values to add. The server runs the function and returns its result using the same call ID. In the next `messages` array, include the previous assistant tool call before the `role: "tool"` message.
+
+[![Sequence diagram: tool-calling, top to bottom](/diary/assets/labs/openai-intro/4-tool-calling-en.svg)](/diary/assets/labs/openai-intro/4-tool-calling-en.svg)
+
+<details><summary>Read the sequence as text</summary>
+
+1. “Add 7,200 and 4,800 won”
+2. ① Question + sum_amounts definition
+3. tool_calls: call ID and arguments
+4. Validate input, then add the amounts
+5. ② Assistant call + tool result with same ID
+6. Schema-matched answer and total
+7. Check total and display the answer
+
+</details>
+
+### Input and code
+
+```json
+{
+  "choices": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_lab_1",
+            "type": "function",
+            "function": {
+              "name": "sum_amounts",
+              "arguments": "{\"amounts\":[7200,4800]}"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
+```
+
+```js
+// Server: append this after the assistant message with tool_calls.
+const toolMessage = {
+  role: "tool",
+  tool_call_id: call.id,
+  content: JSON.stringify({ total: 12000 }),
+};
+const nextMessages = [...messages, assistant, toolMessage];
+```
+
+### Example output
+
+```json
+{
+  "choices": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": "{\"answer\":\"The total is 12,000 won.\",\"total\":12000}"
+      }
+    }
+  ]
+}
+```
+
+## 5. Putting it together: verify a receipt and return structured JSON
+
+Ask whether the receipt was issued today and whether the amount adds up. First, the model reads the photo and requests `verify_receipt`. The server checks the Korea date and total. The second model call uses the verified facts to write the required JSON. The server checks both the shape and the facts. The example fixes the date to 2026-12-09; the running app uses the actual Korea date.
+
+[![Sequence diagram: receipt, top to bottom](/diary/assets/labs/openai-intro/5-receipt-en.svg)](/diary/assets/labs/openai-intro/5-receipt-en.svg)
+
+<details><summary>Read the sequence as text</summary>
+
+1. Receipt and date/total question
+2. ① Image, question and verify_receipt
+3. tool_calls: date, line amounts, printed total
+4. Compare Korea date and calculated total
+5. ② Matching tool result + final JSON Schema
+6. Answer with date, totals and check results
+7. Verify format and server facts, then display
+
+</details>
+
+### Input and code
+
+```js
+// The server uses this format for the final model response.
+response_format: {
+  type: "json_schema",
+  json_schema: { name: "receipt_answer", strict: true, schema: receiptOutput }
+}
+```
+
+### Example output
+
+```json
+{
+  "answer": "The date and total match. The calculated total is 12,000 won.",
+  "receipt_date": "2026-12-09",
+  "printed_total": 12000,
+  "calculated_total": 12000,
+  "date_matches": true,
+  "total_matches": true
+}
+```
+
+### Official docs
+
+[Chat Completions](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create) · [Images and vision](https://developers.openai.com/api/docs/guides/images-vision) · [Function calling](https://developers.openai.com/api/docs/guides/function-calling) · [Structured outputs](https://developers.openai.com/api/docs/guides/structured-outputs)
