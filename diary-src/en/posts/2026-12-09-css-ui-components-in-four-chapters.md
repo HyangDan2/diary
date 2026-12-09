@@ -1,48 +1,56 @@
 ---
-title: "CSS, UI, and Components in Four Diagrams"
+title: "When a mobile toolbar cuts off its last button"
 date: 2026-12-09T10:20:00+09:00
 category: Notes
-summary: "Making one screen needs less CSS than it looks. Four diagrams — the skeleton, the box and its tokens, the components, the responsive fold — with two or three lines each."
+summary: "At 390px, a long filename pushes Export off screen. Here are four checks for the same editor: layout, spacing, focus, and what to keep visible."
 tags: [css, ui, components, layout, responsive, design-tokens, notes]
 lang: en
 translationKey: notes-css-ui-components-four-chapters
 layout: post
 ---
 
-Earlier I wrote the [web UI, CSS and layout glossary](/diary/en/posts/2026-11-20-web-ui-css-layout-glossary/) in eight groups. It works as a dictionary, but it is long to keep open while drawing a new screen.
+A toolbar can look fine on a desktop and lose its **Export** button on a phone. Put a long filename in the editor and the button may be pushed off the right edge. Before shrinking the text or hiding horizontal overflow, decide which element is supposed to give up space.
 
-So this is the same material as four diagrams. Two or three lines each.
+Here is the order I would check in a sample editor. The numbers in the diagrams are examples, not defaults for every screen.
 
-## 1. The skeleton — Grid · Flex · spacing
+## 1. Grid for the workspace, Flex for the toolbar
 
-A topbar, a rail, a main area and a utility bar cover most screens. Inside main, Grid decides the cells; a single row — a toolbar, a line of buttons — is Flex sharing what is left. There are only three kinds of space. Margin outside, Padding inside, Gap between children.
+Use Grid for the sidebar and workspace. Giving the workspace a `minmax(0, 1fr)` track lets it shrink even when its contents are wide. Inside the toolbar, let the filename take the remaining space and keep the Export button at its natural width.
 
-[![Topbar, rail, main and utility bar, with Grid, Flex and the 24, 20 and 16 spaces](/diary/assets/images/en/2026-12-09-css-ui-1-layout.png)](/diary/assets/images/en/2026-12-09-css-ui-1-layout.png)
+```css
+.toolbar { display: flex; align-items: center; gap: 8px; }
+.file-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.export-button { flex: none; }
+```
 
-*Gap only sits between children. Padding 20 inside the card, Gap 16 between cards.*
+Truncate the label, not the filename. Keep the full name available in the editor or file details. Only adjust outer spacing once the right element is shrinking.
 
-## 2. The box and its tokens — Color · Radius · Shadow
+[![Grid divides the workspace and Flex arranges the controls in one row](/diary/assets/images/en/2026-12-09-css-ui-1-layout.png)](/diary/assets/images/en/2026-12-09-css-ui-1-layout.png)
 
-The width includes the border (`box-sizing: border-box`). Outside in: space, border, space, content. Colours are not hex in the code — they are `--bg`, `--surface`, `--text`, `--accent`. Four radii and three shadow steps are enough.
+## 2. Is the space inside the button or between buttons?
 
-[![The four layers of the box model, colour tokens, radii and elevation steps](/diary/assets/images/en/2026-12-09-css-ui-2-box-tokens.png)](/diary/assets/images/en/2026-12-09-css-ui-2-box-tokens.png)
+Use `padding` inside a button, `gap` between buttons, and `margin` between the toolbar and another block. A 44px border-box button with 10px padding and a 1px border on each side has 22px left for its contents. Check that arithmetic before shrinking an icon.
 
-*Name tokens by role. `--accent` outlives `--purple-500`.*
+For colour, give the workspace and button surfaces different roles such as `--bg` and `--surface`. The dark-theme change belongs in the token values, rather than in scattered overrides for individual buttons.
 
-## 3. Component anatomy — Button · Card · Input · Modal
+[![The layers of the box model and examples of colour, radius and elevation tokens](/diary/assets/images/en/2026-12-09-css-ui-2-box-tokens.png)](/diary/assets/images/en/2026-12-09-css-ui-2-box-tokens.png)
 
-A button is padding and radius; its states change colour and shadow, never size. A card is title, body and action with one padding value. An input is 44px tall with 16px text, and focus is a ring rather than a thicker border. A modal is a scrim, a rounded corner and the highest shadow.
+## 3. Keep focus visible without moving the row
 
-[![Button, card, input and modal: internal padding and the states inside](/diary/assets/images/en/2026-12-09-css-ui-3-components.png)](/diary/assets/images/en/2026-12-09-css-ui-3-components.png)
+Changing a 1px border to 3px on focus can change the arrangement around a button. Leave its border width alone and give `:focus-visible` an outline. If Export opens a modal, check that closing it returns keyboard focus to Export. An icon-only button still needs an accessible name.
 
-*States move colour and shadow. The box stays the same size.*
+[![The parts of a button, card, input and modal](/diary/assets/images/en/2026-12-09-css-ui-3-components.png)](/diary/assets/images/en/2026-12-09-css-ui-3-components.png)
 
-## 4. Responsive — Mobile ↔ Desktop
+## 4. Find the width where it stops fitting
 
-As the width shrinks, three columns become two, then one. The rail becomes a drawer, and the top navigation moves to a bottom bar. The breakpoint is not a device name — it is the width where the layout breaks. 1024px and 640px cover most of it.
+Start at 390px and work down to 320px. Try a long filename, real localised labels, and larger text. When room runs out, move secondary actions into **More** before hiding the control that completes the job. Use the width where that change becomes necessary as the breakpoint.
 
-[![Desktop, tablet and mobile: how columns and navigation fold](/diary/assets/images/en/2026-12-09-css-ui-4-responsive.png)](/diary/assets/images/en/2026-12-09-css-ui-4-responsive.png)
+[![An example of how columns and navigation change with width](/diary/assets/images/en/2026-12-09-css-ui-4-responsive.png)](/diary/assets/images/en/2026-12-09-css-ui-4-responsive.png)
 
-*Devices multiply; widths do not. Two breakpoints, two rules.*
-
-With names for the parts, the notes get shorter. "Gap 16 between cards, shadow 2" is the whole fix.
+That gives a useful acceptance check: **At 390px, only the filename truncates. Export stays visible, and tabbing through the toolbar does not move the buttons.** For viewport height and safe areas, see the [UI and CSS glossary](/diary/en/posts/2026-11-20-web-ui-css-layout-glossary/).
