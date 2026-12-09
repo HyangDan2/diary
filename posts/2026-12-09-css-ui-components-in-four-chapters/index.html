@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FAFAFD">
+    <title>CSS·UI·컴포넌트, 네 장으로 끝내기 · HD2&#39;s Diary</title>
+    <meta name="description" content="화면 하나 만드는 데 필요한 CSS는 생각보다 적습니다. 뼈대, 상자와 토큰, 컴포넌트 해부, 반응형 — 네 장으로 줄이고 글은 그림 옆에 두 줄만 남겼습니다.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="HD2Lab · HD2&#39;s Diary">
+    <meta property="og:title" content="CSS·UI·컴포넌트, 네 장으로 끝내기 · HD2&#39;s Diary">
+    <meta property="og:description" content="화면 하나 만드는 데 필요한 CSS는 생각보다 적습니다. 뼈대, 상자와 토큰, 컴포넌트 해부, 반응형 — 네 장으로 줄이고 글은 그림 옆에 두 줄만 남겼습니다.">
+    <meta property="og:image" content="https://hyangdan2.github.io/diary/assets/og-image.png?v=20261121-diary">
+    <meta property="og:image:secure_url" content="https://hyangdan2.github.io/diary/assets/og-image.png?v=20261121-diary">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="HD2Lab · HD2&#39;s Diary — build log: what I made, and what broke.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="CSS·UI·컴포넌트, 네 장으로 끝내기 · HD2&#39;s Diary">
+    <meta name="twitter:description" content="화면 하나 만드는 데 필요한 CSS는 생각보다 적습니다. 뼈대, 상자와 토큰, 컴포넌트 해부, 반응형 — 네 장으로 줄이고 글은 그림 옆에 두 줄만 남겼습니다.">
+    <meta name="twitter:image" content="https://hyangdan2.github.io/diary/assets/og-image.png?v=20261121-diary">
+    <meta name="twitter:image:alt" content="HD2Lab · HD2&#39;s Diary — build log: what I made, and what broke.">
+    <link rel="icon" type="image/svg+xml" href="/diary/assets/favicon.svg?v=20261116-softiris">
+    <link rel="icon" type="image/png" sizes="32x32" href="/diary/assets/favicon-32x32.png?v=20261116-softiris">
+    <link rel="apple-touch-icon" sizes="180x180" href="/diary/assets/apple-touch-icon.png?v=20261106">
+    
+    <link rel="alternate" hreflang="ko" href="/diary/posts/2026-12-09-css-ui-components-in-four-chapters/">
+    <link rel="alternate" hreflang="en" href="/diary/en/posts/2026-12-09-css-ui-components-in-four-chapters/">
+    <link rel="alternate" hreflang="x-default" href="/diary/posts/2026-12-09-css-ui-components-in-four-chapters/">
+    <script>try{var h=localStorage.getItem('hd2-theme');document.documentElement.setAttribute('data-theme',h==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
+    <link rel="stylesheet" href="/diary/assets/hd2-theme.css?v=20261124-slide">
+    <script src="/diary/assets/hd2-theme.js?v=20261124-slide" defer></script>
+    <link rel="stylesheet" href="/diary/assets/diary.css?v=20261124-slide">
+    <link rel="stylesheet" href="/diary/assets/hd2-share.css?v=20261124-slide">
+    <script data-goatcounter="https://hd2lab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="page-posts-2026-12-09-css-ui-components-in-four-chapters">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="/diary/" aria-label="HD2&#39;s Diary home">
+                <span class="mark" aria-hidden="true"></span>
+                <span class="brand-name">HD2Lab</span>
+                <em>HD2&#39;s Diary</em>
+            </a>
+            
+            
+            
+            <nav class="header-nav" aria-label="Hub categories">
+                <a class="nav-tab" href="https://hyangdan2.github.io/">Web-HQ</a>
+                <div class="nav-dropdown" data-nav-group="apps">
+                    <a class="nav-tab nav-dropdown-trigger" href="https://hyangdan2.github.io/ApplicationHub/">Apps<span class="nav-caret" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" focusable="false"><path d="M1.8 3.5 5 6.7l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                    <div class="nav-dropdown-panel">
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0002/">Midpoint</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/AGPilot0007/">Film Studio</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0003/">Shutterplate</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0006/">DOS Player</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0018/">Statelia</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0008/">HD2Markdown Viewer</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/EDPilot0001/">Machine Learning Lab</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0011/">CinePlate</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0012/">ObjectLens</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0013/">CodePlayground</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0014/">SlideDeck</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/PKPilot0015/">FrameBuilder</a>
+                    </div>
+                </div>
+                <div class="nav-dropdown" data-nav-group="play">
+                    <a class="nav-tab nav-dropdown-trigger" href="https://hyangdan2.github.io/GameHub/">Play<span class="nav-caret" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" focusable="false"><path d="M1.8 3.5 5 6.7l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                    <div class="nav-dropdown-panel">
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/AGPilot0001/">VALKYRIE EIRA</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/CDXPilot0004/">Particle Beat</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/CDXPilot0005/">VALKYRIE</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/CDXPilot0006/">ChibiLink</a>
+                    </div>
+                </div>
+                <a class="nav-tab" href="https://hyangdan2.github.io/TechnicalHub/">Tech</a>
+                <div class="nav-dropdown" data-nav-group="diary">
+                    <a class="nav-tab nav-dropdown-trigger is-current" href="https://hyangdan2.github.io/diary/" aria-current="page">Diary<span class="nav-caret" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" focusable="false"><path d="M1.8 3.5 5 6.7l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                    <div class="nav-dropdown-panel">
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/diary/categories/devlog/">Devlog</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/diary/categories/architecture/">Architecture</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/diary/categories/troubleshooting/">Troubleshooting</a>
+                        <a class="nav-dropdown-link is-current" href="https://hyangdan2.github.io/diary/categories/notes/" aria-current="page">Notes</a>
+                    </div>
+                </div>
+                <div class="nav-dropdown" data-nav-group="info">
+                    <a class="nav-tab nav-dropdown-trigger" href="https://hyangdan2.github.io/InformationHub/">Info<span class="nav-caret" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" focusable="false"><path d="M1.8 3.5 5 6.7l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                    <div class="nav-dropdown-panel">
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/InformationHub/china-ai/">China AI</a>
+                        <a class="nav-dropdown-link" href="https://hyangdan2.github.io/InformationHub/us-markets/">US Markets</a>
+                    </div>
+                </div>
+                <a class="nav-tab" href="https://hyangdan2.github.io/about/">About</a>
+            </nav>
+            <div class="header-actions">
+                <span class="theme-slot" data-hd2-theme-slot></span>
+                <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="drawer-backdrop" hidden></div>
+    <aside id="mobile-drawer" class="mobile-drawer" aria-label="Hub navigation" aria-hidden="true">
+        <div class="drawer-head">
+            <span class="drawer-title"><span class="mark mark-sm" aria-hidden="true"></span><span>Navigation</span></span>
+            <button class="drawer-close" type="button" aria-label="Close menu">&times;</button>
+        </div>
+        <nav class="drawer-list" aria-label="Hub categories">
+            <a class="drawer-item" href="https://hyangdan2.github.io/">Web-HQ</a>
+            <div class="drawer-group" data-drawer-group="apps">
+                <div class="drawer-row">
+                    <a class="drawer-item" href="https://hyangdan2.github.io/ApplicationHub/">Apps</a>
+                    <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="drawer-apps-sub" aria-label="Apps">
+                        <span class="drawer-caret" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" focusable="false"><path d="M3.5 5.75 8 10.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </button>
+                </div>
+                <div class="drawer-sub" id="drawer-apps-sub">
+                    <div class="drawer-sub-inner">
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0002/">Midpoint</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/AGPilot0007/">Film Studio</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0003/">Shutterplate</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0006/">DOS Player</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0018/">Statelia</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0008/">HD2Markdown Viewer</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/EDPilot0001/">Machine Learning Lab</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0011/">CinePlate</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0012/">ObjectLens</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0013/">CodePlayground</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0014/">SlideDeck</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/PKPilot0015/">FrameBuilder</a>
+                    </div>
+                </div>
+            </div>
+            <div class="drawer-group" data-drawer-group="play">
+                <div class="drawer-row">
+                    <a class="drawer-item" href="https://hyangdan2.github.io/GameHub/">Play</a>
+                    <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="drawer-play-sub" aria-label="Play">
+                        <span class="drawer-caret" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" focusable="false"><path d="M3.5 5.75 8 10.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </button>
+                </div>
+                <div class="drawer-sub" id="drawer-play-sub">
+                    <div class="drawer-sub-inner">
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/AGPilot0001/">VALKYRIE EIRA</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/CDXPilot0004/">Particle Beat</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/CDXPilot0005/">VALKYRIE</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/CDXPilot0006/">ChibiLink</a>
+                    </div>
+                </div>
+            </div>
+            <a class="drawer-item" href="https://hyangdan2.github.io/TechnicalHub/">Tech</a>
+            
+            <div class="drawer-group is-open" data-drawer-group="diary">
+                <div class="drawer-row">
+                    <a class="drawer-item is-current" href="https://hyangdan2.github.io/diary/" aria-current="page">Diary</a>
+                    <button class="drawer-toggle" type="button" aria-expanded="true" aria-controls="drawer-diary-sub" aria-label="Diary sections">
+                        <span class="drawer-caret" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" focusable="false"><path d="M3.5 5.75 8 10.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </button>
+                </div>
+                <div class="drawer-sub" id="drawer-diary-sub">
+                    <div class="drawer-sub-inner">
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/diary/categories/devlog/">Devlog</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/diary/categories/architecture/">Architecture</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/diary/categories/troubleshooting/">Troubleshooting</a>
+                        <a class="drawer-subitem is-current" href="https://hyangdan2.github.io/diary/categories/notes/" aria-current="page">Notes</a>
+                    </div>
+                </div>
+            </div>
+            <div class="drawer-group" data-drawer-group="info">
+                <div class="drawer-row">
+                    <a class="drawer-item" href="https://hyangdan2.github.io/InformationHub/">Info</a>
+                    <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="drawer-info-sub" aria-label="Info sections">
+                        <span class="drawer-caret" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" focusable="false"><path d="M3.5 5.75 8 10.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </button>
+                </div>
+                <div class="drawer-sub" id="drawer-info-sub">
+                    <div class="drawer-sub-inner">
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/InformationHub/china-ai/">China AI</a>
+                        <a class="drawer-subitem" href="https://hyangdan2.github.io/InformationHub/us-markets/">US Markets</a>
+                    </div>
+                </div>
+            </div>
+            <a class="drawer-item" href="https://hyangdan2.github.io/about/">About</a>
+        </nav>
+    </aside>
+
+    <main id="main">
+        
+
+<article class="post shell">
+    <div class="page-top">
+        <nav class="crumbs" aria-label="Breadcrumb">
+            <a href="/diary/">Diary</a>
+            <span aria-hidden="true">/</span>
+            <a href="/diary/categories/notes/">Notes</a>
+        </nav>
+        
+<nav class="lang-switch" aria-label="언어">
+    <a class="lang-switch-item is-active" href="/diary/posts/2026-12-09-css-ui-components-in-four-chapters/" hreflang="ko" lang="ko" aria-current="true">KO</a>
+    <a class="lang-switch-item" href="/diary/en/posts/2026-12-09-css-ui-components-in-four-chapters/" hreflang="en" lang="en">EN</a>
+</nav>
+
+    </div>
+
+    <header class="post-header">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Notes · 2026.12.09</p>
+        <h1>CSS·UI·컴포넌트, 네 장으로 끝내기</h1>
+        <p class="post-summary">화면 하나 만드는 데 필요한 CSS는 생각보다 적습니다. 뼈대, 상자와 토큰, 컴포넌트 해부, 반응형 — 네 장으로 줄이고 글은 그림 옆에 두 줄만 남겼습니다.</p>
+        <div class="post-meta">
+            <span class="badge">Notes</span>
+            
+            <time datetime="2026-12-09">2026년 12월 9일</time>
+            <span>1분 읽기</span>
+            
+            
+            
+            <span class="post-tags">
+                <span class="tag">#css</span><span class="tag">#ui</span><span class="tag">#components</span><span class="tag">#layout</span><span class="tag">#responsive</span><span class="tag">#design-tokens</span><span class="tag">#notes</span>
+            </span>
+            
+        </div>
+    </header>
+
+    <div class="md-body post-content">
+        <p>앞서 <a href="/diary/posts/2026-11-20-web-ui-css-layout-glossary/">웹 UI·CSS·레이아웃 용어 정리</a>를 여덟 묶음으로 길게 써 두었다. 찾아볼 때는 쓸 만했지만, 새 화면을 그릴 때 옆에 펴 두기에는 길었다.</p>
+<p>그래서 그림 위주로 네 장만 남겼다. 장마다 글은 두세 줄이다.</p>
+<h2>1장. 화면의 뼈대 — Grid · Flex · 여백</h2>
+<p>Topbar·Rail·Main·Utility bar, 이 네 구역이면 대부분의 화면이 된다. Main 안쪽은 Grid가 칸을 정하고, 툴바와 버튼 줄처럼 한 줄짜리는 Flex가 남는 공간을 나눈다. 여백은 셋뿐이다. 바깥은 Margin, 안쪽은 Padding, 자식 사이는 Gap.</p>
+<p><a href="/diary/assets/images/2026-12-09-css-ui-1-layout.png"><img src="/diary/assets/images/2026-12-09-css-ui-1-layout.png" alt="Topbar·Rail·Main·Utility bar 네 구역과 Grid·Flex, 그리고 24·20·16 간격"></a></p>
+<p><em>Gap은 자식 사이에만 생긴다. 카드 안쪽은 Padding 20, 카드 사이는 Gap 16.</em></p>
+<h2>2장. 상자와 토큰 — Color · Radius · Shadow</h2>
+<p>폭은 테두리까지 포함한다(<code>box-sizing: border-box</code>). 바깥에서 안으로 여백, 테두리, 여백, 내용 순서다. 색은 hex로 쓰지 말고 <code>--bg</code>·<code>--surface</code>·<code>--text</code>·<code>--accent</code> 네 이름으로 부른다. 모서리는 4·10·16, 그림자는 3단계면 충분하다.</p>
+<p><a href="/diary/assets/images/2026-12-09-css-ui-2-box-tokens.png"><img src="/diary/assets/images/2026-12-09-css-ui-2-box-tokens.png" alt="박스 모델의 네 겹과 색 토큰·모서리·그림자 단계"></a></p>
+<p><em>토큰 이름은 역할로 짓는다. <code>--purple-500</code>보다 <code>--accent</code>가 오래 간다.</em></p>
+<h2>3장. 컴포넌트 해부 — Button · Card · Input · Modal</h2>
+<p>버튼은 Padding과 Radius로 만들고, 상태는 색과 그림자만 바꾼다. 카드는 제목·내용·액션 세 층에 여백 한 값. 입력은 높이 44px, 글자 16px, 포커스는 테두리가 아니라 링으로 보여 준다. 모달은 스크림과 둥근 모서리, 가장 높은 그림자.</p>
+<p><a href="/diary/assets/images/2026-12-09-css-ui-3-components.png"><img src="/diary/assets/images/2026-12-09-css-ui-3-components.png" alt="Button·Card·Input·Modal의 내부 여백과 상태 구조"></a></p>
+<p><em>상태가 바뀌어도 크기는 그대로다. 눌리는 느낌은 색과 그림자가 만든다.</em></p>
+<h2>4장. 반응형 — Mobile ↔ Desktop</h2>
+<p>폭이 줄면 3열이 2열, 다시 1열로 접힌다. Rail은 드로워로, 하단 내비는 하단 바로 바뀐다. 기준은 기기 이름이 아니라 레이아웃이 깨지는 폭이다. 1024px과 640px, 두 개면 대부분 끝난다.</p>
+<p><a href="/diary/assets/images/2026-12-09-css-ui-4-responsive.png"><img src="/diary/assets/images/2026-12-09-css-ui-4-responsive.png" alt="Desktop·Tablet·Mobile 세 폭에서 열과 내비게이션이 접히는 흐름"></a></p>
+<p><em>기기 이름으로 나누면 기기가 늘 때마다 규칙도 는다. 폭으로 나누면 두 줄에서 끝난다.</em></p>
+<p>이름이 있으면 지시가 짧아진다. &quot;카드 Gap 16, 그림자 2로&quot; 한 줄이면 수정은 한 번에 끝난다.</p>
+
+    </div>
+
+    <nav class="post-nav" aria-label="Post navigation">
+        <a class="post-nav-item" href="/diary/">
+            <span class="post-nav-label">Diary</span>
+            <strong>전체 글 목록</strong>
+        </a>
+        <a class="post-nav-item" href="/diary/categories/notes/">
+            <span class="post-nav-label">Category</span>
+            <strong>Notes</strong>
+        </a>
+    </nav>
+
+    
+    <nav class="post-pager" aria-label="Previous and next posts">
+        <span class="pager-item pager-empty" aria-hidden="true"></span>
+        
+        <a class="pager-item pager-older" href="/diary/posts/2026-12-09-llm-app-in-five-chapters/">
+            <span>이전 글 →</span>
+            <strong>그림 다섯 장으로 보는 LLM 앱: 대화 · 사진 · 도구 · 루프</strong>
+        </a>
+        
+    </nav>
+    
+</article>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>© 2026 HD2Lab</span>
+            <span class="footer-note">++ BUILD NOTES ++ KEEP SHIPPING ++</span>
+            <span class="visit-badge" data-visit-badge hidden>
+                <svg class="visit-eye" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.7 8S3.9 4.1 8 4.1 14.3 8 14.3 8 12.1 11.9 8 11.9 1.7 8 1.7 8Z"/><circle cx="8" cy="8" r="1.9"/></svg>
+                <span>Today <b class="visit-num" data-visit-today>—</b></span>
+                <span class="visit-sep" aria-hidden="true">·</span>
+                <span>Total <b class="visit-num" data-visit-total>—</b></span>
+            </span>
+            <a href="/">Web-HQ <span aria-hidden="true">↗</span></a>
+        </div>
+    </footer>
+    
+    <button class="hd2-share-fab" type="button" data-hd2-share
+            aria-label="이 페이지 링크 공유"
+            title="이 페이지 링크 공유"
+            data-copied-ko="링크가 복사되었어요" data-copied-en="Link copied"
+            data-failed-ko="링크를 복사하지 못했어요" data-failed-en="Could not copy the link">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+            <path d="M15.3 6.35 8.7 10.05M8.7 13.95l6.6 3.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            <circle cx="18" cy="5.2" r="2.7" fill="currentColor"/>
+            <circle cx="6" cy="12" r="2.7" fill="currentColor"/>
+            <circle cx="18" cy="18.8" r="2.7" fill="currentColor"/>
+        </svg>
+    </button>
+    <div class="hd2-share-toast" data-hd2-share-toast role="status" aria-live="polite"></div>
+    <script src="/diary/assets/hd2-share.js?v=20261124-slide" defer></script>
+    <script src="/diary/assets/visit-badge.js?v=20261120-visits" defer></script>
+    
+    <script src="/diary/assets/diary-nav.js?v=20261121-nav15" defer></script>
+    <script src="https://hyangdan2.github.io/nav-catalog.js?v=20261128" defer></script>
+</body>
+</html>
