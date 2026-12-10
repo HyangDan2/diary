@@ -10,21 +10,10 @@ pageScript: "/assets/diary-search.js"
 {% set posts = collections.diaryPosts %}
 {% set categories = collections.diaryCategories %}
 {% set recent = posts.slice(0, 5) %}
-{% set latest = posts[0] or null %}
 
-{#- The home page is the list: a short header, the search field, the newest notes, and the
-    categories underneath the list as one row of filters. -#}
-<section class="page-hero shell" aria-labelledby="diary-title">
-    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>HD2Lab / Diary</p>
-    <h1 id="diary-title">Recent notes.</h1>
-    <p class="page-hero-lede">Where fleeting ideas find a gentler place to rest.</p>
-    <div class="page-hero-meta">
-        <span class="badge">{{ posts | length }} post{% if posts | length != 1 %}s{% endif %}</span>
-        <span class="badge">{{ categories | length }} categor{% if categories | length != 1 %}ies{% else %}y{% endif %}</span>
-        {% if latest %}<span>Last update {{ latest.date | displayDate }}</span>{% endif %}
-    </div>
-</section>
-
+{#- The home page is the list and nothing else: the search field sits directly under the
+    global navigation, the newest notes follow, and the categories close the list as one
+    row of filters. No hero block. -#}
 <section class="recent shell" id="recent" aria-label="Recent notes">
     {% if posts | length %}
         {{ search.searchBar({ mode: 'home', lang: 'en', total: posts | length, placeholder: 'Search titles · summaries · tags (try: git, exif, ci)' }) }}

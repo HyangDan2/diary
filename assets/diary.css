@@ -578,7 +578,7 @@ body.drawer-open .hd2-share-fab { opacity: 0; pointer-events: none; }
 [data-theme="dark"] .brand em { border-left-color: #344472; }
 /* the accent is a pale lavender in this palette, so ink sits on it, not paper */
 [data-theme="dark"] .skip-link,
-[data-theme="dark"] .button-primary,
+[data-theme="dark"] .button-primary { background: #344472; }
 [data-theme="dark"] .md-body .code-block code { color: #C6D0E9; }
 [data-theme="dark"] .md-body .code-block::after { box-shadow: 12px 0 0 #344472, 24px 0 0 #344472; }
 /* highlight.js — retuned for a navy ground */
