@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#FAFAFD">
-    <title>영수증 한 장으로 따라가는 LLM 앱의 도구 호출 · HD2&#39;s Diary</title>
-    <meta name="description" content="영수증 사진을 올려 “오늘 산 거 맞아? 합계도 맞아?”라고 물었다. 사진과 대화는 모델에 어떻게 넘어가고, 날짜 조회와 계산은 어디서 실행될까?">
+    <title>OpenAI로 LLM 앱 만들기: 질문부터 도구 호출까지 · HD2&#39;s Diary</title>
+    <meta name="description" content="채팅, 사진 입력, 작업 순서, 도구 호출을 실제 OpenAI 요청·응답으로 따라간다. 영수증 한 장을 검산하며 브라우저·서버·모델이 맡는 일을 다이어그램으로 확인한다.">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="HD2Lab · HD2&#39;s Diary">
-    <meta property="og:title" content="영수증 한 장으로 따라가는 LLM 앱의 도구 호출 · HD2&#39;s Diary">
-    <meta property="og:description" content="영수증 사진을 올려 “오늘 산 거 맞아? 합계도 맞아?”라고 물었다. 사진과 대화는 모델에 어떻게 넘어가고, 날짜 조회와 계산은 어디서 실행될까?">
+    <meta property="og:title" content="OpenAI로 LLM 앱 만들기: 질문부터 도구 호출까지 · HD2&#39;s Diary">
+    <meta property="og:description" content="채팅, 사진 입력, 작업 순서, 도구 호출을 실제 OpenAI 요청·응답으로 따라간다. 영수증 한 장을 검산하며 브라우저·서버·모델이 맡는 일을 다이어그램으로 확인한다.">
     <meta property="og:image" content="https://hyangdan2.github.io/diary/assets/og-image.png?v=20261121-diary">
     <meta property="og:image:secure_url" content="https://hyangdan2.github.io/diary/assets/og-image.png?v=20261121-diary">
     <meta property="og:image:type" content="image/png">
@@ -17,8 +17,8 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="HD2Lab · HD2&#39;s Diary — build log: what I made, and what broke.">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="영수증 한 장으로 따라가는 LLM 앱의 도구 호출 · HD2&#39;s Diary">
-    <meta name="twitter:description" content="영수증 사진을 올려 “오늘 산 거 맞아? 합계도 맞아?”라고 물었다. 사진과 대화는 모델에 어떻게 넘어가고, 날짜 조회와 계산은 어디서 실행될까?">
+    <meta name="twitter:title" content="OpenAI로 LLM 앱 만들기: 질문부터 도구 호출까지 · HD2&#39;s Diary">
+    <meta name="twitter:description" content="채팅, 사진 입력, 작업 순서, 도구 호출을 실제 OpenAI 요청·응답으로 따라간다. 영수증 한 장을 검산하며 브라우저·서버·모델이 맡는 일을 다이어그램으로 확인한다.">
     <meta name="twitter:image" content="https://hyangdan2.github.io/diary/assets/og-image.png?v=20261121-diary">
     <meta name="twitter:image:alt" content="HD2Lab · HD2&#39;s Diary — build log: what I made, and what broke.">
     <link rel="icon" type="image/svg+xml" href="/diary/assets/favicon.svg?v=20261116-softiris">
@@ -209,13 +209,13 @@
 
     <header class="post-header">
         <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Notes · 2026.12.09</p>
-        <h1>영수증 한 장으로 따라가는 LLM 앱의 도구 호출</h1>
-        <p class="post-summary">영수증 사진을 올려 “오늘 산 거 맞아? 합계도 맞아?”라고 물었다. 사진과 대화는 모델에 어떻게 넘어가고, 날짜 조회와 계산은 어디서 실행될까?</p>
+        <h1>OpenAI로 LLM 앱 만들기: 질문부터 도구 호출까지</h1>
+        <p class="post-summary">채팅, 사진 입력, 작업 순서, 도구 호출을 실제 OpenAI 요청·응답으로 따라간다. 영수증 한 장을 검산하며 브라우저·서버·모델이 맡는 일을 다이어그램으로 확인한다.</p>
         <div class="post-meta">
             <span class="badge">Notes</span>
             
             <time datetime="2026-12-09">2026년 12월 9일</time>
-            <span>1분 읽기</span>
+            <span>3분 읽기</span>
             
             
             
@@ -227,26 +227,216 @@
     </header>
 
     <div class="md-body post-content">
-        <p>영수증 사진을 올리고 **“오늘 산 거 맞아? 합계도 맞아?”**라고 묻는 작은 앱을 생각해 보자. 예시 영수증에는 12월 9일, 우유 2,400원 3개, 과일 4,800원, 결제액 12,000원이 찍혀 있다. 답을 하려면 사진을 읽고, 한국 시간으로 오늘 날짜를 확인하고, 항목을 다시 더해야 한다. 이 세 가지를 누가 맡는지 따라가면 앱의 구조가 보인다.</p>
-<h2>1. 사진 없이 시작하면: 앱이 맥락을 챙긴다</h2>
-<p>먼저 “어제 산 것도 포함해?”처럼 질문을 이어간다고 하자. 앱은 이번 질문에 필요한 앞 대화나 요약을 함께 제공한다. 기본적인 채팅 API 호출에서 모델이 앱의 대화 기록을 알아서 찾아 읽는 건 아니다. 그렇다고 모든 메시지를 매번 보낼 필요는 없다. 이 예에서는 앞서 정한 기준인 <strong>한국 시간</strong>과 지금 확인할 영수증이 남아 있어야 한다.</p>
-<p><strong>이번 요청에 남길 정보</strong>: 한국 시간 기준 · 방금 올린 사진 · 날짜와 합계 확인.</p>
-<h2>2. 사진을 붙이면: 읽은 값과 추정한 값을 구분한다</h2>
-<p>앱이 질문과 이미지를 함께 넘긴다. Chat Completions 형식의 한 예는 <code>content</code>에 텍스트와 <code>image_url</code> 항목을 함께 넣는 것이다. 사진에서 읽을 값은 날짜·단가·수량·찍힌 합계다. 수량이 흐려서 3인지 8인지 모르겠다면 합계로 역산해 단정하지 말고, 해당 줄을 다시 찍어 달라고 한다.</p>
-<p><strong>사진에서 읽은 값</strong>: 12월 9일 · 2,400원 × 3 · 4,800원 · 인쇄된 합계 12,000원.</p>
-<h2>3. 날짜와 계산은: 모델이 요청하고 앱이 실행한다</h2>
-<p>모델은 “서울의 오늘 날짜를 알려줘”라는 도구 호출을 요청할 수 있다. 앱은 허용한 도구인지, 시간대 인자가 맞는지 확인하고 실행한다. 덧셈도 같은 방식이다. 예시를 앱 내부 기록처럼 줄여 쓰면 이렇다.</p>
-<pre class="code-block" data-lang="text"><code class="hljs language-text">날짜 조회(Asia/Seoul)       → 12월 9일  [예시 실행일]
-합계 계산(2400 × 3 + 4800) → 12000원
+        <p>질문을 적고 사진을 올린 뒤, 답이 화면에 나오기까지 무슨 일이 일어날까? 작은 영수증 앱 하나로 따라가 본다. 코드가 어디로 데이터를 보내는지 헷갈리면 그림을 <strong>위에서 아래로</strong> 읽으면 된다. 화살표는 데이터가 이동하는 방향이고, 가운데 초록 상자는 서버 안에서 직접 하는 작업이다.</p>
+<p>이 글의 JSON과 화면 결과는 강의용 모의 응답으로 검증한 예시다. 다운로드한 앱은 키를 설정하면 OpenAI에 실제 요청한다. 사진은 가상 영수증이며 긴 Base64와 일부 공통 필드는 읽기 쉽게 생략했다.</p>
+<p><a href="/diary/assets/labs/openai-intro/openai-llm-lab.zip">Node.js 실습 앱 ZIP 받기</a></p>
+<p>Node.js 22 이상에서 ZIP을 풀고, 앱 폴더의 <code>.env</code>에 본인의 <code>OPENAI_API_KEY</code>를 넣는다. <code>node --env-file=.env server.mjs</code>로 실행하고 <code>http://127.0.0.1:8787/</code>을 연다. 키는 브라우저 코드나 GitHub에 넣지 않는다. 실제 요청에는 API 사용료가 발생할 수 있다.</p>
+<h2>1. Chat: 질문을 보내고 답을 화면에 표시하기</h2>
+<p>“샌드위치 한 개가 4,000원이야. 두 개면 얼마야?”를 입력한다. 서버는 <code>messages</code>에 질문을 넣고 OpenAI에 보낸다. 이어서 질문하면 답에 필요한 앞 대화도 넣을 수 있다. <code>choices[0].message.content</code>는 JSON <strong>문자열</strong>이라 앱 화면에 표시하기 전에 파싱한다.</p>
+<p><a href="/diary/assets/labs/openai-intro/1-chat-ko.svg"><img src="/diary/assets/labs/openai-intro/1-chat-ko.svg" alt="Chat · 질문이 답변으로 돌아오는 순서"></a></p>
+<details><summary>처리 순서 텍스트로 읽기</summary>
+<ol>
+<li>질문 + 앞 대화</li>
+<li>messages + JSON Schema</li>
+<li>message.content · 답변 JSON 문자열</li>
+<li>파싱하고 answer 검증</li>
+<li>result.answer · 화면에 답 표시</li>
+</ol>
+</details>
+<h3>입력과 코드</h3>
+<pre class="code-block" data-lang="js"><code class="hljs language-js"><span class="hljs-comment">// Server-side: openai.mjs</span>
+<span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&quot;https://api.openai.com/v1/chat/completions&quot;</span>, {
+  <span class="hljs-attr">method</span>: <span class="hljs-string">&quot;POST&quot;</span>,
+  <span class="hljs-attr">headers</span>: {
+    <span class="hljs-string">&quot;Content-Type&quot;</span>: <span class="hljs-string">&quot;application/json&quot;</span>,
+    <span class="hljs-title class_">Authorization</span>: <span class="hljs-string">&quot;Bearer &quot;</span> + apiKey,
+  },
+  <span class="hljs-attr">body</span>: <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>({
+    <span class="hljs-attr">model</span>: <span class="hljs-string">&quot;gpt-4.1-mini&quot;</span>,
+    <span class="hljs-attr">messages</span>: [{ <span class="hljs-attr">role</span>: <span class="hljs-string">&quot;user&quot;</span>, <span class="hljs-attr">content</span>: question }],
+    <span class="hljs-attr">response_format</span>: { <span class="hljs-attr">type</span>: <span class="hljs-string">&quot;json_schema&quot;</span>, <span class="hljs-attr">json_schema</span>: {
+      <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;chat_answer&quot;</span>, <span class="hljs-attr">strict</span>: <span class="hljs-literal">true</span>,
+      <span class="hljs-attr">schema</span>: {
+        <span class="hljs-attr">type</span>: <span class="hljs-string">&quot;object&quot;</span>, <span class="hljs-attr">properties</span>: { <span class="hljs-attr">answer</span>: { <span class="hljs-attr">type</span>: <span class="hljs-string">&quot;string&quot;</span> } },
+        <span class="hljs-attr">required</span>: [<span class="hljs-string">&quot;answer&quot;</span>], <span class="hljs-attr">additionalProperties</span>: <span class="hljs-literal">false</span>,
+      },
+    }},
+  }),
+});
+<span class="hljs-keyword">const</span> { choices } = <span class="hljs-keyword">await</span> response.<span class="hljs-title function_">json</span>();
+<span class="hljs-keyword">const</span> { answer } = <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">parse</span>(choices[<span class="hljs-number">0</span>].<span class="hljs-property">message</span>.<span class="hljs-property">content</span>);
+<span class="hljs-comment">// Browser: render the validated server result with textContent.</span>
 </code></pre>
-<p>찍힌 금액과 계산 결과를 비교할 때는 할인·세금·배송비처럼 영수증에 별도로 표시된 항목도 포함해야 한다. 이 예시에는 그런 항목이 없다고 가정했다.</p>
-<h2>4. 도구 실행 뒤에는: 어느 요청의 결과인지 붙여서 돌려준다</h2>
-<p>앱은 각 결과를 해당 도구 호출 ID에 대응시켜 모델에 넘긴다. 그다음 모델이 더 필요한 도구를 요청하거나 답을 작성한다. 앱은 반복 횟수와 실행 시간을 제한한다. 날짜 조회가 실패했다면 합계는 그대로 알려주되, 오늘 결제인지까지 확인했다고 쓰지 않는다.</p>
-<h2>5. 결과는 사용자가 검산할 수 있게 쓴다</h2>
-<blockquote>
-<p>영수증 날짜는 12월 9일이라 오늘 날짜와 같아요(한국 시간 기준). 우유 2,400원 × 3개와 과일 4,800원을 더하면 12,000원으로, 찍힌 합계와 일치해요.</p>
-</blockquote>
-<p>이 질문 하나만 처리한다면 사진에서 값을 읽은 뒤 날짜와 계산을 정해진 순서로 실행해도 된다. 도구를 고르고 반복하는 기능은 질문에 따라 확인할 항목이나 순서가 달라질 때 붙이는 편이 낫다.</p>
+<h3>응답 예시</h3>
+<pre class="code-block" data-lang="json"><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;choices&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;message&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;role&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;assistant&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;{\&quot;answer\&quot;:\&quot;두 개면 8,000원이에요.\&quot;}&quot;</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+<h2>2. Image: 질문과 영수증 사진을 함께 보내기</h2>
+<p>사진 한 장에서 날짜만 읽어 달라고 한다. <code>user</code> 메시지의 <code>content</code>에 질문과 사진을 나란히 넣는다. 실제 앱은 업로드한 사진을 데이터 URL로 만든다.</p>
+<p><a href="/diary/assets/labs/openai-intro/2-image-ko.svg"><img src="/diary/assets/labs/openai-intro/2-image-ko.svg" alt="Image · 사진과 질문이 함께 들어가는 순서"></a></p>
+<details><summary>처리 순서 텍스트로 읽기</summary>
+<ol>
+<li>질문 + 영수증 사진</li>
+<li>content에 text + image_url</li>
+<li>사진 속 날짜를 answer로 반환</li>
+<li>검증한 answer · 화면에 날짜 표시</li>
+</ol>
+</details>
+<h3>입력과 코드</h3>
+<p><a href="/diary/assets/labs/openai-intro/receipt.jpg"><img src="/diary/assets/labs/openai-intro/receipt.jpg" alt="실습용 가상 영수증 사진: 날짜 2026-12-09, 합계 12,000원"></a></p>
+<pre class="code-block" data-lang="json"><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;role&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;user&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;text&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;text&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;영수증에 적힌 날짜만 알려줘.&quot;</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;image_url&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;image_url&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;url&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;data:image/jpeg;base64,…&quot;</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+<h3>응답 예시</h3>
+<pre class="code-block" data-lang="json"><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;choices&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;message&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;role&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;assistant&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;{\&quot;answer\&quot;:\&quot;영수증 날짜는 2026년 12월 9일이에요.\&quot;}&quot;</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+<h2>3. Orchestration: 판독·계산·표시 순서를 앱에서 정하기</h2>
+<p>이 단계의 모델 호출은 한 번이다. 모델은 보이는 날짜, 품목별 금액, 인쇄 합계만 읽는다. 서버가 7,200원과 4,800원을 더하고 인쇄 합계와 비교한다. 미확인 값은 억지로 채우지 않는다.</p>
+<p><a href="/diary/assets/labs/openai-intro/3-orchestration-ko.svg"><img src="/diary/assets/labs/openai-intro/3-orchestration-ko.svg" alt="Orchestration · 앱이 정한 순서로 처리하기"></a></p>
+<details><summary>처리 순서 텍스트로 읽기</summary>
+<ol>
+<li>영수증 사진과 검산 요청</li>
+<li>사진 + receipt_fields 출력 규칙</li>
+<li>날짜 · 품목별 금액 · 인쇄 합계</li>
+<li>판독값 검증 → 합계 계산 → 비교</li>
+<li>날짜·계산 합계·인쇄 합계 표시</li>
+</ol>
+</details>
+<h3>입력과 코드</h3>
+<pre class="code-block" data-lang="js"><code class="hljs language-js"><span class="hljs-comment">// lessons.mjs, after validating the model’s receipt_fields JSON</span>
+<span class="hljs-keyword">const</span> extracted = { <span class="hljs-attr">receipt_date</span>: <span class="hljs-string">&quot;2026-12-09&quot;</span>,
+  <span class="hljs-attr">line_amounts</span>: [<span class="hljs-number">7200</span>, <span class="hljs-number">4800</span>], <span class="hljs-attr">printed_total</span>: <span class="hljs-number">12000</span> };
+<span class="hljs-keyword">const</span> checked = <span class="hljs-title function_">verifyReceipt</span>(extracted, today);
+<span class="hljs-keyword">return</span> { extracted, ...checked };
+</code></pre>
+<h3>응답 예시</h3>
+<pre class="code-block" data-lang="json"><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;receipt_date&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2026-12-09&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;printed_total&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">12000</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;calculated_total&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">12000</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;date_matches&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;total_matches&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+<h2>4. Tool Calling: 모델의 요청을 실행하고 결과 돌려주기</h2>
+<p>모델은 <code>sum_amounts</code>라는 함수 이름과 더할 값을 요청한다. 서버가 실제로 더하고, 그 값을 같은 호출 ID로 돌려준다. 다음 요청의 <code>messages</code>에는 이전 assistant의 도구 요청 뒤에 <code>role: &quot;tool&quot;</code> 메시지가 와야 한다.</p>
+<p><a href="/diary/assets/labs/openai-intro/4-tool-calling-ko.svg"><img src="/diary/assets/labs/openai-intro/4-tool-calling-ko.svg" alt="Tool Calling · 모델의 요청을 앱이 실행하는 순서"></a></p>
+<details><summary>처리 순서 텍스트로 읽기</summary>
+<ol>
+<li>“7,200원과 4,800원을 더해 줘”</li>
+<li>① 질문 + sum_amounts 도구 정의</li>
+<li>tool_calls · 호출 ID와 arguments</li>
+<li>입력 확인 → 앱이 12,000원 계산</li>
+<li>② assistant 호출 + 같은 ID의 tool 결과</li>
+<li>스키마에 맞춘 answer + total</li>
+<li>계산값 일치 확인 → 답 표시</li>
+</ol>
+</details>
+<h3>입력과 코드</h3>
+<pre class="code-block" data-lang="json"><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;choices&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;message&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;role&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;assistant&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">null</span></span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;tool_calls&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+          <span class="hljs-punctuation">{</span>
+            <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;call_lab_1&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;function&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;function&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+              <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;sum_amounts&quot;</span><span class="hljs-punctuation">,</span>
+              <span class="hljs-attr">&quot;arguments&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;{\&quot;amounts\&quot;:[7200,4800]}&quot;</span>
+            <span class="hljs-punctuation">}</span>
+          <span class="hljs-punctuation">}</span>
+        <span class="hljs-punctuation">]</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+<pre class="code-block" data-lang="js"><code class="hljs language-js"><span class="hljs-comment">// Server: append this after the assistant message with tool_calls.</span>
+<span class="hljs-keyword">const</span> toolMessage = {
+  <span class="hljs-attr">role</span>: <span class="hljs-string">&quot;tool&quot;</span>,
+  <span class="hljs-attr">tool_call_id</span>: call.<span class="hljs-property">id</span>,
+  <span class="hljs-attr">content</span>: <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>({ <span class="hljs-attr">total</span>: <span class="hljs-number">12000</span> }),
+};
+<span class="hljs-keyword">const</span> nextMessages = [...messages, assistant, toolMessage];
+</code></pre>
+<h3>응답 예시</h3>
+<pre class="code-block" data-lang="json"><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;choices&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;message&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;role&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;assistant&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;{\&quot;answer\&quot;:\&quot;합계는 12,000원이에요.\&quot;,\&quot;total\&quot;:12000}&quot;</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+<h2>5. 종합 예시: 날짜와 합계를 검증해 정해진 JSON으로 답 받기</h2>
+<p>“오늘 산 거야? 적힌 합계 맞아?”라고 묻는다. 첫 호출에서 모델이 사진을 읽고 <code>verify_receipt</code>를 요청한다. 서버가 한국 날짜와 합계를 검증한다. 두 번째 호출에서 모델은 그 결과를 사용해 지정된 JSON으로 답한다. 서버는 응답 형식과 날짜·금액이 실제 계산값과 일치하는지 확인한다. 이 예시의 날짜는 2026-12-09로 고정했고 실제 앱은 실행 당일을 쓴다.</p>
+<p><a href="/diary/assets/labs/openai-intro/5-receipt-ko.svg"><img src="/diary/assets/labs/openai-intro/5-receipt-ko.svg" alt="종합 예시 · 사진부터 최종 답변까지"></a></p>
+<details><summary>처리 순서 텍스트로 읽기</summary>
+<ol>
+<li>영수증 사진 + ‘오늘 산 건지, 합계 맞는지’ 질문</li>
+<li>① 사진·질문 + verify_receipt 도구 정의</li>
+<li>tool_calls · 읽은 날짜 / 품목 금액 / 인쇄 합계</li>
+<li>한국 날짜·계산 합계를 사진 속 값과 비교</li>
+<li>② 같은 ID의 tool 결과 + 결과 JSON Schema</li>
+<li>answer + 날짜·금액·일치 여부</li>
+<li>형식 검증 + 서버가 계산한 값 대조 → 표시</li>
+</ol>
+</details>
+<h3>입력과 코드</h3>
+<pre class="code-block" data-lang="js"><code class="hljs language-js"><span class="hljs-comment">// The server uses this format for the final model response.</span>
+<span class="hljs-attr">response_format</span>: {
+  <span class="hljs-attr">type</span>: <span class="hljs-string">&quot;json_schema&quot;</span>,
+  <span class="hljs-attr">json_schema</span>: { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;receipt_answer&quot;</span>, <span class="hljs-attr">strict</span>: <span class="hljs-literal">true</span>, <span class="hljs-attr">schema</span>: receiptOutput }
+}
+</code></pre>
+<h3>응답 예시</h3>
+<pre class="code-block" data-lang="json"><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;answer&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;영수증 날짜와 합계가 맞아요. 계산한 합계는 12,000원이에요.&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;receipt_date&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2026-12-09&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;printed_total&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">12000</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;calculated_total&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">12000</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;date_matches&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;total_matches&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+<h3>공식 문서</h3>
+<p><a href="https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create" target="_blank" rel="noopener noreferrer" class="external-link">Chat Completions</a> · <a href="https://developers.openai.com/api/docs/guides/images-vision" target="_blank" rel="noopener noreferrer" class="external-link">Images and vision</a> · <a href="https://developers.openai.com/api/docs/guides/function-calling" target="_blank" rel="noopener noreferrer" class="external-link">Function calling</a> · <a href="https://developers.openai.com/api/docs/guides/structured-outputs" target="_blank" rel="noopener noreferrer" class="external-link">Structured outputs</a></p>
 
     </div>
 
