@@ -400,7 +400,9 @@
             input: root.querySelector("[data-search-input]"),
             clear: root.querySelector("[data-search-clear]"),
             status: root.querySelector("[data-search-status]"),
-            scopes: Array.from(root.querySelectorAll("[data-scope]")),
+            // the category filters live under the list (index.njk), so they are found in the
+            // whole search section, not only inside the bar
+            scopes: Array.from(panel.querySelectorAll("[data-scope]")),
             defaultBox: panel.querySelector("[data-search-default]"),
             defaultRows: [],
             resultsBox: panel.querySelector("[data-search-results]"),
@@ -432,13 +434,13 @@
             clearAll(state);
             state.input.focus();
         });
-        root.addEventListener("click", (event) => {
-            const chip = event.target.closest("[data-scope]");
-            if (!chip) return;
-            event.preventDefault();
-            setScope(state, chip.dataset.scope || "");
-        });
         panel.addEventListener("click", (event) => {
+            const scopeChip = event.target.closest("[data-scope]");
+            if (scopeChip) {
+                event.preventDefault();
+                setScope(state, scopeChip.dataset.scope || "");
+                return;
+            }
             const chip = event.target.closest("[data-tag]");
             if (!chip) return;
             event.preventDefault();
