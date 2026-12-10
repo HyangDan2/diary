@@ -40,7 +40,7 @@ layout: post
 
 `posts.11tydata.js` fills in the permalink (`/posts/<file-name>/`) and the category name/slug, so a
 post never needs those in its frontmatter. A brand-new category value automatically appears as its
-own category page and card.
+own category page and as a filter chip under the home list.
 
 ## Structure
 
@@ -54,12 +54,12 @@ _data/site.js            site name, repo, post directory
 _includes/base.njk       header (HD2Lab | HD2's Diary), footer, shell
 _includes/post.njk       post layout
 _includes/parts/…        post list (with #tag chips), search bar, empty state macros
-index.njk                /diary/          category cards + search + recent posts
-categories-index.njk     /diary/categories/  all four drawers
+index.njk                /diary/          search + recent posts, categories under the list
+categories-index.njk     /diary/categories/  every category as one list of links
 categories.njk           /diary/categories/<slug>/   (search scoped to the category)
 posts/*.md               the posts
 assets/diary.css         diary theme (mirrors Web-HQ tokens)
-assets/diary-search.js   search box + #tag filtering (reads search.json)
+assets/diary-search.js   search box, #tag chips and the category filters (reads search.json)
 assets/hd2-theme.css/js  shared HD2Lab light/dark toggle
 assets/favicon*          favicons (self-contained copy)
 assets/images/           post screenshots

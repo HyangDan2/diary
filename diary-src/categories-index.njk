@@ -2,7 +2,7 @@
 layout: base.njk
 title: "Categories"
 lang: en
-description: "The four quiet drawers of HD2Lab's Diary — Devlog, Architecture, Troubleshooting and Notes."
+description: "Every note in HD2Lab's Diary, by theme — Devlog, Architecture, Troubleshooting and Notes."
 permalink: "/categories/index.html"
 ---
 
@@ -16,41 +16,26 @@ permalink: "/categories/index.html"
         <span aria-current="page">Categories</span>
     </nav>
     <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Categories</p>
-    <h1>Four quiet drawers.</h1>
-    <p class="page-hero-lede">Thoughts settle by theme. Open a drawer to see everything kept inside it.</p>
+    <h1>Everything by theme.</h1>
+    <p class="page-hero-lede">Notes settle by theme. Pick one to read every note kept in it.</p>
     <div class="page-hero-meta">
         <span class="badge">{{ categories | length }} categories</span>
         <span class="badge">{{ posts | length }} post{% if posts | length != 1 %}s{% endif %}</span>
     </div>
 </section>
 
-<section class="categories shell" aria-labelledby="categories-all-title">
-    <div class="section-heading">
-        <div>
-            <p class="eyebrow">All drawers</p>
-            <h2 id="categories-all-title">Every drawer.</h2>
-        </div>
-        <p>Things made, things designed, things broken, things jotted down.</p>
-    </div>
-    <nav class="category-grid" aria-label="Diary categories">
+<section class="posts shell">
+    {#- a plain list of links, not a deck of cards: the categories are a list here too. -#}
+    <ul class="category-list" aria-label="Diary categories">
         {% for category in categories %}
-        <a class="category-card" href="{{ ('/categories/' + category.slug + '/') | url }}">
-            <span class="card-index">{{ category.index }} / {{ category.name | upper }}</span>
-            <span class="category-name">{{ category.name }}</span>
-            <span class="category-blurb">{{ category.blurbEn or category.blurb or 'A small collection on this theme.' }}</span>
-            <span class="category-foot">
-                <span class="category-count">{{ category.count }} post{% if category.count != 1 %}s{% endif %}</span>
-                <span class="category-latest">{% if category.latest %}Latest {{ category.latest | relativeDate('en') }}{% else %}No notes yet{% endif %}</span>
-            </span>
-        </a>
+        <li class="category-list-row">
+            <a href="{{ ('/categories/' + category.slug + '/') | url }}">
+                <span class="mono-note">{{ category.index }}</span>
+                <strong>{{ category.name }}</strong>
+                <span class="category-list-blurb">{{ category.blurbEn or category.blurb or '' }}</span>
+                <span class="category-list-count">{{ category.count }} post{% if category.count != 1 %}s{% endif %}</span>
+            </a>
+        </li>
         {% endfor %}
-    </nav>
-</section>
-
-<section class="cta-band shell">
-    <div>
-        <h2>Every drawer,<br><span>all at once.</span></h2>
-        <p>Recent notes stay on the Diary home; the things I build live on Web-HQ.</p>
-    </div>
-    <a class="button button-primary" href="{{ '/' | url }}">Back to the Diary home <span aria-hidden="true">↗</span></a>
+    </ul>
 </section>

@@ -31,7 +31,7 @@
     <script>try{var h=localStorage.getItem('hd2-theme');document.documentElement.setAttribute('data-theme',h==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
     <link rel="stylesheet" href="/diary/assets/hd2-theme.css?v=20261124-slide">
     <script src="/diary/assets/hd2-theme.js?v=20261124-slide" defer></script>
-    <link rel="stylesheet" href="/diary/assets/diary.css?v=20261124-slide">
+    <link rel="stylesheet" href="/diary/assets/diary.css?v=20261210-list">
     <link rel="stylesheet" href="/diary/assets/hd2-share.css?v=20261124-slide">
     <script data-goatcounter="https://hd2lab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -195,99 +195,18 @@
 
 
 
-
-
-<section class="hero shell" aria-labelledby="diary-title">
-    <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>HD2Lab / Diary</p>
-        <h1 id="diary-title">Build it. Break it.<br><span>Write it down.</span></h1>
-        <p class="hero-description">Where fleeting ideas find a gentler place to rest.</p>
-        <div class="hero-actions">
-            <a class="button button-primary" href="#recent">Read recent notes</a>
-            <a class="button button-ghost" href="#categories">Explore the drawers</a>
-        </div>
-        <dl class="hero-stats">
-            <div><dt>Posts</dt><dd>31</dd></div>
-            <div><dt>Categories</dt><dd>4</dd></div>
-            <div><dt>Last update</dt><dd>2026.12.09</dd></div>
-        </dl>
-    </div>
-    <div class="hero-visual" aria-hidden="true">
-        <div class="hero-terminal">
-            <span class="terminal-bar"><i></i><i></i><i></i></span>
-            <pre><code><span class="t-dim">$</span> ls diary/
-<span class="t-accent">devlog</span>  <span class="t-accent">architecture</span>
-<span class="t-accent">troubleshooting</span>  <span class="t-accent">notes</span>
-
-<span class="t-dim">$</span> cat latest.md
-<span class="t-text">바이브 코더를 위한 프런트엔드 기초 4장</span>
-<span class="t-dim">$</span> <span class="t-cursor">▌</span></code></pre>
-        </div>
-        <p>Record <span>+</span> Review <span>+</span> Repeat</p>
+<section class="page-hero shell" aria-labelledby="diary-title">
+    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>HD2Lab / Diary</p>
+    <h1 id="diary-title">Recent notes.</h1>
+    <p class="page-hero-lede">Where fleeting ideas find a gentler place to rest.</p>
+    <div class="page-hero-meta">
+        <span class="badge">31 posts</span>
+        <span class="badge">4 categories</span>
+        <span>Last update 2026.12.09</span>
     </div>
 </section>
 
-<section class="categories shell" id="categories" aria-labelledby="categories-title">
-    <div class="section-heading">
-        <div>
-            <p class="eyebrow">Categories</p>
-            <h2 id="categories-title">Four quiet drawers.</h2>
-        </div>
-        <p>Thoughts settle by theme. Open a drawer to browse every note.</p>
-    </div>
-    <nav class="category-grid" aria-label="Diary categories">
-        
-        <a class="category-card" href="/diary/categories/devlog/">
-            <span class="card-index">01 / DEVLOG</span>
-            <span class="category-name">Devlog</span>
-            <span class="category-blurb">What I&#39;m building, and what shifted along the way.</span>
-            <span class="category-foot">
-                <span class="category-count">12 posts</span>
-                <span class="category-latest">Latest 4 days ago</span>
-            </span>
-        </a>
-        
-        <a class="category-card" href="/diary/categories/architecture/">
-            <span class="card-index">02 / ARCHITECTURE</span>
-            <span class="category-name">Architecture</span>
-            <span class="category-blurb">The shape of a thing, and the reasons it settled that way.</span>
-            <span class="category-foot">
-                <span class="category-count">8 posts</span>
-                <span class="category-latest">Latest 4 days ago</span>
-            </span>
-        </a>
-        
-        <a class="category-card" href="/diary/categories/troubleshooting/">
-            <span class="card-index">03 / TROUBLESHOOTING</span>
-            <span class="category-name">Troubleshooting</span>
-            <span class="category-blurb">Where things got stuck, and the way through that opened.</span>
-            <span class="category-foot">
-                <span class="category-count">2 posts</span>
-                <span class="category-latest">Latest 22 days ago</span>
-            </span>
-        </a>
-        
-        <a class="category-card" href="/diary/categories/notes/">
-            <span class="card-index">04 / NOTES</span>
-            <span class="category-name">Notes</span>
-            <span class="category-blurb">Small thoughts and references, kept short.</span>
-            <span class="category-foot">
-                <span class="category-count">9 posts</span>
-                <span class="category-latest">Latest yesterday</span>
-            </span>
-        </a>
-        
-    </nav>
-</section>
-
-<section class="recent shell" id="recent" aria-labelledby="recent-title">
-    <div class="section-heading">
-        <div>
-            <p class="eyebrow">Recent</p>
-            <h2 id="recent-title">Recent notes.</h2>
-        </div>
-        <p>31 notes so far</p>
-    </div>
+<section class="recent shell" id="recent" aria-label="Recent notes">
     
         
 
@@ -318,24 +237,11 @@
             <svg viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="M2.4 2.4 9.6 9.6M9.6 2.4 2.4 9.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
         </button>
     </div>
+    
     <div class="search-foot">
         <p class="search-status" data-search-status role="status" aria-live="polite">
             <span>All · </span><strong>31</strong><span> notes · search titles, summaries, tags</span>
         </p>
-        
-        <div class="search-scopes" role="group" aria-label="Filter by category">
-            <button class="scope-chip" type="button" data-scope="" aria-pressed="true">All</button>
-            
-            <button class="scope-chip" type="button" data-scope="devlog" aria-pressed="false">Devlog</button>
-            
-            <button class="scope-chip" type="button" data-scope="architecture" aria-pressed="false">Architecture</button>
-            
-            <button class="scope-chip" type="button" data-scope="troubleshooting" aria-pressed="false">Troubleshooting</button>
-            
-            <button class="scope-chip" type="button" data-scope="notes" aria-pressed="false">Notes</button>
-            
-        </div>
-        
     </div>
 </div>
 
@@ -444,16 +350,22 @@
     
 </ul>
 
-        </div>
+        </div><nav class="category-bar" aria-label="Diary categories">
+            <p class="category-bar-label" id="category-bar-label">Categories</p>
+            <div class="category-bar-chips" role="group" aria-labelledby="category-bar-label">
+                <button class="scope-chip" type="button" data-scope="" aria-pressed="true">All</button>
+                
+                <button class="scope-chip" type="button" data-scope="devlog" aria-pressed="false">Devlog</button>
+                
+                <button class="scope-chip" type="button" data-scope="architecture" aria-pressed="false">Architecture</button>
+                
+                <button class="scope-chip" type="button" data-scope="troubleshooting" aria-pressed="false">Troubleshooting</button>
+                
+                <button class="scope-chip" type="button" data-scope="notes" aria-pressed="false">Notes</button>
+                
+            </div>
+        </nav>
     
-</section>
-
-<section class="cta-band shell">
-    <div>
-        <h2>Four quiet drawers,<br><span>in one list.</span></h2>
-        <p>Recent notes are above; everything by theme waits in the drawers.</p>
-    </div>
-    <a class="button button-primary" href="/diary/categories/">Browse every drawer <span aria-hidden="true">↗</span></a>
 </section>
 
     </main>
@@ -487,7 +399,7 @@
     <div class="hd2-share-toast" data-hd2-share-toast role="status" aria-live="polite"></div>
     <script src="/diary/assets/hd2-share.js?v=20261124-slide" defer></script>
     <script src="/diary/assets/visit-badge.js?v=20261120-visits" defer></script>
-    <script src="/diary/assets/diary-search.js?v=20261119-koen" defer></script>
+    <script src="/diary/assets/diary-search.js?v=20261210-list" defer></script>
     <script src="/diary/assets/diary-nav.js?v=20261121-nav15" defer></script>
     <script src="https://hyangdan2.github.io/nav-catalog.js?v=20261128" defer></script>
 </body>
